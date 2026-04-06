@@ -1,0 +1,670 @@
+<section style="min-height: 90vh">
+  <div class="main_view">
+    <div class="col-md-12">
+      <div class="btnshowwwdiv btn_top">
+        <button class="btn_submit" (click)="goBack()">Back</button>
+      </div>
+    </div>
+    <div class="">
+      <form [formGroup]="EmpForm">
+        <div class="head_sec">
+          <div class="head_nav">
+            <div class="container-fluid">
+              <h2 class="pt-3 pb-2 head_pro">Register Employee</h2>
+
+              <div class="wht_top">
+                <div class="container-fluid">
+                  <h3 class="form_inner">Personal Details</h3>
+                  <div class="row">
+                    <div class="col-md-4 col-6">
+                      <mat-form-field class="full-width">
+                        <mat-label>Name</mat-label>
+                        <input matInput type="text" formControlName="name" />
+                        <mat-error *ngIf="EmpForm.controls['name'].invalid">
+                          Name is required!</mat-error
+                        >
+                      </mat-form-field>
+                    </div>
+
+                    <div class="col-md-4 col-6">
+                      <mat-form-field class="full-width">
+                        <mat-label>Email</mat-label>
+                        <input
+                          matInput
+                          type="email"
+                          formControlName="email"
+                          (input)="onEmailInput($event)"
+                        />
+                        <mat-error
+                          *ngIf="
+                            EmpForm.get('email').hasError('required') &&
+                            EmpForm.get('email').touched
+                          "
+                        >
+                          Email is required!
+                        </mat-error>
+                        <mat-error
+                          *ngIf="
+                            EmpForm.get('email').hasError('email') &&
+                            EmpForm.get('email').touched
+                          "
+                        >
+                          Invalid email format!
+                        </mat-error>
+                        <mat-error
+                          *ngIf="
+                            EmpForm.get('email').hasError('lowercase') &&
+                            EmpForm.get('email').touched
+                          "
+                        >
+                          Email must be in lowercase.
+                        </mat-error>
+                        <mat-error
+                          *ngIf="EmpForm.get('email').hasError('backend')"
+                        >
+                          {{ EmpForm.get("email").getError("backend") }}
+                        </mat-error>
+                      </mat-form-field>
+                    </div>
+                    <div class="col-md-4 col-6">
+                      <mat-form-field class="full-width">
+                        <mat-label>Contact</mat-label>
+                        <input matInput type="phone" formControlName="mobile" />
+                        <mat-error *ngIf="EmpForm.controls['mobile'].invalid"
+                          >Contact is required!</mat-error
+                        >
+                      </mat-form-field>
+                      <mat-error
+                        *ngIf="EmpForm.get('mobile').hasError('backend')"
+                      >
+                        {{ EmpForm.get("mobile").getError("backend") }}
+                      </mat-error>
+                    </div>
+                    <div class="col-md-4 col-6">
+                      <mat-form-field class="full-width">
+                        <mat-label>Aadhar No.</mat-label>
+                        <input
+                          matInput
+                          type="text"
+                          formControlName="aadhar_no"
+                        />
+                        <mat-error *ngIf="EmpForm.controls['aadhar_no'].invalid"
+                          >Aadhar No is required!</mat-error
+                        >
+                      </mat-form-field>
+                    </div>
+
+                    <div class="col-md-4 col-6">
+                      <mat-form-field class="full-width">
+                        <mat-label>PAN/DL/Passport No.</mat-label>
+                        <input matInput type="text" formControlName="pancard" />
+                        <mat-error *ngIf="EmpForm.controls['pancard'].invalid"
+                          >PAN No. is required!</mat-error
+                        >
+                      </mat-form-field>
+                    </div>
+                    <div class="col-md-4 col-6">
+                      <mat-form-field class="full-width">
+                        <mat-label>DOB</mat-label>
+                        <input
+                          readonly
+                          matInput
+                          formControlName="dob"
+                          [matDatepicker]="picker"
+                        />
+                        <mat-datepicker-toggle
+                          matIconSuffix
+                          [for]="picker"
+                        ></mat-datepicker-toggle>
+                        <mat-datepicker #picker></mat-datepicker>
+                        <mat-error *ngIf="EmpForm.controls['dob'].invalid"
+                          >DOB is required!</mat-error
+                        >
+                      </mat-form-field>
+                    </div>
+                    <div class="col-md-4 col-6">
+                      <mat-form-field class="full-width">
+                        <mat-label>DOJ</mat-label>
+                        <input
+                          readonly
+                          matInput
+                          formControlName="doj"
+                          [matDatepicker]="picker1"
+                        />
+                        <mat-datepicker-toggle
+                          matIconSuffix
+                          [for]="picker1"
+                        ></mat-datepicker-toggle>
+                        <mat-datepicker #picker1></mat-datepicker>
+                        <mat-error *ngIf="EmpForm.controls['doj'].invalid"
+                          >DOJ is required!</mat-error
+                        >
+                      </mat-form-field>
+                    </div>
+                    <div class="col-md-4 col-6">
+                      <mat-form-field class="full-width">
+                        <mat-label>Blood Group</mat-label>
+                        <mat-select formControlName="blood_group">
+                          <mat-option
+                            *ngFor="let group of bloodGroups"
+                            [value]="group"
+                          >
+                            {{ group }}
+                          </mat-option>
+                        </mat-select>
+                        <mat-error
+                          *ngIf="EmpForm.controls['blood_group'].invalid"
+                          >Blood group is required!</mat-error
+                        >
+                      </mat-form-field>
+                    </div>
+                    <div class="col-md-4 col-6">
+                      <mat-form-field class="full-width">
+                        <mat-label>Current Address</mat-label>
+                        <input matInput type="text" formControlName="address" />
+                        <mat-error *ngIf="EmpForm.controls['address'].invalid"
+                          >Address is required!</mat-error
+                        >
+                      </mat-form-field>
+                    </div>
+                    <div class="col-md-4 col-6">
+                      <mat-form-field class="full-width">
+                        <mat-label>Permanent Address</mat-label>
+                        <input
+                          matInput
+                          type="text"
+                          formControlName="permanent_address"
+                        />
+                        <mat-error
+                          *ngIf="EmpForm.controls['permanent_address'].invalid"
+                          >Permanent address is required!</mat-error
+                        >
+                      </mat-form-field>
+                    </div>
+                    <div class="col-md-4">
+                      <mat-form-field class="full-width">
+                        <mat-label>Employee Type </mat-label>
+                        <mat-select formControlName="employeeType">
+                          <mat-option value="1">Full time</mat-option>
+                          <mat-option value="0">Probation</mat-option>
+                        </mat-select>
+                        <mat-error
+                          *ngIf="EmpForm.controls['employeeType'].invalid"
+                          >Employee type is required!</mat-error
+                        >
+                      </mat-form-field>
+                    </div>
+                    <div class="col-md-4 col-6">
+                      <mat-form-field class="full-width">
+                        <mat-label>Designation</mat-label>
+                        <input
+                          matInput
+                          type="text"
+                          formControlName="designation"
+                        />
+                        <mat-error
+                          *ngIf="EmpForm.controls['designation'].invalid"
+                          >Designation is required!</mat-error
+                        >
+                      </mat-form-field>
+                    </div>
+                    <!-- <div class="col-md-4 col-6">
+                      <mat-form-field class="full-width">
+                        <mat-label>Branch</mat-label>
+                        <mat-select formControlName="officebranch">
+                          <mat-option
+                            *ngFor="let option of branches"
+                            [value]="option.id"
+                            >{{ option.name }}</mat-option
+                          >
+                        </mat-select>
+                        <mat-error *ngIf="EmpForm.controls['branch'].invalid"
+                          >Branch is required!</mat-error
+                        >
+                      </mat-form-field>
+                    </div> -->
+                    <h3 class="form_inner">
+                      Organizational Details
+                      <mat-checkbox
+                        formControlName="includeOrgDetails"
+                      ></mat-checkbox>
+                    </h3>
+                    <div class="col-md-4 col-6">
+                      <mat-form-field class="full-width">
+                        <mat-label>Department </mat-label>
+                        <mat-select
+                          formControlName="department_id"
+                          (selectionChange)="fetchsubdeptbydept($event)"
+                          (selectionChange)="fetchGrades($event)"
+                        >
+                          <mat-option
+                            *ngFor="let option of departments"
+                            [value]="option.id"
+                            >{{ option.name }}</mat-option
+                          >
+                        </mat-select>
+                        <mat-error
+                          *ngIf="EmpForm.controls['department_id'].invalid"
+                          >Department is required!</mat-error
+                        >
+                      </mat-form-field>
+                    </div>
+                    <div class="col-md-4 col-6">
+                      <mat-form-field class="full-width">
+                        <mat-label>Sub Department</mat-label>
+                        <mat-select formControlName="subdept">
+                          <mat-option
+                            *ngFor="let option of designations"
+                            [value]="option.id"
+                            >{{ option.name }}</mat-option
+                          >
+                        </mat-select>
+                        <mat-error *ngIf="EmpForm.controls['subdept'].invalid"
+                          >Sub Department is required!</mat-error
+                        >
+                      </mat-form-field>
+                    </div>
+
+                    <div class="col-md-4 col-6">
+                      <mat-form-field class="full-width">
+                        <mat-label>Salary Grade</mat-label>
+                        <mat-select
+                          formControlName="salary_grade"
+                          (selectionChange)="onSalaryGradeChange($event)"
+                        >
+                          <mat-option
+                            *ngFor="let option of grades"
+                            [value]="option.id"
+                          >
+                            {{ option.grade_name }}
+                          </mat-option>
+                        </mat-select>
+                      </mat-form-field>
+                    </div>
+                    <div class="col-md-4 col-6">
+                      <mat-form-field class="full-width">
+                        <mat-label>Employee Id</mat-label>
+                        <input matInput type="text" formControlName="empId" />
+                        <mat-error *ngIf="EmpForm.controls['empId'].invalid"
+                          >Employee Id is required!</mat-error
+                        >
+                      </mat-form-field>
+                    </div>
+                    <div class="col-md-4 col-6">
+                      <mat-form-field class="full-width">
+                        <mat-label>Reporting To</mat-label>
+                        <mat-select formControlName="reporting_id">
+                          <mat-option
+                            *ngFor="let option of employees"
+                            [value]="option.id"
+                            >{{ option.name }}</mat-option
+                          >
+                        </mat-select>
+                        <mat-error
+                          *ngIf="EmpForm.controls['reporting_id'].invalid"
+                          >Reporting To is required!</mat-error
+                        >
+                      </mat-form-field>
+                    </div>
+
+                    <div class="col-md-4 col-6">
+                      <mat-form-field class="full-width">
+                        <mat-label>Monthly Salary</mat-label>
+                        <input
+                          matInput
+                          type="text"
+                          formControlName="decided_salary"
+                        />
+                        <mat-error
+                          *ngIf="EmpForm.controls['decided_salary'].invalid"
+                          >Monthly Salary is required!</mat-error
+                        >
+                      </mat-form-field>
+                    </div>
+                    <div class="col-md-4 col-6">
+                      <mat-form-field class="full-width">
+                        <mat-label>Daily Wages</mat-label>
+                        <input
+                          matInput
+                          type="text"
+                          formControlName="daily_wages"
+                        />
+                        <mat-error
+                          *ngIf="EmpForm.controls['daily_wages'].invalid"
+                          >Daily Wages is required!</mat-error
+                        >
+                      </mat-form-field>
+                    </div>
+                    <div class="col-md-4 col-6">
+                      <mat-form-field class="full-width">
+                        <mat-label>Salary Type</mat-label>
+                        <mat-select formControlName="salary_type">
+                          <mat-option [value]="1">Monthly</mat-option>
+                          <mat-option [value]="2">Daily</mat-option>
+                          <mat-option [value]="0">Hourly</mat-option>
+                        </mat-select>
+                        <mat-error
+                          *ngIf="EmpForm.controls['salary_type'].invalid"
+                          >Salary Type is required!</mat-error
+                        >
+                      </mat-form-field>
+                    </div>
+
+                    <div class="col-md-4 col-6">
+                      <mat-form-field class="full-width">
+                        <mat-label>ESI</mat-label>
+                        <input matInput type="text" formControlName="esi" />
+                        <mat-error *ngIf="EmpForm.controls['esi'].invalid"
+                          >ESI is required!</mat-error
+                        >
+                      </mat-form-field>
+                    </div>
+                    <div class="col-md-4 col-6">
+                      <mat-form-field class="full-width">
+                        <mat-label>EPF</mat-label>
+                        <input matInput type="text" formControlName="epf" />
+                        <mat-error *ngIf="EmpForm.controls['epf'].invalid"
+                          >EPF is required!</mat-error
+                        >
+                      </mat-form-field>
+                    </div>
+                    <!-- <div class="col-md-3 col-6">
+                      <mat-form-field class="full-width">
+                        <mat-label>Recruitment Agency Name</mat-label>
+                        <mat-select formControlName="agencyName">
+                          <mat-option
+                            *ngFor="let option of recruitments"
+                            [value]="option.id"
+                            >{{ option.agencyName }}</mat-option
+                          >
+                        </mat-select>
+                        <mat-error
+                          *ngIf="EmpForm.controls['agencyName'].invalid"
+                          >>Recruitment Agency Name is required!</mat-error
+                        >
+                      </mat-form-field>
+                    </div> -->
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="micro">
+          <div class="container-fluid">
+            <div class="row">
+              <div class="col-md-6">
+                <div class="">
+                  <div class="row card8">
+                    <h2 class="pt-3 pb-2 head_pro">
+                      Account Details
+                      <mat-checkbox
+                        formControlName="includeAccountDetails"
+                      ></mat-checkbox>
+                    </h2>
+                    <div class="col-md-6">
+                      <mat-form-field class="full-width">
+                        <mat-label> Account Holder Name</mat-label>
+                        <input matInput formControlName="accountHolderName" />
+                        <mat-error
+                          *ngIf="EmpForm.controls['accountHolderName'].invalid"
+                          >Account Holder Name is required!</mat-error
+                        >
+                      </mat-form-field>
+
+                      <!-- <mat-error *ngIf="responseAPI.message.TYMEname"
+                        >{{ responseAPI.message.TYMEname }}
+                      </mat-error> -->
+                    </div>
+
+                    <!-- <div formGroupName="accountNumbers" class="row"> -->
+                    <div class="col-md-6">
+                      <mat-form-field class="full-width">
+                        <mat-label>Account Number</mat-label>
+                        <input matInput formControlName="accountNumber" />
+                        <mat-error
+                          *ngIf="EmpForm.get('accountNumber')?.invalid"
+                        >
+                          Account Number is required!
+                        </mat-error>
+                      </mat-form-field>
+                    </div>
+
+                    <div class="col-md-6">
+                      <mat-form-field class="full-width">
+                        <mat-label>Re-enter Account Number</mat-label>
+                        <input
+                          matInput
+                          formControlName="reEnterAccountNumber"
+                        />
+                        <mat-error
+                          *ngIf="
+                            EmpForm.get('reEnterAccountNumber')?.invalid ||
+                            EmpForm.get('accountNumbers')?.hasError(
+                              'matchAccountNumber'
+                            )
+                          "
+                        >
+                          Account Number Mismatch.
+                        </mat-error>
+                      </mat-form-field>
+                    </div>
+                    <!-- </div> -->
+                    <div class="col-md-6">
+                      <mat-form-field class="full-width">
+                        <mat-label>IFSC Code</mat-label>
+                        <input matInput formControlName="ifscCode" />
+                        <mat-error
+                          *ngIf="
+                            EmpForm.get('ifscCode').hasError('required') &&
+                            EmpForm.get('ifscCode').touched
+                          "
+                        >
+                          IFSC Code is required!
+                        </mat-error>
+                        <mat-error
+                          *ngIf="
+                            EmpForm.get('ifscCode').hasError(
+                              'invalidIfscCode'
+                            ) && EmpForm.get('ifscCode').touched
+                          "
+                        >
+                          Invalid IFSC Code format!
+                        </mat-error>
+                      </mat-form-field>
+                    </div>
+                    <div class="col-md-6">
+                      <mat-form-field class="full-width">
+                        <mat-label>Bank Name</mat-label>
+                        <input matInput formControlName="bankName" />
+                        <mat-error *ngIf="EmpForm.controls['bankName'].invalid"
+                          >Bank Name is required!</mat-error
+                        >
+                      </mat-form-field>
+                    </div>
+                    <div class="col-md-6">
+                      <mat-form-field class="full-width">
+                        <mat-label> Branch</mat-label>
+                        <input matInput formControlName="branch" />
+                        <mat-error *ngIf="EmpForm.controls['branch'].invalid"
+                          >Barnch is required!</mat-error
+                        >
+                      </mat-form-field>
+                      <!-- <mat-error *ngIf="responseAPI.message.age"
+                        >{{ responseAPI.message.age }}
+                      </mat-error> -->
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="card8">
+                  <div class="row">
+                    <h2 class="pt-3 pb-2 head_pro">
+                      Employee Documents
+                      <mat-checkbox
+                        formControlName="includeEmployeeDocuments"
+                      ></mat-checkbox>
+                    </h2>
+                    <div class="col-md-12">
+                      <mat-label> Employee Image</mat-label>
+                      <mat-form-field
+                        appearance="outline"
+                        class="example-full-width"
+                      >
+                        <input readonly matInput style="display: none" />
+                        <input
+                          type="file"
+                          formControlName="emp_image"
+                          (change)="onImageSelect($event)"
+                          accept=".png, .jpg, .jpeg"
+                        />
+
+                        <mat-error
+                          *ngIf="
+                            EmpForm.get('emp_image')?.touched &&
+                            EmpForm.get('emp_image')?.hasError('invalidType')
+                          "
+                        >
+                          Only Image (PNG, JPG, JPEG) is allowed
+                        </mat-error>
+
+                        <mat-error
+                          *ngIf="
+                            EmpForm.get('emp_image')?.touched &&
+                            EmpForm.get('emp_image')?.hasError('maxSize')
+                          "
+                        >
+                          Max file size 1MB allowed
+                        </mat-error>
+
+                        <mat-error
+                          *ngIf="
+                            EmpForm.get('emp_image')?.touched &&
+                            EmpForm.get('emp_image')?.hasError('required')
+                          "
+                        >
+                          Image is required
+                        </mat-error>
+                      </mat-form-field>
+                    </div>
+                    <div class="col-md-12">
+                      <mat-label>Document </mat-label>
+                      <mat-form-field
+                        appearance="outline"
+                        class="example-full-width"
+                      >
+                        <input readonly matInput style="display: none" />
+                        <input
+                          type="file"
+                          formControlName="emp_doc"
+                          id="fileInput"
+                          name="fileInput"
+                          accept=".pdf"
+                          (change)="empDoc($event)"
+                        />
+                        <mat-error
+                          *ngIf="
+                            EmpForm.get('emp_doc')?.touched &&
+                            EmpForm.get('emp_doc')?.hasError('required')
+                          "
+                        >
+                          This field is <strong>required</strong>
+                        </mat-error>
+                        <mat-error
+                          *ngIf="
+                            EmpForm.get('emp_doc')?.touched &&
+                            EmpForm.get('emp_doc')?.hasError('maxSize')
+                          "
+                        >
+                          Maximum File Size Limit is <strong>2MB</strong>
+                        </mat-error>
+                        <mat-error
+                          *ngIf="
+                            EmpForm.get('emp_doc')?.touched &&
+                            EmpForm.get('emp_doc')?.hasError('invalidType')
+                          "
+                        >
+                          Only <strong>PDF</strong> files are allowed
+                        </mat-error>
+                      </mat-form-field>
+                    </div>
+                    <div class="col-md-6">
+                      <mat-radio-group
+                        formControlName="trackingStatus"
+                        aria-label="Select an option"
+                      >
+                        <mat-label
+                          >Do you want to track this employee?</mat-label
+                        >
+                        <mat-radio-button [value]="1" (change)="show(1)"
+                          >Yes</mat-radio-button
+                        >
+                        <mat-radio-button [value]="0" (change)="show(0)"
+                          >No</mat-radio-button
+                        >
+                      </mat-radio-group>
+                      <mat-error
+                        *ngIf="EmpForm.controls['trackingStatus'].invalid"
+                        >Emp trackingStatus is required!</mat-error
+                      >
+                    </div>
+                    <div class="col-md-6" *ngIf="showyesdiv">
+                      <mat-form-field class="full-width">
+                        <mat-label>Duration</mat-label>
+                        <mat-select formControlName="trackingDuration">
+                          <mat-option [value]="15">15 min</mat-option>
+                          <mat-option [value]="30">30 min</mat-option>
+                          <mat-option [value]="45">45 min</mat-option>
+                          <mat-option [value]="60">60 min</mat-option>
+                        </mat-select>
+                        <mat-error
+                          *ngIf="EmpForm.controls['trackingDuration'].invalid"
+                          >Tracking duration is required!</mat-error
+                        >
+                      </mat-form-field>
+                    </div>
+                    <div class="col-md-12">
+                      <mat-radio-group
+                        formControlName="status"
+                        aria-label="Select an option"
+                      >
+                        <mat-label>Active Status</mat-label>
+                        <mat-radio-button [value]="1">Active</mat-radio-button>
+                        <mat-radio-button [value]="0"
+                          >Inactive</mat-radio-button
+                        >
+
+                        <!-- <mat-radio-button value="2"
+                          >Terminated</mat-radio-button
+                        > -->
+                      </mat-radio-group>
+                      <mat-error *ngIf="EmpForm.controls['status'].invalid"
+                        >Status is required!</mat-error
+                      >
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <section class="bttn_sec mt-3">
+          <div class="container-fluid">
+            <div class="row">
+              <div class="col-md-6 text-start col-6">
+                <button
+                  (click)="updateEmployee()"
+                  class="btn_submit"
+                  type="submit"
+                >
+                  Submit
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </form>
+    </div>
+  </div>
+</section>

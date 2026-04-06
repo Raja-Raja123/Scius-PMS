@@ -1,0 +1,176 @@
+<section style="min-height: 90vh">
+  <div class="main_view">
+    <div class="card p-3">
+      <div class="row">
+        <div class="col-md-2">
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>Select Employee</mat-label>
+
+            <input
+              type="text"
+              matInput
+              [formControl]="employeeControl"
+              [matAutocomplete]="auto"
+              placeholder="Select employee..."
+            />
+
+            <mat-autocomplete
+              #auto="matAutocomplete"
+              [displayWith]="displayEmployee"
+              (optionSelected)="onEmployeeSelected($event.option.value)"
+            >
+              <!-- <mat-option value="">All</mat-option> -->
+              <mat-option *ngFor="let emp of filteredEmployees" [value]="emp">
+                {{ emp.name }} ({{ emp.emp_id }})
+              </mat-option>
+            </mat-autocomplete>
+          </mat-form-field>
+        </div>
+
+        <div class="col-md-2">
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label> Year</mat-label>
+            <mat-select [(ngModel)]="selectedYear">
+              <mat-option *ngFor="let year of financialYears" [value]="year">
+                {{ year }}
+              </mat-option>
+            </mat-select>
+          </mat-form-field>
+        </div>
+
+        <div class="col-md-2">
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>Month</mat-label>
+            <mat-select [(ngModel)]="selectedMonth">
+              <mat-option value="">All</mat-option>
+              <mat-option *ngFor="let m of months" [value]="m.value">
+                {{ m.name }}
+              </mat-option>
+            </mat-select>
+          </mat-form-field>
+        </div>
+        <div class="col-md-2">
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>Date</mat-label>
+            <input
+              matInput
+              [matDatepicker]="picker"
+              [(ngModel)]="selectedfromDate"
+              placeholder="Select date"
+            />
+            <mat-datepicker-toggle
+              matSuffix
+              [for]="picker"
+            ></mat-datepicker-toggle>
+            <mat-datepicker #picker></mat-datepicker>
+          </mat-form-field>
+        </div>
+
+        <div class="col-md-2">
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>To Date</mat-label>
+            <input
+              matInput
+              [matDatepicker]="picker1"
+              [(ngModel)]="selectedToDate"
+              placeholder="Select date"
+            />
+            <mat-datepicker-toggle
+              matSuffix
+              [for]="picker1"
+            ></mat-datepicker-toggle>
+            <mat-datepicker #picker1></mat-datepicker>
+          </mat-form-field>
+        </div>
+
+        <div class="col-md-2 d-flex align-items-start btn-main">
+          <button mat-raised-button class="w-100" (click)="applyFilter()">
+            Filter
+          </button>
+          <!-- <button mat-raised-button class="w-100" (click)="downloadExcel()">
+            Excel
+          </button> -->
+        </div>
+      </div>
+    </div>
+    <div class="view_section">
+      <div class="container-fluid">
+        <div class="row">
+          <div class="col-md-9">
+            <h3>Manage Attendance</h3>
+          </div>
+          <div class="col-md-12">
+            <div class="card campaign-table-card">
+              <table class="table project-table table-hover">
+                <thead>
+                  <tr>
+                    <th>Sl no.</th>
+                    <th>Name</th>
+                    <th>Date</th>
+                    <th>Intime</th>
+                    <th>Outime</th>
+                    <th>Hours</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr
+                    *ngFor="let element of paginatedEmployees; let i = index"
+                    class="employee-card"
+                  >
+                    <td>
+                      {{ i + 1 }}
+                    </td>
+                    <td>
+                      {{ element.employee_name }}
+                    </td>
+                    <td>
+                      {{ element.signIn | date : "dd-MM-yy" }}
+                    </td>
+                    <td>{{ element.signIn | date : "HH:mm:ss" }}</td>
+                    <td>{{ element.signout | date : "HH:mm:ss" }}</td>
+
+                    <td>
+                      <span
+                        class="badge"
+                        [ngClass]="{
+                          'bg-success': element.total_hours >= 9,
+                          'bg-danger': element.total_hours < 9,
+                        
+                        }"
+                      >
+                        {{ element.totalHours }}
+                      </span>
+                    </td>
+
+                    <!-- <td>
+                      <span class="badge bg-primary status-badge">Active</span>
+                    </td> -->
+                  </tr>
+                </tbody>
+              </table>
+
+              <!-- No Data Message -->
+              <div *ngIf="attendance?.length === 0" class="no-data">
+                <i class="fas fa-users"></i>
+                <div>No records found in this table!</div>
+              </div>
+            </div>
+
+            <!-- Pagination -->
+            <div class="pagination-container">
+              <mat-paginator
+                [length]="length"
+                [pageSize]="pageSize"
+                [pageIndex]="pageIndex"
+                [pageSizeOptions]="[10, 20, 50, 100]"
+                showFirstLastButtons
+                (page)="onPageChange($event)"
+              >
+              </mat-paginator>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

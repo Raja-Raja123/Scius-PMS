@@ -1,0 +1,178 @@
+<section style="min-height: 90vh">
+  <div class="main_view">
+    <div class="card p-3">
+      <div class="row">
+        <div class="col-md-2">
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>Select Employee</mat-label>
+
+            <input
+              type="text"
+              matInput
+              [formControl]="employeeControl"
+              [matAutocomplete]="auto"
+              placeholder="Select employee..."
+            />
+
+            <mat-autocomplete
+              #auto="matAutocomplete"
+              [displayWith]="displayEmployee"
+              (optionSelected)="onEmployeeSelected($event.option.value)"
+            >
+              <!-- <mat-option value="">All</mat-option> -->
+              <mat-option *ngFor="let emp of filteredEmployees" [value]="emp">
+                {{ emp.name }} ({{ emp.emp_id }})
+              </mat-option>
+            </mat-autocomplete>
+          </mat-form-field>
+        </div>
+
+        <div class="col-md-2">
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label> Year</mat-label>
+            <mat-select [(ngModel)]="selectedYear">
+              <mat-option *ngFor="let year of financialYears" [value]="year">
+                {{ year }}
+              </mat-option>
+            </mat-select>
+          </mat-form-field>
+        </div>
+
+        <div class="col-md-2">
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>Month</mat-label>
+            <mat-select [(ngModel)]="selectedMonth">
+              <mat-option value="">All</mat-option>
+              <mat-option *ngFor="let m of months" [value]="m.value">
+                {{ m.name }}
+              </mat-option>
+            </mat-select>
+          </mat-form-field>
+        </div>
+        <!-- <div class="col-md-2">
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>Status</mat-label>
+             <mat-select [(ngModel)]="selectedSatus">
+              <mat-option value="Match">Match</mat-option>
+              <mat-option value="Discrepancy">Mismatch</mat-option>
+             </mat-select>
+          </mat-form-field>
+        </div> -->
+
+        <div class="col-md-2 d-flex align-items-start btn-main">
+          <button
+            mat-raised-button
+            color="primary"
+            class="w-100"
+            (click)="applyFilter()"
+          >
+            Filter
+          </button>
+          <button
+            mat-raised-button
+            color="accent"
+            class="w-100"
+            (click)="downloadExcel()"
+          >
+            Excel
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="view_section">
+      <div class="container-fluid">
+        <div class="row">
+          <div class="col-md-9">
+            <h3>All Employees Timesheets</h3>
+          </div>
+          <div class="col-md-12">
+            <div class="card campaign-table-card">
+              <table class="table project-table table-hover">
+                <thead>
+                  <tr>
+                    <th>SL.NO</th>
+                    <!-- <th>ID</th> -->
+                    <th>Date</th>
+                    <th>Employee</th>
+                    <th>Project</th>
+                    <th>Work Done</th>
+                    <th>Timesheet Hours</th>
+                    <!-- <th>Attendance</th>
+                    <th>Difference</th>
+                    <th>Status</th> -->
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let row of paginatedData; let i = index">
+                    <td>
+                      {{ i + 1 }}
+                    </td>
+
+                    <!-- <td>
+                      {{ row.employee_id }}
+                    </td> -->
+
+                    <td>
+                      {{ row.date | date : "dd-MM-yyyy" }}
+                    </td>
+
+                    <td>
+                      {{ row.employee_name }}
+                    </td>
+                    <td>
+                      {{ row.project_name ==null?"Other":row.project_name }}
+                    </td>
+                     <td>
+                      {{ row.task_description }}
+                    </td>
+                    <td>
+                      {{ row.total_hours }}
+                    </td>
+
+                    <!-- <td>
+                      {{ row.attendance_hrs }}
+                    </td>
+
+                    <td>
+                      {{ row.difference }}
+                    </td>
+
+                    <td>
+                      <span
+                        class="badge"
+                        [class.bg-success]="row.status === 'Match'"
+                        [class.bg-danger]="row.status !== 'Match'"
+                      >
+                        {{ row.status }}
+                      </span>
+                    </td> -->
+                  </tr>
+                </tbody>
+              </table>
+
+              <!-- No Data Message -->
+              <div *ngIf="paginatedData?.length === 0" class="no-data">
+                <i class="fas fa-users"></i>
+                <div>No records found in this table!</div>
+              </div>
+            </div>
+
+            <!-- Pagination -->
+            <div class="pagination-container">
+              <mat-paginator
+                [length]="length"
+                [pageSize]="pageSize"
+                [pageIndex]="pageIndex"
+                [pageSizeOptions]="[10, 20, 50, 100]"
+                showFirstLastButtons
+                (page)="onPageChange($event)"
+              >
+              </mat-paginator>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

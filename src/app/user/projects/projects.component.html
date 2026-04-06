@@ -1,0 +1,125 @@
+<section style="min-height: 90vh">
+  <div class="main_view">
+    <div class="col-md-12">
+      <!-- <div class="btnshowwwdiv btn_top">
+        <button (click)="onBtnclick()" class="btn_submit">
+          {{ visible ? "Add +" : "View" }}
+        </button>
+      </div> -->
+    </div>
+
+    <div class="view_section">
+      <div class="container-fluid">
+        <div class="row">
+          <div class="col-md-9">
+            <h3>Manage Job Cards</h3>
+          </div>
+          <div class="col-md-12">
+            <div class="card campaign-table-card">
+              <table class="table project-table table-hover">
+                <thead>
+                  <tr>
+                    <th>Project code</th>
+                    <th>Name</th>
+                    <th>BD Name</th>
+                    <th>Start Date</th>
+                    <th>End Date</th>
+                    <th *ngIf="role == 3">role</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr
+                    *ngFor="let element of paginatedProjects; let i = index"
+                    class="employee-card"
+                  >
+                    <td>
+                      {{ element.project_code }}
+                    </td>
+                    <td>{{ element.project_name }}</td>
+                    <td>{{ element.employee_name }}</td>
+                    <td>
+                      {{ element.contract_start_date | date : "dd-MM-yy" }}
+                    </td>
+                    <td>{{ element.contract_end_date | date : "dd-MM-yy" }}</td>
+                    <td *ngIf="role == 3">
+                      {{
+                        element.project_employee_role == 3
+                          ? "PM"
+                          : element.project_employee_role == 0
+                          ? "Employee"
+                          : ""
+                      }}
+                    </td>
+                    <td>
+                      <span
+                        class="badge"
+                        [ngClass]="{
+                          'bg-success':
+                            element.status == 1 && element.pm_status == 1,
+                          'bg-danger': element.status == 2,
+                          'bg-warning text-dark':
+                            !(element.status == 1 && element.pm_status == 1) &&
+                            element.status != 2
+                        }"
+                      >
+                        {{
+                          element.status == 1 && element.pm_status == 1
+                            ? "Approved"
+                            : element.estimation_status == 0
+                            ? "Estimation not approved!"
+                            : element.status == 1 && !element.pm_assign_id 
+                            ? "PM Not Assigned"
+                            : element.status == 1 &&
+                              element.pm_assign_id &&
+                              element.pm_status == 0
+                            ? "PM Assigned"
+                            : element.pm_status == 2
+                            ? "Budget Revision"
+                            : "Job indent approval Pending."
+                        }}
+                      </span>
+                    </td>
+
+                    <!-- <td>
+                      <span class="badge bg-primary status-badge">Active</span>
+                    </td> -->
+                    <td>
+                      <div class="action-buttons col-md-1">
+                        <a
+                          class="btn-action btn-view"
+                          [routerLink]="'/Projectdetails/' + element.id"
+                          title="View"
+                        >
+                          <i class="fas fa-eye"></i>
+                        </a>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+
+              <div *ngIf="projects?.length === 0" class="no-data">
+                <i class="fas fa-users"></i>
+                <div>No records found in this table!</div>
+              </div>
+            </div>
+
+            <div class="pagination-container">
+              <mat-paginator
+                [length]="length"
+                [pageSize]="pageSize"
+                [pageIndex]="pageIndex"
+                [pageSizeOptions]="[10, 20, 50, 100]"
+                showFirstLastButtons
+                (page)="onPageChange($event)"
+              >
+              </mat-paginator>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,168 @@
+<section style="min-height: 90vh">
+  <div class="main_view">
+    <div class="col-md-12">
+     
+    </div>
+
+ 
+    <div>
+      <form [formGroup]="EmpForm">
+        <div class="head_sec">
+          <div class="head_nav">
+            <div class="container-fluid">
+              <h2 class="pt-3 pb-2 head_pro">Leave Catagory Master</h2>
+              <div class="wht_top">
+                <div class="container-fluid">
+                  <div class="row">
+                    <div class="col-md-4 col-6">
+                      <mat-form-field class="full-width">
+                        <mat-label>Name</mat-label>
+                        <input matInput type="text" formControlName="category_name" />
+                        <mat-error *ngIf="EmpForm.controls['category_name'].invalid">
+                          Name is required!
+                        </mat-error>
+                      </mat-form-field>
+                    </div>
+                    <div class="col-md-4 col-6">
+                      <mat-form-field class="full-width">
+                        <mat-label>No.of Leaves</mat-label>
+                        <input matInput type="number" formControlName="leavenumber" />
+                        <mat-error *ngIf="EmpForm.controls['leavenumber'].invalid">
+                          No.of Leaves is required!
+                        </mat-error>
+                      </mat-form-field>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <section class="bttn_sec">
+          <div class="container-fluid">
+            <div class="row">
+              <div class="col-md-6 text-start col-6">
+                <button (click)="insertExpensemaster()" type="submit">
+                  Submit
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </form>
+    </div>
+
+   
+    <div class="view_section">
+      <div class="container-fluid">
+        <div class="row">
+          <div class="col-md-12 row">
+           
+          </div>
+
+          <div class="col-md-12 table-responsive">
+            <table
+              mat-table
+              [dataSource]="dataSource"
+              class="mat-elevation-z8 table table-striped pb-5"
+            >
+              <ng-container matColumnDef="sno">
+                <th mat-header-cell class="tablehead" *matHeaderCellDef>Sl</th>
+                <td mat-cell *matCellDef="let element; index as i">
+                  {{ i + 1 }}
+                </td>
+              </ng-container>
+
+              <ng-container matColumnDef="name">
+                <th mat-header-cell class="tablehead" *matHeaderCellDef>
+                  Name
+                </th>
+                <td mat-cell *matCellDef="let element">
+                  <div *ngIf="!isEditing(element.id); else editField">
+                    {{ element.category_name }}
+                  </div>
+                  <ng-template #editField>
+                    <mat-form-field>
+                      <input matInput [(ngModel)]="editExpense.category_name" />
+                    </mat-form-field>
+                  </ng-template>
+                </td>
+              </ng-container>
+              
+              <ng-container matColumnDef="description">
+                <th mat-header-cell class="tablehead" *matHeaderCellDef>
+                  No.of Leaves
+                </th>
+                <td mat-cell *matCellDef="let element">
+                  <div *ngIf="!isEditing(element.id); else editField">
+                    {{ element.leave_number }}
+                  </div>
+                  <ng-template #editField>
+                    <mat-form-field>
+                      <input matInput [(ngModel)]="editExpense.leave_number" />
+                    </mat-form-field>
+                  </ng-template>
+                </td>
+              </ng-container>
+
+             
+              <ng-container matColumnDef="action">
+                <th mat-header-cell class="tablehead" *matHeaderCellDef>
+                  Actions
+                </th>
+                <td mat-cell *matCellDef="let element">
+                  <button
+                    *ngIf="!isEditing(element.id)"
+                    class="btn btn-primary-f"
+                    (click)="startEdit(element)"
+                  >
+                  <i class="fa-regular fa-pen-to-square"></i>
+                  </button>
+                  <button
+                    *ngIf="isEditing(element.id)"
+                    class="btn btn-primary-s"
+                    (click)="saveEdit(element.id)"
+                  >
+                    Save
+                  </button>
+                  <button
+                    class="btn btn-danger-d m-2"
+                    (click)="deleteexpense(element.id)"
+                  >
+                  <i class="fa-regular fa-trash-can"></i>
+                  </button>
+                </td>
+              </ng-container>
+
+              <tr
+                mat-header-row
+                *matHeaderRowDef="displayedColumns; sticky: true"
+              ></tr>
+              <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+
+              <tr class="mat-row" *matNoDataRow>
+                <td
+                  class="mat-cell"
+                  [colSpan]="displayedColumns.length"
+                  style="text-align: center"
+                >
+                  No records found in this table!
+                </td>
+              </tr>
+            </table>
+
+           
+            <mat-paginator
+              [length]="100"
+              [pageSize]="10"
+              [pageSizeOptions]="[10, 20, 30, 40, 50, 100]"
+              aria-label="Select page"
+            >
+            </mat-paginator>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

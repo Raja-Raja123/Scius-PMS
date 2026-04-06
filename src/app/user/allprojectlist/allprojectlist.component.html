@@ -1,0 +1,66 @@
+<section style="min-height: 90vh">
+  <div class="main_view">
+    <div class="col-md-12">
+      <!-- <div class="btnshowwwdiv btn_top">
+        <button (click)="onBtnclick()" class="btn_submit">
+          {{ visible ? "Add +" : "View" }}
+        </button>
+      </div> -->
+    </div>
+
+    <div class="view_section">
+      <div class="container-fluid">
+        <div class="row">
+          <div class="col-md-9">
+            <h3>All Projects</h3>
+          </div>
+          <div class="col-md-12">
+            <div class="card campaign-table-card">
+              <table class="table project-table table-hover">
+                <thead>
+                  <tr>
+                    <th>S.No.</th>
+                    <th>Project Name</th>
+                    <th>PM Name</th>
+                    <th>Progress</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let element of projects; let i = index" class="employee-card">
+                    <td>{{ i + 1 }}</td>
+
+                    <td>{{ element.project_name }}</td>
+
+                    <td>{{ element.pm_name || "---" }}</td>
+
+                    <td>
+                      <div class="progress">
+                        <div class="progress-bar" role="progressbar" [style.width.%]="element.active_percentage"
+                          [attr.aria-valuenow]="element.active_percentage" aria-valuemin="0" aria-valuemax="100">
+                          {{ element.active_percentage }}%
+                        </div>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+
+              <!-- No Data Message -->
+              <div *ngIf="projects?.length === 0" class="no-data">
+                <i class="fas fa-users"></i>
+                <div>No records found in this table!</div>
+              </div>
+            </div>
+
+            <!-- Pagination -->
+            <div class="pagination-container">
+              <mat-paginator [length]="length" [pageSize]="pageSize" [pageIndex]="pageIndex"
+                [pageSizeOptions]="[10, 20, 50, 100]" showFirstLastButtons (page)="onPageChange($event)">
+              </mat-paginator>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

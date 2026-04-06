@@ -1,0 +1,326 @@
+<section style="min-height: 90vh">
+  <div class="main_view">
+    <div class="col-md-12">
+      <!-- <div class="btnshowwwdiv btn_top">
+        <button (click)="onBtnclick()" class="btn_submit">
+          {{ visible ? "Add +" : "View" }}
+        </button>
+      </div> -->
+    </div>
+    <div class="">
+      <form [formGroup]="EmpForm">
+        <div class="head_sec">
+          <div class="head_sec">
+            <div class="head_nav">
+              <div class="container-fluid">
+                <h2 class="pt-3 pb-2 head_pro">Assign Task</h2>
+                <div class="wht_top">
+                  <div class="container-fluid">
+                    <div class="row">
+                      <!-- <div class="col-md-4 col-6"></div>
+                      <div class="col-md-4 col-6"></div>
+
+                      <div class="col-md-4 col-6">
+                        
+                      </div> -->
+
+                      <!-- <h2 class="pt-3 pb-2 head_pro">Assign Project</h2> -->
+                      <div formArrayName="assigns" class="table-responsive">
+                        <table class="table">
+                          <thead>
+                            <tr>
+                              <th>Employee</th>
+                              <th>Task</th>
+                              <th>Start Date</th>
+                              <th>End Date</th>
+                              <th>Status</th>
+                              <th></th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            <tr
+                              *ngFor="
+                                let assign of assigns.controls;
+                                let i = index
+                              "
+                              [formGroupName]="i"
+                            >
+                              <td>
+                                <mat-form-field class="full-width">
+                                  <mat-label>Employee</mat-label>
+                                  <mat-select formControlName="employee">
+                                    <mat-option value="">Select</mat-option>
+                                    <mat-option
+                                      *ngFor="let option of employees"
+                                      [value]="option.employee_id"
+                                      >{{ option.employee_name }}</mat-option
+                                    >
+                                  </mat-select>
+                                  <mat-error
+                                    *ngIf="assign.get('employee')?.invalid"
+                                    >Employee is required!</mat-error
+                                  >
+                                </mat-form-field>
+                              </td>
+                              <td>
+                                <mat-form-field class="full-width">
+                                  <mat-label>Task</mat-label>
+                                  <input
+                                    matInput
+                                    type="text"
+                                    formControlName="note"
+                                  />
+                                  <mat-error *ngIf="assign.get('note').invalid"
+                                    >Note is required!</mat-error
+                                  >
+                                </mat-form-field>
+                              </td>
+                              <td>
+                                <mat-form-field class="full-width">
+                                  <mat-label>Start Date</mat-label>
+                                  <input
+                                    readonly
+                                    matInput
+                                    formControlName="startDate"
+                                    [matDatepicker]="picker"
+                                  />
+                                  <mat-datepicker-toggle
+                                    matIconSuffix
+                                    [for]="picker"
+                                  ></mat-datepicker-toggle>
+                                  <mat-datepicker #picker></mat-datepicker>
+                                  <mat-error
+                                    *ngIf="assign.get('startDate').invalid"
+                                    >Start Date is required!</mat-error
+                                  >
+                                </mat-form-field>
+                              </td>
+                              <td>
+                                <mat-form-field class="full-width">
+                                  <mat-label>End Date</mat-label>
+                                  <input
+                                    readonly
+                                    matInput
+                                    formControlName="endDate"
+                                    [matDatepicker]="picker1"
+                                  />
+                                  <mat-datepicker-toggle
+                                    matIconSuffix
+                                    [for]="picker1"
+                                  ></mat-datepicker-toggle>
+                                  <mat-datepicker #picker1></mat-datepicker>
+                                  <mat-error
+                                    *ngIf="assign.get('endDate').invalid"
+                                    >End Date is required!</mat-error
+                                  >
+                                </mat-form-field>
+                              </td>
+                              <td>
+                                <mat-form-field class="full-width">
+                                  <mat-label>Status</mat-label>
+                                  <mat-select formControlName="status">
+                                    <mat-option value="">Select</mat-option>
+                                    <mat-option value="Urgent"
+                                      >Urgent</mat-option
+                                    >
+                                    <mat-option value="Moderate"
+                                      >Moderate</mat-option
+                                    >
+                                  </mat-select>
+                                  <mat-error
+                                    *ngIf="assign.get('status').invalid"
+                                    >Status Date is required!</mat-error
+                                  >
+                                </mat-form-field>
+                              </td>
+                              <td>
+                                <button
+                                  type="button"
+                                  class="btn btn-danger"
+                                  (click)="removeAssign(i)"
+                                >
+                                  -
+                                </button>
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
+                        <button
+                          type="button"
+                          class="btn btn-primary"
+                          (click)="addAssign()"
+                        >
+                          +
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <section class="bttn_sec">
+          <div class="container-fluid">
+            <div class="row">
+              <div class="col-md-6 text-start col-6">
+                <button (click)="insertTask()" type="submit">Submit</button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </form>
+    </div>
+    <div class="view_section">
+      <div class="container-fluid">
+        <div class="row">
+          <div class="col-md-9">
+            <h3>Manage Tasks</h3>
+          </div>
+          <div class="col-md-3">
+            <mat-form-field appearance="fill" class="w-100">
+              <mat-label>Search Here..</mat-label>
+              <input
+                matInput
+                [(ngModel)]="searchKey"
+                (ngModelChange)="applySearchFilter()"
+                placeholder="Enter name"
+              />
+              <button
+                *ngIf="searchKey"
+                matSuffix
+                mat-icon-button
+                aria-label="Clear"
+                (click)="clearSearch()"
+              >
+                <mat-icon>close</mat-icon>
+              </button>
+            </mat-form-field>
+          </div>
+          <div class="col-md-12 table-responsive">
+            <table
+              mat-table
+              [dataSource]="dataSource"
+              class="mat-elevation-z8 table table-striped pb-5"
+            >
+              <ng-container matColumnDef="sno">
+                <th mat-header-cell class="tablehead" *matHeaderCellDef>Sl</th>
+                <td mat-cell *matCellDef="let element; index as i">
+                  {{ i + 1 }}
+                </td>
+              </ng-container>
+              <ng-container matColumnDef="name">
+                <th mat-header-cell class="tablehead" *matHeaderCellDef>
+                  Name
+                </th>
+                <td mat-cell *matCellDef="let element">
+                  {{ element.employee_name }}
+                </td>
+              </ng-container>
+              <ng-container matColumnDef="note">
+                <th mat-header-cell class="tablehead" *matHeaderCellDef>
+                  Task
+                </th>
+                <td mat-cell *matCellDef="let element">
+                  {{ element.note }}
+                </td>
+              </ng-container>
+              <ng-container matColumnDef="startdate">
+                <th mat-header-cell class="tablehead" *matHeaderCellDef>
+                  Start Date
+                </th>
+                <td mat-cell *matCellDef="let element">
+                  {{  element.startDate | date : "dd-MM-yyyy"}}
+                </td>
+              </ng-container>
+              <ng-container matColumnDef="enddate">
+                <th mat-header-cell class="tablehead" *matHeaderCellDef>
+                  End Date
+                </th>
+                <td mat-cell *matCellDef="let element">
+                  {{element.endDate | date : "dd-MM-yyyy"}}
+                </td>
+              </ng-container>
+              <ng-container matColumnDef="workstatus">
+                <th mat-header-cell class="tablehead" *matHeaderCellDef>
+                  Task Status
+                </th>
+                <td mat-cell *matCellDef="let element">
+                  {{ element.assignment_status }}
+                </td>
+              </ng-container>
+              
+              <ng-container matColumnDef="status">
+                <th mat-header-cell class="tablehead" *matHeaderCellDef>
+                  Task Assign Status
+                </th>
+                <td mat-cell *matCellDef="let element">
+                  {{
+                    element.employee_status == 0
+                      ? "Active"
+                      : element.employee_status == 1
+                      ? "In Progress"
+                      : element.employee_status == 2
+                      ? "Complete"
+                      : ""
+                  }}
+                </td>
+              </ng-container>
+               <ng-container matColumnDef="empnote">
+                <th mat-header-cell class="tablehead" *matHeaderCellDef>
+                  Employee Note
+                </th>
+                <td mat-cell *matCellDef="let element">
+                  {{ element.employee_note }}
+                </td>
+              </ng-container>
+              <ng-container matColumnDef="updatedate">
+                <th mat-header-cell class="tablehead" *matHeaderCellDef>
+                 Updated Date
+                </th>
+                <td mat-cell *matCellDef="let element">
+                  {{ element.	last_updated_date | date : "dd-MM-yyyy" }}
+                </td>
+              </ng-container>
+
+              <!-- <ng-container matColumnDef="action">
+                <th mat-header-cell class="tablehead" *matHeaderCellDef>
+                  Actions
+                </th>
+                <td mat-cell *matCellDef="let element">
+                  <button
+                    class="btn btn-primary"
+                    routerLink="/Task-assign/{{ element.id }}"
+                  >
+                    Edit
+                  </button>
+                </td>
+              </ng-container> -->
+              <tr
+                mat-header-row
+                *matHeaderRowDef="displayedColumns; sticky: true"
+              ></tr>
+              <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+              <tr class="mat-row" *matNoDataRow>
+                <td
+                  class="mat-cell"
+                  [colSpan]="displayedColumns.length"
+                  style="text-align: center"
+                >
+                  No records found in this table!
+                </td>
+              </tr>
+            </table>
+            <mat-paginator
+              [length]="100"
+              [pageSize]="10"
+              [pageSizeOptions]="[10, 20, 30, 40, 50, 100]"
+              aria-label="Select page"
+            >
+            </mat-paginator>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

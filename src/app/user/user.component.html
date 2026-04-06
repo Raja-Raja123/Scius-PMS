@@ -1,0 +1,801 @@
+<div class="sidebar" [class.sidebar-close]="!openSidebar">
+  <div class="hamburger-menu">
+    <input type="checkbox" id="checkbox-hamburger-menu" [(ngModel)]="openSidebar" />
+    <label class="label-hamburger-menu" for="checkbox-hamburger-menu">
+      <div class="bar"></div>
+      <div class="bar"></div>
+      <div class="bar"></div>
+    </label>
+  </div>
+  <!-- MD Role -->
+  <ul class="nav-links" id="nav-links" *ngIf="role == 2">
+    <li routerLinkActive="active">
+      <div class="dropdown-title">
+        <a class="imgg_logo" routerLink="/adminDashbord">
+          <img src="assets/image/scius_logo.png" alt="" />
+        </a>
+      </div>
+    </li>
+
+
+
+
+    <li routerLinkActive="active">
+      <div class="dropdown-title">
+        <a routerLink="/Dashbord">
+          <i class="fa-solid fa-chart-line"></i>
+
+          <span class="link_name">Dashboard</span>
+        </a>
+      </div>
+      <ul class="sub-menu">
+        <li>
+          <a routerLink="/Dashbord" class="link_name">Dashboard</a>
+        </li>
+      </ul>
+    </li>
+
+    <li routerLinkActive="active">
+      <div class="dropdown-title">
+        <a routerLink="/Invoice">
+          <i class="fa-solid fa-file-invoice"></i>
+
+          <span class="link_name">Invoice</span>
+        </a>
+      </div>
+      <ul class="sub-menu">
+        <li>
+          <a routerLink="/Invoice" class="link_name">Invoice</a>
+        </li>
+      </ul>
+    </li>
+
+
+    <li routerLinkActive="active">
+      <div class="dropdown-title">
+        <a>
+          <i class="fa-solid fa-clipboard-list"></i>
+          <span class="link_name">Projects</span>
+        </a>
+      </div>
+      <ul class="sub-menu">
+        <li>
+          <a class="link_name" routerLink="/Create-project">Create Job Indents</a>
+        </li>
+        <li>
+          <a class="link_name" routerLink="/Projects">Manage Job Cards</a>
+        </li>
+      </ul>
+    </li>
+    <li routerLinkActive="active">
+      <div class="dropdown-title">
+        <a routerLink="/Other-Timesheet">
+          <i class="fa-solid fa-sheet-plastic"></i>
+
+          <span class="link_name">Timesheet</span>
+        </a>
+      </div>
+      <ul class="sub-menu">
+        <li>
+          <a routerLink="/Employee-Timesheet" class="link_name">All Timesheets</a>
+        </li>
+        <li>
+          <a routerLink="/Reportee-Timesheet" class="link_name">Reportee TimeSheets</a>
+        </li>
+      </ul>
+    </li>
+    <li routerLinkActive="active">
+      <div class="dropdown-title">
+        <a routerLink="/Other-Timesheet">
+          <i class="fa-solid fa-users-gear"></i>
+
+          <span class="link_name">Manage Employee</span>
+        </a>
+      </div>
+      <ul class="sub-menu">
+        <li>
+          <a routerLink="/Employee-Attendance" class="link_name">All Attendance</a>
+        </li>
+        <li>
+          <a routerLink="/Manage-Leaves" class="link_name">All Leaves</a>
+        </li>
+      </ul>
+    </li>
+    <li routerLinkActive="active">
+      <div class="dropdown-title">
+        <a>
+          <i class="fa-solid fa-chart-pie"></i>
+
+          <span class="link_name">Reporting & Analytics</span>
+        </a>
+      </div>
+      <ul class="sub-menu">
+        <li>
+          <a class="link_name" routerLink="/Project-Report">Project Reports</a>
+        </li>
+        <li>
+          <a class="link_name" routerLink="/Financial-Report">Financial Reports</a>
+        </li>
+        <li>
+          <a class="link_name" routerLink="/Critical-Project-Report">Critical Project Reports</a>
+        </li>
+      </ul>
+    </li>
+
+    <li routerLinkActive="active">
+      <div class="dropdown-title">
+        <a>
+          <i class="fa-solid fa-gear"></i>
+          <span class="link_name">Settings</span>
+        </a>
+      </div>
+      <ul class="sub-menu">
+        <li>
+          <a class="link_name">Settings</a>
+        </li>
+
+        <li>
+          <a class="link_name" routerLink="/Change-Password">Change Password</a>
+        </li>
+      </ul>
+    </li>
+  </ul>
+
+  <!-- End of MD ROle -->
+  <!-- PM Role -->
+  <ul class="nav-links" id="nav-links" *ngIf="role == 3">
+    <li routerLinkActive="active">
+      <div class="dropdown-title">
+        <a class="imgg_logo" routerLink="/Dashbord">
+          <img src="assets/image/scius_logo.png" alt="" />
+        </a>
+      </div>
+    </li>
+
+    <li routerLinkActive="active">
+      <div class="dropdown-title">
+        <a routerLink="/Dashbord">
+          <i class="fa-solid fa-gauge"></i>
+          <span class="link_name">Dashboard</span>
+        </a>
+      </div>
+      <ul class="sub-menu">
+        <li><a routerLink="/Dashbord" class="link_name">Dashboard</a></li>
+      </ul>
+    </li>
+    <li routerLinkActive="active">
+      <div class="dropdown-title">
+        <a>
+          <i class="fa-solid fa-user-clock"></i>
+          <span class="link_name">Attendance</span>
+        </a>
+      </div>
+      <ul class="sub-menu">
+        <li>
+          <a class="link_name" routerLink="/Attendance">Attendance</a>
+        </li>
+      </ul>
+    </li>
+
+
+    <li routerLinkActive="active">
+      <div class="dropdown-title">
+        <a>
+          <i class="fa-solid fa-diagram-project"></i>
+          <span class="link_name">Projects</span>
+        </a>
+      </div>
+      <ul class="sub-menu">
+        <li>
+          <a class="link_name" routerLink="/Projects">Manage Job Cards</a>
+        </li>
+        <li>
+          <a class="link_name" routerLink="/Estimate-Catagory">Estimate Category</a>
+        </li>
+      </ul>
+    </li>
+    <li routerLinkActive="active">
+      <div class="dropdown-title">
+        <a>
+          <i class="fa-solid fa-user-minus"></i>
+          <span class="link_name">Leave</span>
+        </a>
+      </div>
+      <ul class="sub-menu">
+        <li>
+          <a class="link_name" routerLink="/Apply-Leave">Apply Leave</a>
+        </li>
+        <li>
+          <a class="link_name" routerLink="/Manage-Leaves">Manage Team's Leave</a>
+        </li>
+        <li>
+          <a class="link_name" routerLink="/Holidaylist">Holiday List</a>
+        </li>
+      </ul>
+    </li>
+    <li routerLinkActive="active">
+      <div class="dropdown-title">
+        <a>
+          <i class="fa-solid fa-list-check"></i>
+          <span class="link_name">Task</span>
+        </a>
+      </div>
+      <ul class="sub-menu">
+        <li>
+          <a class="link_name" routerLink="/Assign-Task">Task Assign</a>
+        </li>
+        <li>
+          <a class="link_name" routerLink="/Task-Details">Tasks</a>
+        </li>
+      </ul>
+    </li>
+
+    <li routerLinkActive="active">
+      <div class="dropdown-title">
+        <a>
+          <i class="fa-solid fa-clock-rotate-left"></i>
+          <span class="link_name">Timesheets</span>
+        </a>
+      </div>
+      <ul class="sub-menu">
+        <li>
+          <a class="link_name" routerLink="/Timesheet"> Timesheet</a>
+        </li>
+        <li>
+          <a class="link_name" routerLink="/Team-Timesheets">Teams Timesheets</a>
+        </li>
+        <li>
+          <a routerLink="/Reportee-Timesheet" class="link_name">Reportee Timesheets</a>
+        </li>
+      </ul>
+    </li>
+
+    <!-- <li routerLinkActive="active">
+      <div class="dropdown-title">
+        <a routerLink="/Report">
+          <i class="fa-solid fa-chart-line"></i>
+          <span class="link_name">Reporting</span>
+        </a>
+      </div>
+      <ul class="sub-menu">
+        <li><a class="link_name" routerLink="/Report">Project Reports</a></li>
+      </ul>
+    </li> -->
+
+    <!-- Settings -->
+    <li routerLinkActive="active">
+      <div class="dropdown-title">
+        <a>
+          <i class="fa-solid fa-gear"></i>
+          <span class="link_name">Settings</span>
+        </a>
+      </div>
+      <ul class="sub-menu">
+        <li>
+          <a class="link_name">Settings</a>
+        </li>
+        <li>
+          <a class="link_name" routerLink="/Change-Password">Change Password</a>
+        </li>
+      </ul>
+    </li>
+  </ul>
+
+  <!-- End of PM ROle -->
+  <!-- HR Role -->
+  <ul class="nav-links" id="nav-links" *ngIf="role == 4">
+    <li routerLinkActive="active">
+      <div class="dropdown-title">
+        <a class="imgg_logo" routerLink="/Dashbord">
+          <img src="assets/image/scius_logo.png" alt="" />
+        </a>
+      </div>
+    </li>
+
+    <li routerLinkActive="active">
+      <div class="dropdown-title">
+        <a routerLink="/Dashbord">
+          <i class="fa-solid fa-chart-line"></i>
+
+          <span class="link_name">Dashboard</span>
+        </a>
+      </div>
+      <ul class="sub-menu">
+        <li>
+          <a routerLink="/Dashbord" class="link_name">Dashboard</a>
+        </li>
+      </ul>
+    </li>
+
+    <li routerLinkActive="active">
+      <div class="dropdown-title">
+        <a>
+          <i class="fa-solid fa-users-gear"></i>
+          <span class="link_name">Employee</span>
+        </a>
+      </div>
+      <ul class="sub-menu">
+        <li>
+          <a class="link_name" routerLink="/Register-Employee">Manage Employee</a>
+        </li>
+      </ul>
+    </li>
+
+    <li routerLinkActive="active">
+      <div class="dropdown-title">
+        <a>
+          <i class="fa-solid fa-clock-rotate-left"></i>
+          <span class="link_name">Timesheets</span>
+        </a>
+      </div>
+      <ul class="sub-menu">
+        <!-- <li>
+          <a class="link_name" routerLink="/Timesheet">Timesheet</a>
+        </li> -->
+        <li>
+          <a class="link_name" routerLink="/Employee-Timesheet">Employee Timesheet</a>
+        </li>
+        <li>
+          <a class="link_name" routerLink="/PM-Timesheets">PM Timesheets</a>
+        </li>
+      </ul>
+    </li>
+    <li routerLinkActive="active">
+      <div class="dropdown-title">
+        <a>
+          <i class="fa-solid fa-clipboard-list"></i>
+          <span class="link_name"> Clients</span>
+        </a>
+      </div>
+      <ul class="sub-menu">
+        <li>
+          <a class="link_name" routerLink="/Client">Manage Clients</a>
+        </li>
+      </ul>
+    </li>
+    <li routerLinkActive="active">
+      <div class="dropdown-title">
+        <a>
+          <i class="fa-solid fa-clipboard-list"></i>
+          <span class="link_name">Masters</span>
+        </a>
+      </div>
+      <ul class="sub-menu">
+        <li>
+          <a class="link_name" routerLink="/Department">Department</a>
+        </li>
+        <li>
+          <a class="link_name" routerLink="/Subdepartment">Subdepartmet</a>
+        </li>
+        <li>
+          <a class="link_name" routerLink="/Gradename-Master">Grade Master</a>
+        </li>
+        <li>
+          <a class="link_name" routerLink="/Grading-Master">Salary Grading</a>
+        </li>
+        <li>
+          <a class="link_name" routerLink="/Leave-category">Leave Category</a>
+        </li>
+        <li>
+          <a class="link_name" routerLink="/Reporting-Hierarchy">Reporting Hierarchy</a>
+        </li>
+      </ul>
+    </li>
+    <li routerLinkActive="active">
+      <div class="dropdown-title">
+        <a>
+          <i class="fa-solid fa-user-clock"></i>
+          <span class="link_name">Attendance</span>
+        </a>
+      </div>
+      <ul class="sub-menu">
+        <li>
+          <a class="link_name" routerLink="/Employee-Attendance">Employee Attendance</a>
+        </li>
+        <!-- <li>
+          <a class="link_name" routerLink="/Employee-list"
+            >Employee List</a
+          >
+        </li> -->
+      </ul>
+    </li>
+    <li routerLinkActive="active">
+      <div class="dropdown-title">
+        <a>
+          <i class="fa-solid fa-user-minus"></i>
+          <span class="link_name">Leaves & Holidays</span>
+        </a>
+      </div>
+      <ul class="sub-menu">
+        <li>
+          <a class="link_name" routerLink="/Manage-Leaves">Manage Employee Leaves</a>
+        </li>
+        <li>
+          <a class="link_name" routerLink="/Holiday-Master">Holiday Master</a>
+        </li>
+      </ul>
+    </li>
+
+    <li routerLinkActive="active">
+      <div class="dropdown-title">
+        <a>
+          <i class="fa-solid fa-chart-pie"></i>
+
+          <span class="link_name">Reporting & Analytics</span>
+          >
+        </a>
+      </div>
+      <ul class="sub-menu">
+        <li>
+          <a class="link_name" routerLink="/Timesheet-Comparison">Timesheet Reports</a>
+        </li>
+        <li>
+          <a class="link_name" routerLink="/Report">Leave Reports</a>
+        </li>
+      </ul>
+    </li>
+
+    <li routerLinkActive="active">
+      <div class="dropdown-title">
+        <a>
+          <i class="fa-solid fa-gear"></i>
+          <span class="link_name">Settings</span>
+        </a>
+      </div>
+      <ul class="sub-menu">
+        <li>
+          <a class="link_name">Settings</a>
+        </li>
+
+        <li>
+          <a class="link_name" routerLink="/Change-Password">Change Password</a>
+        </li>
+      </ul>
+    </li>
+  </ul>
+  <!-- End of HR ROle -->
+  <!-- BD Role -->
+  <ul class="nav-links" id="nav-links" *ngIf="role == 5">
+    <li routerLinkActive="active">
+      <div class="dropdown-title">
+        <a class="imgg_logo" routerLink="/Dashbord">
+          <img src="assets/image/scius_logo.png" alt="" />
+        </a>
+      </div>
+    </li>
+
+    <li routerLinkActive="active">
+      <div class="dropdown-title">
+        <a routerLink="/Dashbord">
+          <i class="fa-solid fa-chart-line"></i>
+          <span class="link_name">Dashboard</span>
+        </a>
+      </div>
+      <ul class="sub-menu">
+        <li>
+          <a routerLink="/Dashbord" class="link_name">Dashboard</a>
+        </li>
+      </ul>
+    </li>
+
+    <li routerLinkActive="active">
+      <div class="dropdown-title">
+        <a>
+          <i class="fa-solid fa-users-gear"></i>
+          <span class="link_name">Job Indents</span>
+        </a>
+      </div>
+      <ul class="sub-menu">
+        <li>
+          <a class="link_name" routerLink="/Create-project">Create Job Indents</a>
+        </li>
+        <li>
+          <a class="link_name" routerLink="/Projects">Manage Job Cards</a>
+        </li>
+        <!-- <li>
+          <a class="link_name" routerLink="/Project">Project Dashboard</a>
+        </li> -->
+      </ul>
+    </li>
+
+    <li routerLinkActive="active">
+      <div class="dropdown-title">
+        <a>
+          <i class="fa-solid fa-clipboard-list"></i>
+          <span class="link_name"> Clients</span>
+        </a>
+      </div>
+      <ul class="sub-menu">
+        <li>
+          <a class="link_name" routerLink="/Client">Manage Clients</a>
+        </li>
+      </ul>
+    </li>
+
+    <!-- <li routerLinkActive="active">
+      <div class="dropdown-title">
+        <a>
+          <i class="fa-solid fa-chart-pie"></i>
+         
+          <span class="link_name">Reporting & Analytics</span>
+          
+        </a>
+      </div>
+      <ul class="sub-menu">
+        <li>
+          <a class="link_name" routerLink="/Report">Project Reports</a>
+        </li>
+        <li>
+          <a class="link_name" routerLink="/Report">Task Reports</a>
+        </li>
+      </ul>
+    </li> -->
+
+    <li routerLinkActive="active">
+      <div class="dropdown-title">
+        <a>
+          <i class="fa-solid fa-gear"></i>
+          <span class="link_name">Settings</span>
+        </a>
+      </div>
+      <ul class="sub-menu">
+        <li>
+          <a class="link_name">Settings</a>
+        </li>
+
+        <li>
+          <a class="link_name" routerLink="/Change-Password">Change Password</a>
+        </li>
+      </ul>
+    </li>
+  </ul>
+  <!--End of BD Role -->
+  <!--Finance Role -->
+  <ul class="nav-links" id="nav-links" *ngIf="role == 6">
+    <li routerLinkActive="active">
+      <div class="dropdown-title">
+        <a class="imgg_logo" routerLink="/Dashbord">
+          <img src="assets/image/scius_logo.png" alt="" />
+        </a>
+      </div>
+    </li>
+
+    <li routerLinkActive="active">
+      <div class="dropdown-title">
+        <a routerLink="/Dashbord">
+          <i class="fa-solid fa-chart-line"></i>
+          <!-- Updated icon -->
+          <span class="link_name">Dashboard</span>
+        </a>
+      </div>
+      <ul class="sub-menu">
+        <li>
+          <a routerLink="/Dashbord" class="link_name">Dashboard</a>
+        </li>
+      </ul>
+    </li>
+
+    <li routerLinkActive="active">
+      <div class="dropdown-title">
+        <a>
+          <i class="fa-solid fa-clipboard-list"></i>
+          <span class="link_name">Projects</span>
+        </a>
+      </div>
+      <ul class="sub-menu">
+        <li>
+          <a class="link_name" routerLink="/Projects">Manage Job Cards</a>
+        </li>
+      </ul>
+    </li>
+
+    <!-- <li routerLinkActive="active">
+      <div class="dropdown-title">
+        <a>
+          <i class="fa-solid fa-clipboard-list"></i>
+          <span class="link_name">Timesheets</span>
+        </a>
+      </div>
+      <ul class="sub-menu">
+        <li>
+          <a class="link_name" routerLink="/Timesheet">Update Timesheets</a>
+        </li>
+      </ul>
+    </li> -->
+
+    <li routerLinkActive="active">
+      <div class="dropdown-title">
+        <a>
+          <i class="fa-solid fa-gear"></i>
+          <span class="link_name">Settings</span>
+        </a>
+      </div>
+      <ul class="sub-menu">
+        <li>
+          <a class="link_name">Settings</a>
+        </li>
+
+        <li>
+          <a class="link_name" routerLink="/Change-Password">Change Password</a>
+        </li>
+      </ul>
+    </li>
+  </ul>
+  <!--End of Finance Role -->
+  <!--Emp Role -->
+  <ul class="nav-links" id="nav-links" *ngIf="role == 0">
+    <li routerLinkActive="active">
+      <div class="dropdown-title">
+        <a class="imgg_logo" routerLink="/Dashbord">
+          <img src="assets/image/scius_logo.png" alt="" />
+        </a>
+      </div>
+    </li>
+
+    <li routerLinkActive="active">
+      <div class="dropdown-title">
+        <a routerLink="/Dashbord">
+          <i class="fa-solid fa-chart-line"></i>
+
+          <span class="link_name">Dashboard</span>
+        </a>
+      </div>
+      <ul class="sub-menu">
+        <li>
+          <a routerLink="/Dashbord" class="link_name">Dashboard</a>
+        </li>
+      </ul>
+    </li>
+
+    <li routerLinkActive="active">
+      <div class="dropdown-title">
+        <a>
+          <i class="fa-solid fa-clipboard-list"></i>
+          <span class="link_name">Projects</span>
+        </a>
+      </div>
+      <ul class="sub-menu">
+        <li>
+          <a class="link_name" routerLink="/Projects">Projects</a>
+        </li>
+        <li>
+          <a class="link_name" routerLink="/Task-Details">Tasks</a>
+        </li>
+      </ul>
+    </li>
+    <li routerLinkActive="active">
+      <div class="dropdown-title">
+        <a>
+          <i class="fa-solid fa-user-clock"></i>
+          <span class="link_name">Attendance</span>
+        </a>
+      </div>
+      <ul class="sub-menu">
+        <li>
+          <a class="link_name" routerLink="/Attendance">Attendance</a>
+        </li>
+      </ul>
+    </li>
+    <li routerLinkActive="active">
+      <div class="dropdown-title">
+        <a>
+          <i class="fa-solid fa-user-minus"></i>
+          <span class="link_name">Leave</span>
+        </a>
+      </div>
+      <ul class="sub-menu">
+        <li>
+          <a class="link_name" routerLink="/Apply-Leave">Apply Leave</a>
+        </li>
+        <li>
+          <a class="link_name" routerLink="/Manage-Leaves">Manage Team's Leave</a>
+        </li>
+        <li>
+          <a class="link_name" routerLink="/Holidaylist">Holiday List</a>
+        </li>
+      </ul>
+    </li>
+    <li routerLinkActive="active">
+      <div class="dropdown-title">
+        <a>
+          <i class="fa-solid fa-clipboard-list"></i>
+          <span class="link_name">Timesheets</span>
+        </a>
+      </div>
+      <ul class="sub-menu">
+        <li>
+          <a class="link_name" routerLink="/Timesheet">Update Timesheets</a>
+        </li>
+        <li>
+          <a routerLink="/Reportee-Timesheet" class="link_name">Reportee Timesheets</a>
+        </li>
+        <!-- <li>
+          <a routerLink="/Other-Timesheet" class="link_name">Time Sheet</a>
+        </li> -->
+      </ul>
+    </li>
+
+    <li routerLinkActive="active">
+      <div class="dropdown-title">
+        <a>
+          <i class="fa-solid fa-gear"></i>
+          <span class="link_name">Settings</span>
+        </a>
+      </div>
+      <ul class="sub-menu">
+        <li>
+          <a class="link_name">Settings</a>
+        </li>
+
+        <li>
+          <a class="link_name" routerLink="/Change-Password">Change Password</a>
+        </li>
+      </ul>
+    </li>
+  </ul>
+  <!--End of emp Role -->
+</div>
+
+<section class="home-section">
+  <section class="dash_sec">
+    <div class="container-fluid">
+      <div class="row">
+        <div class="col-md-6">
+          <div class="topbar_fst">
+            <h3>
+              {{
+              role == 2
+              ? "MD"
+              : role == 3
+              ? "PM"
+              : role == 4
+              ? "HR"
+              : role == 5
+              ? "BD"
+              : role == 6
+              ? "Finance"
+              : "Employee"
+              }}
+              Dashboard
+            </h3>
+            <p>{{ greeting }}, {{ name }}</p>
+          </div>
+        </div>
+        <div class="col-md-6 topbar_scnd">
+          <!-- <div *ngIf="role ==0">
+            <p *ngIf="isSignedIn" class="timer-display">
+              {{ formatRemainingTime() }}
+            </p>
+            <p *ngIf="!isSignedIn">
+              <button
+                class="btn btn-primary-light"
+                (click)="signIn()"
+                [disabled]="isDisabled"
+              >
+                <i class="fa-solid fa-sign-in"></i> Clock in
+              </button>
+            </p>
+            <p *ngIf="isSignedIn">
+              <button
+                class="btn btn-primary-light"
+                (click)="signOut()"
+                [disabled]="isDisabled1"
+              >
+                <i class="fa-solid fa-sign-out"></i> Clock Out
+              </button>
+            </p>
+          </div> -->
+
+          <p>
+            <a (click)="removeValue()"><i class="fa-solid fa-power-off"></i>Logout</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section>
+    <div class="home-view">
+      <router-outlet></router-outlet>
+    </div>
+  </section>
+</section>

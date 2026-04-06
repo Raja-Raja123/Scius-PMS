@@ -1,0 +1,114 @@
+<section style="min-height: 90vh">
+  <div class="main_view">
+    <div class="col-md-12">
+      <div class="btnshowwwdiv btn_top">
+        <!-- <button (click)="onBtnclick()" class="btn_submit">
+          {{ visible ? "Add Employee" : "Manage Employees" }}
+        </button> -->
+      </div>
+    </div>
+     <div class="1view_section" >
+      <div class="container-fluid">
+        <div class="row">
+          <div class="col-md-12">
+            <h3>Employee Records</h3>
+            <div class="col-md-3">
+              <mat-form-field appearance="fill" class="w-100">
+                <mat-label>Search Here..</mat-label>
+                <input
+                  matInput
+                  [(ngModel)]="searchKey"
+                  (ngModelChange)="applySearchFilter()"
+                  placeholder="Enter Employee Name"
+                  class="form-control"
+                />
+                <button
+                  *ngIf="searchKey"
+                  matSuffix
+                  mat-icon-button
+                  aria-label="Clear"
+                  (click)="clearSearch()"
+                >
+                  <mat-icon>close</mat-icon>
+                </button>
+              </mat-form-field>
+            </div>
+          </div>
+          <div class="col-md-12">
+            <div class="campaign-table">
+              <table class="table table-borderless">
+                <thead>
+                  <tr>
+                    <th></th>
+                    <th>Name</th>
+                    <th>Emp ID</th>
+                    <th>Location</th>
+                    <th>Designation</th>
+                    <th>Email</th>
+                    <th>Status</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr
+                    *ngFor="let element of paginatedEmployees; let i = index"
+                    class="employee-card"
+                  >
+                    <td>
+                      <div class="employee-avatar avatar-default">
+                        <ng-container *ngIf="element.image; else initials">
+                          <img
+                            [src]="imgUrl + '/' + element?.image"
+                            alt="Avatar"
+                            style="width: 100%; height: 100%; object-fit: cover"
+                          />
+                        </ng-container>
+                      </div>
+                      <ng-template #initials>
+                        {{ element.Name?.charAt(0) }}
+                      </ng-template>
+                    </td>
+                    <td>
+                      {{ element.name }}
+                    </td>
+                    <td>{{ element.emp_id }}</td>
+                    <td>{{ element.place }}</td>
+                    <td>{{ element.designation }}</td>
+                    <td>{{ element.email }}</td>
+                    <td>
+                      <span class="badge status-badge">Active</span>
+                    </td>
+                    <td>
+                      <a
+                        class="btn-icon btn-view"
+                        [routerLink]="'/employeedetails/' + element.id"
+                        title="View"
+                      >
+                        <i class="fas fa-bars"></i>
+                      </a>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+              <div *ngIf="employees?.length == 0" class="no-data">
+                <i class="fas fa-users"></i>
+                <div>No records found in this table!</div>
+              </div>
+            </div>
+            <div class="pagination">
+              <mat-paginator
+                [length]="length"
+                [pageSize]="pageSize"
+                [pageIndex]="pageIndex"
+                [pageSizeOptions]="[10, 20, 50, 100]"
+                showFirstLastButtons
+                (page)="onPageChange($event)"
+              >
+              </mat-paginator>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

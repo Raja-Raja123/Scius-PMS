@@ -1,0 +1,72 @@
+<section style="min-height: 90vh">
+  <div class="main_view">
+    <div class="container-fluid mt-3">
+      <h3 class="pt-3 pb-2 head_pro">
+        {{ projectData?.project_name }}:Milestone Update
+      </h3>
+      <table class="table table-bordered">
+        <thead>
+          <tr>
+            <th>Milestone Name</th>
+            <th>Description</th>
+            <th>Percentage (%)</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let row of Deliverableddata; let i = index">
+            <td>{{ row.milestone_name }}</td>
+            <td>{{ row.description }}</td>
+            <td>{{ row.percentage }} %</td>
+
+            <td>
+              <ng-container *ngIf="editIndex === i; else viewMode">
+                <select
+                  [(ngModel)]="row.newStatus"
+                  class="form-select form-select-sm"
+                >
+                  <option [value]="0">Pending</option>
+                  <option [value]="1">Completed</option>
+                </select>
+              </ng-container>
+
+              <ng-template #viewMode>
+                <span
+                  class="badge"
+                  [ngClass]="{
+                    'bg-danger': row.status == 0,
+                    'bg-success': row.status == 1
+                  }"
+                >
+                  {{ row.status == 1 ? "Completed" : "Pending" }}
+                </span>
+              </ng-template>
+            </td>
+
+            <td>
+              <ng-container *ngIf="editIndex === i; else normalActions">
+                <button
+                  class="btn btn-sm btn-success me-1"
+                  (click)="saveStatus(row, i)"
+                >
+                  <i class="fa fa-save"></i>
+                </button>
+                <button class="btn btn-sm btn-secondary" (click)="cancelEdit()">
+                  <i class="fa fa-times"></i>
+                </button>
+              </ng-container>
+
+              <ng-template #normalActions>
+                <button class="btn btn-sm btn-primary" (click)="editRow(i)">
+                  <i class="fa fa-edit"></i>
+                </button>
+              </ng-template>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>

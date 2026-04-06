@@ -1,0 +1,31 @@
+th {
+    background-color: #7bb342 !important;
+    color: #ffffff !important;
+    font-weight: 600;
+    padding: .5rem .5rem !important;
+    text-align: left;
+    text-transform: uppercase;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+    border-right: 2px solid #fff;
+}
+
+th:last-child {
+    border-top-right-radius: 10px !important;
+}
+
+th:first-child {
+    border-top-left-radius: 10px !important;
+}
+.btn-primary-f{
+  background-color: #002f6d;
+  color: #fff;
+}
+.btn-danger-d{
+    background-color: #c80000;
+    color: #fff;
+}
+.btn-primary-s{
+    background-color: #51a200;
+    color: #fff;
+}

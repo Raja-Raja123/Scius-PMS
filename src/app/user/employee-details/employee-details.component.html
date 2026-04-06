@@ -1,0 +1,455 @@
+<div class="conainer-fluid imgg-new">
+  <img src="assets/image/2.png" alt="" />
+</div>
+<div class="log-sec" style="height: 200px">
+  <div class="container-fluid">
+    <div class="row" style="background-color: #fff">
+      <div class="col-md-3">
+        <div>
+          <div class="profile-card">
+            <img
+              *ngIf="employeeData?.image"
+              class="chatimageperson"
+              [src]="imgUrl + '/' + employeeData?.image"
+              alt="Profile Picture"
+              id="profile-img"
+            />
+            <img
+              *ngIf="!employeeData?.image"
+              src="assets/image/no.png"
+              alt="Profile Picture"
+              id="profile-img"
+            />
+            <h3>
+              {{ employeeData?.name }}
+            </h3>
+            <p>{{ employeeData?.designation }}</p>
+            <!-- <p style="color: green">Present</p> -->
+            <div class="flexx_btn" *ngIf="role == 4">
+              <button
+                class="butt"
+                routerLink="/employeeupdate/{{ employeeData?.id }}"
+              >
+                Edit
+              </button>
+              <button class="butt2" (click)="deleteEmployee(employeeData?.id)">
+                Delete
+              </button>
+            </div>
+          </div>
+          <!-- <div class="report-card">
+            <img
+              src="assets/image/no.png"
+              alt="Profile Image"
+              class="profile-img"
+            />
+            <div class="report-info">
+              <h3>Reporting To</h3>
+              <p class="emp-id">ZY190 - <strong>Jones Terri</strong></p>
+              <p class="status">Present</p>
+            </div>
+          </div> -->
+          <div class="reportees-card">
+            <h3>Summary</h3>
+            <div class="reportee">
+              <div class="reportee-info">
+                <h6>Reporting to:</h6>
+                <p class="emp-id">
+                  <strong>{{ employeeData?.reporting_manager_name }}</strong>
+                </p>
+              </div>
+            </div>
+            <div class="reportee">
+              <div class="reportee-info">
+                <h6>Projects</h6>
+                <p class="emp-id">
+                  <strong>{{ projectNames }}</strong>
+                </p>
+              </div>
+            </div>
+            
+
+            <div class="reportee">
+              <h6>Tasks</h6>
+              <div class="reportee-info">
+                <ul>
+                  <li class="emp-id">
+                    Total Tasks: <strong>{{ totaltask }}</strong>
+                  </li>
+                  <li class="emp-id">
+                    Total Completed Tasks:
+                    <strong>{{ totalcompletetask }}</strong>
+                  </li>
+                </ul>
+              </div>
+            </div>
+            <!-- <div class="reportee">
+              <h6>Available Leaves</h6>
+              <div class="reportee-info">
+                <ul>
+                  <li class="emp-id">
+                    Total Leaves:<strong>{{ totalLeaves }}</strong>
+                  </li>
+                  <li class="emp-id" *ngFor="let row of leavebalance">
+                    {{ row.leaveType }}:
+                    <strong>{{ row.currentBalance }}</strong>
+                  </li>
+                </ul>
+              </div>
+            </div> -->
+          </div>
+        </div>
+      </div>
+      <div class="col-md-9">
+        <div class="menu">
+          <a
+            [class.active]="activeTab === 'profile'"
+            (click)="onTabClick('profile')"
+            >Profile</a
+          >
+          <a
+            [class.active]="activeTab === 'leave'"
+            (click)="onTabClick('leave')"
+            >Leave</a
+          >
+          <a
+            [class.active]="activeTab === 'attendance'"
+            (click)="onTabClick('attendance')"
+            >Attendance</a
+          >
+          <!-- <a
+            [class.active]="activeTab === 'documents'"
+            (click)="onTabClick('documents')"
+            >Documents</a
+          > -->
+          <!-- <a
+            [class.active]="activeTab === 'salaryslip'"
+            (click)="onTabClick('salaryslip')"
+            >Salary Slip</a
+          > -->
+          <a
+            [class.active]="activeTab === 'projects'"
+            (click)="onTabClick('projects')"
+            >Projects</a
+          >
+          <!-- <a href="#"></a>
+          <a href="#"></a> -->
+        </div>
+        <div class="tab-content">
+          <div *ngIf="activeTab === 'profile'">
+            <div class="flex_div">
+              <div class="timeline">
+                <div class="timeline-item">
+                  <h6 class="font-itaa">Basic Information</h6>
+                  <p>
+                    <strong>Name:</strong> {{ employeeData?.name }}
+                   
+                  </p>
+                  <p>
+                    <strong>Designation:</strong>
+                    {{ employeeData?.designation }}
+                  </p>
+                  <p>
+                    <strong>Date of Joining:</strong>
+                    {{ employeeData?.doj | date : "d MMM yyyy" }}
+                  </p>
+                  <p><strong>Email:</strong> {{ employeeData?.email }}</p>
+                  <p><strong>Phone:</strong> {{ employeeData?.mob }}</p>
+                </div>
+                <div class="timeline-item">
+                  <h6 class="font-itaa">Personal Details</h6>
+                  <p>
+                    <strong>Aadhar No.:</strong> {{ employeeData?.aadhar_number }}
+                  </p>
+                  <p >
+                    <strong>PAN/DL/Passport No.:</strong>
+                    {{ employeeData?.pancard }}
+                  </p>
+                  <p>
+                    <strong>Date of Birth:</strong>
+                    {{ employeeData?.dob | date : "d MMM yyyy" }}
+                  </p>
+                  <p>
+                    <strong>Blood Group:</strong>
+                    {{ employeeData?.blood_group }}
+                  </p>
+                  <p>
+                    <strong>Permanent Address:</strong>
+                    {{ employeeData?.permanent_address }}
+                  </p>
+                  <p>
+                    <strong>Current Address:</strong>
+                    {{ employeeData?.place }}
+                  </p>
+                </div>
+              </div>
+              <div class="timeline">
+                <div class="timeline-item">
+                  <h6 class="font-itaa">Organization Details</h6>
+                   <p>
+                    <strong>Department Name:</strong>
+                    {{ employeeData?.department_name }}
+                  </p>
+                  <p>
+                    <strong>Subdepartment Name:</strong>
+                    {{ employeeData?.subdepartment_name }}
+                  </p>
+                  <p>
+                    <strong>Employee Type:</strong>
+                    {{
+                      employeeData?.employee_type == 1
+                        ? "Full Time"
+                        : "Probation"
+                    }}
+                  </p>
+                  <p>
+                    <strong>Employee ID:</strong> {{ employeeData?.emp_id }}
+                  </p>
+                  <p>
+                    <strong>Salry Grade:</strong>
+                    {{ employeeData?.salary_grade_name }}
+                  </p>
+                  <p>
+                    <strong>Basic Salary:</strong>
+                    {{ employeeData?.monthly_salary }}
+                  </p>
+                  
+                  <p>
+                    <strong>Salary Type:</strong>
+                    {{ employeeData?.salary_type == 1 ? "Monthly" :employeeData?.salary_type == 0? "Hourly":employeeData?.salary_type == 2?"Daily":"" }}
+                  </p>
+                  <!-- <p>
+                    <strong>Recruitment Agency Name:</strong>
+                    {{ employeeData?.recruitmentname }}
+                  </p> -->
+                </div>
+                <div class="timeline-item">
+                  <h6 class="font-itaa">Account Details</h6>
+                  <p>
+                    <strong>Account Holder Name:</strong>
+                    {{ employeeData?.accountHolderName }}
+                  </p>
+                  <p>
+                    <strong>Account No.:</strong>
+                    {{ employeeData?.accountNumber }}
+                  </p>
+                  <p>
+                    <strong>IFSC Code:</strong> {{ employeeData?.ifscCode }}
+                  </p>
+                  <p>
+                    <strong>Bank Name / Branch:</strong>
+                    {{ employeeData?.bankName }}, {{ employeeData?.branch }}
+                  </p>
+                </div>
+              </div>
+
+              <div class="timeline">
+                <div class="timeline-item">
+                  <h6 class="font-itaa">Employee Documents</h6>
+                  <p>
+                    <a
+                      href="{{ imgUrl }}/{{ employeeData?.image }}"
+                      target="_blank"
+                    >
+                      <i class="fas fa-image"></i> View Image
+                    </a>
+                  </p>
+                  <p>
+                    <a
+                      href="{{ imgUrl }}/{{ employeeData?.emp_doc }}"
+                      download="{{ employeeData?.Name }}_document"
+                      target="_blank"
+                    >
+                      <i class="fas fa-file-pdf"></i> View Documents
+                    </a>
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div *ngIf="activeTab === 'leave'">
+            <div class="">
+              <div class="table-responsive">
+                <table class="table table-bordered table-striped table_trrd">
+                  <thead>
+                    <tr>
+                      <th scope="col">Sl No.</th>
+                      <th scope="col">From</th>
+                      <th scope="col">To</th>
+                      <th scope="col">Status</th>
+                    </tr>
+                  </thead>
+                  <tbody class="">
+                    <tr *ngFor="let data of leavedata; let i = index">
+                      <td>
+                        <span class="">{{ i + 1 }}</span>
+                      </td>
+
+                      <td>
+                        <span class="">{{ data.leaveFrom }}</span>
+                      </td>
+                      <td>
+                        <span class="">{{ data.leaveTo }}</span>
+                      </td>
+                      <td *ngIf="data.status == 1">
+                        <span class="badge bg-success-transparent"
+                          >Approved</span
+                        >
+                      </td>
+                      <td *ngIf="data.status == 0">
+                        <span class="badge bg-danger-transparent"
+                          >Not Approved</span
+                        >
+                      </td>
+                      <td *ngIf="data.status == 2">
+                        <span class="badge bg-danger-transparent"
+                          >Rejected</span
+                        >
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+          <div *ngIf="activeTab === 'attendance'">
+            <div class="">
+              <div class="table-responsive">
+                <table class="table table-bordered table-striped table_trrd">
+                  <thead>
+                    <tr>
+                      <th scope="col">Sl No.</th>
+                      <th scope="col">Date</th>
+                      <th scope="col">Sign In</th>
+                      <th scope="col">Sign Out</th>
+                      <th scope="col">Hours</th>
+                    </tr>
+                  </thead>
+                  <tbody class="">
+                    <tr *ngFor="let data of attendancedata; let i = index">
+                      <td>
+                        <span class="">{{ i + 1 }}</span>
+                      </td>
+
+                      <td>
+                        <span class="">{{
+                          data.signIn | date : "yyyy-MM-dd"
+                        }}</span>
+                      </td>
+                      <td>
+                        <span class="">{{
+                          data.signIn | date : "HH:mm:ss"
+                        }}</span>
+                      </td>
+                      <td>
+                        <span class="">{{
+                          data.signout | date : "HH:mm:ss"
+                        }}</span>
+                      </td>
+                      <td *ngIf="data.hours >= 9">
+                        <span class="badge bg-success-transparent">{{
+                          data.hours
+                        }}</span>
+                      </td>
+                      <td *ngIf="data.hours < 9">
+                        <span class="badge bg-danger-transparent">{{
+                          data.hours
+                        }}</span>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+          <div *ngIf="activeTab === 'documents'">
+            <!-- <div class="">
+              <div class="mtt_dic">
+                <ul class="">
+                 
+                  <li class="nav-item timeline-item-2 blue-2" role="presentation">
+                    <button
+                      class="btn"
+                      (click)="
+                        openDialog(1, employeeData?.id, '1000ms', '700ms')
+                      "
+                    >
+                      Offer Letter
+                    </button>
+                  </li>
+                  <li class="nav-item timeline-item-2 blue-2" role="presentation">
+                    <button
+                      class="btn"
+                      (click)="
+                        openDialog(2, employeeData?.id, '1000ms', '700ms')
+                      "
+                    >
+                      Experience Letter
+                    </button>
+                  </li>
+                  <li class="nav-item timeline-item-2 blue-2" role="presentation">
+                    <button class="btn"(click)="
+                        openDialog(4, employeeData?.id, '1000ms', '700ms')
+                      ">Relieving Letter</button>
+                  </li>
+                  <li class="nav-item timeline-item-2 blue-2" role="presentation">
+                    <button class="btn"(click)="
+                        openDialog(3, employeeData?.id, '1000ms', '700ms')
+                      ">Call Letter</button>
+                  </li>
+                  <li class="nav-item timeline-item-2 blue-2" role="presentation">
+                    <button
+                      class="btn"
+                      routerLink="/salary-slip/{{ employeeData?.id }}"
+                    >
+                      Salary Slip
+                    </button>
+                  </li>
+                  
+                </ul>
+              </div>
+            </div> -->
+          </div>
+          <div *ngIf="activeTab === 'projects'">
+            <div class="">
+              <div class="table-responsive">
+                <table class="table table-bordered table-striped table_trrd">
+                  <thead>
+                    <tr>
+                      <th scope="col">Sl No.</th>
+                      <th scope="col">Project Name</th>
+                      <th scope="col">Deadline</th>
+                      <th scope="col">Status</th>
+                    </tr>
+                  </thead>
+                  <tbody class="">
+                    <tr *ngFor="let data of projectdata; let i = index">
+                      <td>
+                        <span class="">{{ i + 1 }}</span>
+                      </td>
+
+                      <td>
+                        <span class="">{{ data.projectname }}</span>
+                      </td>
+                      <td>
+                        <span class="">{{ data.deadline }}</span>
+                      </td>
+                      <!-- <td *ngIf="data.projectstatus == 1">
+                        <span class="badge bg-success-transparent"
+                          >Approved</span
+                        >
+                      </td> -->
+                      <td>
+                        {{ data.projectstatus }}
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,162 @@
+<section style="min-height: 90vh">
+  <div class="main_view">
+    <div class="col-md-12">
+      <div class="btnshowwwdiv btn_top">
+        <!-- <button (click)="onBtnclick()" class="btn_submit">
+          {{ visible ? "Add Leave" : "Manage Leaves" }}
+        </button> -->
+      </div>
+    </div>
+
+    <div class="view_section">
+      <div class="container-fluid">
+        <div class="row">
+          <div class="col-md-9">
+            <h3>Manage Leaves</h3>
+            <div class="col-md-3">
+              <!-- <mat-form-field appearance="fill" class="w-100">
+                <mat-label>Search Here..</mat-label>
+                <input
+                  matInput
+                  [(ngModel)]="searchKey"
+                  (ngModelChange)="applySearchFilter()"
+                  placeholder="Enter Employee Name"
+                  class="form-control"
+                />
+                <button
+                  *ngIf="searchKey"
+                  matSuffix
+                  mat-icon-button
+                  aria-label="Clear"
+                  (click)="clearSearch()"
+                >
+                  <mat-icon>close</mat-icon>
+                </button>
+              </mat-form-field> -->
+            </div>
+          </div>
+          <div class="col-md-12">
+            <div class="card campaign-table">
+              <table class="table table-borderless">
+                <thead>
+                  <tr>
+                    <th>Sl No.</th>
+                    <th>Employee Name</th>
+                    <th>Leave Type</th>
+                    <th>From Date</th>
+                    <th>To Date</th>
+                    <th>Days</th>
+                    <th>Reason</th>
+                    <th>Attachment</th>
+                    <th>Status</th>
+                    <th *ngIf="role == 4">Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr
+                    *ngFor="let element of paginatedEmployees; let i = index"
+                    class="employee-card"
+                  >
+                    <td>{{ i + 1 }}</td>
+                    <td>
+                      {{ element.employee.name }}
+                    </td>
+                    <td>
+                      {{ element.leave_category.category_name }}
+                    </td>
+                    <td>{{ element.from_date }}</td>
+                    <td>{{ element.to_date }}</td>
+                    <td>{{ element.total_days }}</td>
+                   
+                    <td>{{ element.reason }}</td>
+                     <td>
+                      <a
+                        *ngIf="element?.attachment"
+                        href="{{ element?.attachment_url }}"
+                        download="{{ element?.attachment }}_document"
+                        target="_blank"
+                      >
+                        <i class="fas fa-file-pdf"></i> View
+                      </a>
+                    </td>
+                    <td>
+                      <span class="badge status-badge">{{
+                        element.final_status == 1
+                          ? "Approved"
+                          : element.final_status == 2
+                          ? "Rejected"
+                          : "Not Approved"
+                      }}</span>
+                    </td>
+                    <td *ngIf="role == 4">
+                      <button
+                        *ngIf="element.final_status == 0"
+                        class="btn btn-primary-s"
+                        (click)="approveleave(element)"
+                      >
+                        <i class="fa-solid fa-check"></i>
+                      </button>
+
+                      <button
+                        *ngIf="element.final_status == 0"
+                        class="btn btn-danger-d m-2"
+                        (click)="openRejectDialog(element)"
+                      >
+                        <i class="fa-solid fa-x"></i>
+                      </button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+              <div *ngIf="Leaves?.length == 0" class="no-data">
+                <i class="fas fa-users"></i>
+                <div>No records found in this table!</div>
+              </div>
+            </div>
+            <div class="pagination">
+              <mat-paginator
+                [length]="length"
+                [pageSize]="pageSize"
+                [pageIndex]="pageIndex"
+                [pageSizeOptions]="[10, 20, 50, 100]"
+                showFirstLastButtons
+                (page)="onPageChange($event)"
+              >
+              </mat-paginator>
+            </div>
+          </div>
+          <div class="custom-modal" *ngIf="dialogVisible">
+            <ng-container *ngTemplateOutlet="rejectDialog"></ng-container>
+          </div>
+          <ng-template #rejectDialog let-data>
+            <div class="status-dialog-container">
+              <h2 class="dilh2">Reject Leave</h2>
+
+              <div class="modal-content">
+                <div class="form-group">
+                  <!-- <label for="note-input">Reason for Rejection</label> -->
+                  <input
+                    id="note-input"
+                    type="text"
+                    placeholder="Enter rejection note"
+                    [(ngModel)]="rejectNote"
+                    class="form-control"
+                  />
+                </div>
+              </div>
+
+              <div class="action-buttons mt-3">
+                <button class="btn btn-secondary" (click)="closeDialog()">
+                  Cancel
+                </button>
+                <button class="btn btn-danger" (click)="submitRejection()">
+                  Submit
+                </button>
+              </div>
+            </div>
+          </ng-template>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

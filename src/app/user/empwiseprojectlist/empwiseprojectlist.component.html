@@ -1,0 +1,96 @@
+<section style="min-height: 90vh">
+  <div class="main_view">
+    <div class="col-md-12"></div>
+
+    <div class="view_section">
+      <div class="container-fluid">
+        <div class="row">
+          <div class="col-md-9">
+            <h3>All Employees Project Assignment</h3>
+          </div>
+
+          <div class="col-md-12 mb-3">
+            <div class="filter-row d-flex align-items-center gap-3">
+              <div>
+                <label>Department:</label>
+                <select
+                  class="form-control"
+                  [(ngModel)]="selectedDepartment"
+                  (change)="onDepartmentChange()"
+                >
+                  <option value="">All</option>
+                  <option *ngFor="let dept of departments" [value]="dept.id">
+                    {{ dept.name }}
+                  </option>
+                </select>
+              </div>
+
+              <div>
+                <label>Sub Department:</label>
+                <select
+                  class="form-control"
+                  [(ngModel)]="selectedSubDepartment"
+                  (change)="onSubDepartmentChange()"
+                >
+                  <option value="">All</option>
+                  <option *ngFor="let sub of subdepts" [value]="sub.id">
+                    {{ sub.name }}
+                  </option>
+                </select>
+              </div>
+               <div>
+              <button class="btn btn-success mt-4" (click)="downloadExcel()">
+                <i class="fas fa-file-excel"></i> Download Excel
+              </button>
+            </div>
+            </div>
+           
+          </div>
+
+          <div class="col-md-12">
+            <div class="card campaign-table-card">
+              <table class="table project-table table-hover">
+                <thead>
+                  <tr>
+                    <th>S.No.</th>
+                    <th>Employee Name</th>
+                    <th>Assigned Projects</th>
+                    <th>Total Projects</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr
+                    *ngFor="let element of paginatedProjects; let i = index"
+                    class="employee-card"
+                  >
+                    <td>{{ i + 1 }}</td>
+                    <td>{{ element.employee_name }}</td>
+                    <td>{{ getProjectNames(element.projects) }}</td>
+                    <td>{{ element.assigned_project_count || 0 }}</td>
+                  </tr>
+                </tbody>
+              </table>
+
+              <div *ngIf="projects?.length === 0" class="no-data">
+                <i class="fas fa-users"></i>
+                <div>No records found in this table!</div>
+              </div>
+            </div>
+
+            <div class="pagination-container">
+              <mat-paginator
+                [length]="length"
+                [pageSize]="pageSize"
+                [pageIndex]="pageIndex"
+                [pageSizeOptions]="[10, 20, 50, 100]"
+                showFirstLastButtons
+                (page)="onPageChange($event)"
+              >
+              </mat-paginator>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

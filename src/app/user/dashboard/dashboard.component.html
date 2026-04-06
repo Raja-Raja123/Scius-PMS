@@ -1,0 +1,946 @@
+<div class="card topbar_scnd" *ngIf="role === 0 || role === 3">
+  <div style="display: flex; float: left; width: 100%">
+    <div *ngIf="isSignedIn" class="timer-display">
+      {{ formatRemainingTime() }}
+    </div>
+    <div *ngIf="!isSignedIn">
+      <button class="btn" [ngClass]="isDisabled ? 'btn-danger' : 'btn-success'" (click)="signIn()"
+        [disabled]="isDisabled">
+        <i class="fa-solid fa-sign-in"></i> Clock in
+      </button>
+    </div>
+    <div *ngIf="isSignedIn">
+      <button class="btn" [ngClass]="isDisabled1 ? 'btn-success' : 'btn-danger'" (click)="signOut()"
+        [disabled]="isDisabled1">
+        <i class="fa-solid fa-sign-out"></i> Clock Out
+      </button>
+    </div>
+  </div>
+</div>
+<div class="dashboard" *ngIf="role === 2">
+  <!-- Stats Cards -->
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-info">
+        <h3>Total Projects</h3>
+        <div class="stat-value">{{ totalprojectcount }}</div>
+        <!-- <div class="stat-change positive">↑ 5 this week</div> -->
+      </div>
+      <div class="stat-icon icon-purple">
+        <i class="fas fa-folder-open"></i>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-info">
+        <h3>Complete Projects</h3>
+        <div class="stat-value">{{ completedproject }}</div>
+      </div>
+      <div class="stat-icon icon-orange"><i class="fas fa-users"></i></div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-info">
+        <h3>Ongoing Projects</h3>
+        <div class="stat-value">{{ ongoingProjectcount }}</div>
+        <!-- <div class="stat-change positive">↑ 312 today</div> -->
+      </div>
+      <div class="stat-icon icon-green"><i class="fas fa-tasks"></i></div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-info">
+        <h3>Critical Projects</h3>
+        <div class="stat-value">{{ totalcriticalproject }}</div>
+      </div>
+      <div class="stat-icon icon-blue"><i class="fas fa-clock"></i></div>
+    </div>
+  </div>
+
+  <!-- Quick Links / Project Categories -->
+  <div class="card quick-links">
+    <div class="section-header">
+      <h2 class="section-title">Quick Links</h2>
+      <!-- <a href="#" class="view-all">View All</a> -->
+    </div>
+
+    <div class="ql-grid">
+      <a routerLink="/Create-project" class="ql-item">
+        <i class="fas fa-plus-circle"></i>
+        <span>Create Job Indent</span>
+      </a>
+      <a routerLink="/All-Employees" class="ql-item">
+        <i class="fas fa-users"></i>
+        <span>Manage Teams</span>
+      </a>
+      <a routerLink="/All-Projects" class="ql-item">
+        <i class="fas fa-tasks"></i>
+        <span>All Projects</span>
+      </a>
+      <a routerLink="/Reportee-Timesheet" class="ql-item">
+        <i class="fas fa-calendar-alt"></i>
+        <span>Timesheet</span>
+      </a>
+      <a routerLink="/Change-Request" class="ql-item">
+        <i class="fas fa-chart-line"></i>
+        <span>Change Requests</span>
+      </a>
+      <!-- <a class="ql-item" routerLink="/Change-Password">
+        <i class="fas fa-cog"></i>
+        <span>Settings</span>
+      </a> -->
+      <a class="ql-item" routerLink="/notesheet">
+        <i class="fas fa-sticky-note"></i>
+        <span>Note Sheet</span>
+      </a>
+
+      <a class="ql-item" routerLink="/tickets">
+        <i class="fas fa-ticket-alt"></i>
+        <span>Tickets</span>
+      </a>
+    </div>
+  </div>
+</div>
+
+<div class="dashboard2 mt-3" *ngIf="role === 2">
+  <div class="card">
+    <h2 class="section-title" style="margin-bottom: 20px">
+      Pending Requests on Job Indents
+    </h2>
+    <div class="scroll_one">
+      <div *ngFor="let request of newjobs" class="todo-item">
+        <div class="todo-checkbox" [ngClass]="{
+            blue: request.status === 0,
+            green: request.status === 1,
+           
+          }">
+          <i class="fas" [ngClass]="{
+              'fa-star': request.status === 0,
+              'fa-check': request.status === 1,
+              
+            }">
+          </i>
+        </div>
+
+        <div class="todo-info">
+          <div class="todo-title">
+            {{ request.project_name }}
+          </div>
+
+          <div class="todo-employee text-muted">
+            BD: {{ request.employee_name }}
+          </div>
+
+          <div class="todo-date">
+            {{ request.date | date : "MMM dd, yyyy" }}
+          </div>
+        </div>
+
+        <span *ngIf="request.status === 0" class="blinking-new"
+          [routerLink]="'/Projectdetails/' + request.project_id">NEW</span>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <h2 class="section-title" style="margin-bottom: 20px">
+      Pending Requests on Budget Approval
+    </h2>
+    <div class="scroll_one">
+      <div *ngFor="let request of pendingjobs" class="todo-item">
+        <div class="todo-checkbox" [ngClass]="{
+            blue: request.status === 0,
+            green: request.status === 1,
+            
+          }">
+          <i class="fas" [ngClass]="{
+              'fa-star': request.status === 0,
+              'fa-check': request.status === 1,
+            }">
+          </i>
+        </div>
+
+        <div class="todo-info">
+          <div class="todo-title">
+            {{ request.project_name }}
+          </div>
+
+          <div class="todo-employee text-muted">PM: {{ request.pm_name }}</div>
+
+          <div class="todo-date">
+            {{ request.date | date : "MMM dd, yyyy" }}
+          </div>
+        </div>
+        <div>
+          <span *ngIf="request.pm_status === 0" class="blinking-new"
+            [routerLink]="'/Projectdetails/' + request.project_id">NEW</span>
+          <!-- <p><a [routerLink]="'/Projectdetails/' + request.id" class="todo-edit">View</a></p>  -->
+        </div>
+      </div>
+      <!-- <div class="todo-item">
+        <div class="todo-checkbox blue checked">
+          <i class="fas fa-check"></i>
+        </div>
+        <div class="todo-info">
+          <div class="todo-title">Approve Marketing Campaign Budget</div>
+          <div class="todo-date">Sep 20, 2025</div>
+        </div>
+        <a href="#" class="todo-edit">Review</a>
+      </div> -->
+    </div>
+  </div>
+
+  <div class="card">
+    <h2 class="section-title" style="margin-bottom: 20px">
+      Projects Overview (Month-wise)
+    </h2>
+    <div class="chart-container">
+      <ngx-charts-line-chart [view]="view" [scheme]="colorScheme" [results]="multi" [gradient]="gradient"
+        [xAxis]="showXAxis" [yAxis]="showYAxis" [legend]="showLegend" [showXAxisLabel]="showXAxisLabel"
+        [showYAxisLabel]="showYAxisLabel" [xAxisLabel]="xAxisLabel" [yAxisLabel]="yAxisLabel" [timeline]="timeline">
+      </ngx-charts-line-chart>
+    </div>
+  </div>
+  <div class="card mt-3">
+    <h2 class="section-title" style="margin-bottom: 20px">
+      Department-wise Projects
+    </h2>
+
+    <div class="chart-container">
+      <ngx-charts-pie-chart [view]="pieView" [scheme]="pieColorScheme" [results]="departmentProjects"
+        [legend]="showPieLegend" [labels]="showPieLabels" [doughnut]="isDoughnut" [legendPosition]="legendPosition"
+        [gradient]="pieGradient">
+      </ngx-charts-pie-chart>
+    </div>
+  </div>
+</div>
+<div class="dashboard" *ngIf="role === 3">
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-info">
+        <h3>Total Assigned Projects</h3>
+        <div class="stat-value">{{ totalprojectcount }}</div>
+        <!-- <div class="stat-change positive">↑ 5 this week</div> -->
+      </div>
+      <div class="stat-icon icon-purple">
+        <i class="fas fa-folder-open"></i>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-info">
+        <h3>Completed Projects</h3>
+        <div class="stat-value">{{ completedproject }}</div>
+        <!-- <div class="stat-change positive">↑ 8 new</div> -->
+      </div>
+      <div class="stat-icon icon-orange"><i class="fas fa-users"></i></div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-info">
+        <h3>Pending Projects</h3>
+        <div class="stat-value">{{ ongoingProjectcount }}</div>
+        <!-- <div class="stat-change positive">↑ 312 today</div> -->
+      </div>
+      <div class="stat-icon icon-green"><i class="fas fa-tasks"></i></div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-info">
+        <h3>Employee Timesheets</h3>
+        <div class="stat-value">{{ teamtimesheetcount }}</div>
+        <!-- <div class="stat-change positive">↑ 4.3% this month</div> -->
+      </div>
+      <div class="stat-icon icon-blue"><i class="fas fa-clock"></i></div>
+    </div>
+  </div>
+  <!-- Quick Links / Project Categories -->
+  <div class="card quick-links">
+    <div class="section-header">
+      <h2 class="section-title">Quick Links</h2>
+      <a href="#" class="view-all">View All</a>
+    </div>
+    <div class="ql-grid">
+      <a routerLink="/Projects" class="ql-item">
+        <i class="fas fa-plus-circle"></i>
+        <span>Manage Project</span>
+      </a>
+
+      <a routerLink="/Timesheet" class="ql-item">
+        <i class="fas fa-tasks"></i>
+        <span>Add Timesheet</span>
+      </a>
+      <a routerLink="/Team-Timesheets" class="ql-item">
+        <i class="fas fa-calendar-alt"></i>
+        <span>Team Timesheet</span>
+      </a>
+      <a [routerLink]="'/employeedetails/' + empid" class="ql-item">
+        <i class="fas fa-users"></i>
+        <span>Profile</span>
+      </a>
+      <!-- <a href="#" class="ql-item">
+        <i class="fas fa-chart-line"></i>
+        <span>Reports</span>
+      </a> -->
+      <!-- <a routerLink="/Change-Password" class="ql-item">
+        <i class="fas fa-cog"></i>
+        <span>Settings</span>
+      </a> -->
+      <a class="ql-item" routerLink="/notesheet">
+        <i class="fas fa-sticky-note"></i>
+        <span>Note Sheet</span>
+      </a>
+
+      <a class="ql-item" routerLink="/tickets">
+        <i class="fas fa-ticket-alt"></i>
+        <span>Tickets</span>
+      </a>
+    </div>
+  </div>
+</div>
+<div class="dashboard2 mt-3" *ngIf="role === 3">
+  <div class="card">
+    <div>
+      <h2 class="section-title" style="margin-bottom: 20px">
+        Pending Requests on Job Indents
+      </h2>
+
+      <div *ngFor="let request of pending_projectspm" class="todo-item">
+        <div class="todo-checkbox" [ngClass]="{
+            blue: request.pm_status === 0,
+            green: request.pm_status === 1,
+           
+          }">
+          <i class="fas" [ngClass]="{
+              'fa-star': request.pm_status === 0,
+              'fa-check': request.pm_status === 1,
+              
+            }">
+          </i>
+        </div>
+
+        <div class="todo-info">
+          <div class="todo-title">
+            {{ request.project_name }}
+          </div>
+
+          <!-- <div class="todo-employee text-muted">
+            BD: {{ request.employee_name }}
+          </div> -->
+
+          <div class="todo-date">
+            {{ request.date | date : "MMM dd, yyyy" }}
+          </div>
+        </div>
+
+        <span *ngIf="request.pm_status === 0" class="blinking-new"
+          [routerLink]="'/Projectdetails/' + request.project_id">NEW</span>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <h2 class="section-title" style="margin-bottom: 20px">Assigned Projects</h2>
+    <div class="table-responsive">
+      <table class="table table-striped align-middle">
+        <thead class="table-light">
+          <tr>
+            <th>#</th>
+
+            <th>Project Name</th>
+            <th>Contract Start Date</th>
+            <th>Contract End Date</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let project of assignedpmproject; let i = index">
+            <td>{{ i + 1 }}</td>
+
+            <td>{{ project.project_name }}</td>
+            <td>{{ project.contract_start_date | date : "dd-MM-yy" }}</td>
+            <td>{{ project.contract_end_date | date : "dd-MM-yy" }}</td>
+          </tr>
+          <tr *ngIf="!assignedpmproject || assignedpmproject.length === 0">
+            <td colspan="8" class="text-center text-muted py-3">
+              No assigned projects for the current year.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+<div class="dashboard" *ngIf="role === 4">
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-info">
+        <h3>Total Employes</h3>
+        <div class="stat-value">{{ total_employees }}</div>
+        <!-- <div class="stat-change positive">↑ 5 this week</div> -->
+      </div>
+      <div class="stat-icon icon-purple">
+        <i class="fas fa-folder-open"></i>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-info">
+        <h3>Total Presents</h3>
+        <div class="stat-value">{{ today_present_count }}</div>
+        <!-- <div class="stat-change positive">↑ 8 new</div> -->
+      </div>
+      <div class="stat-icon icon-orange"><i class="fas fa-users"></i></div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-info">
+        <h3>Total Absents</h3>
+        <div class="stat-value">{{ today_absent_count }}</div>
+        <!-- <div class="stat-change positive">↑ 312 today</div> -->
+      </div>
+      <div class="stat-icon icon-green"><i class="fas fa-tasks"></i></div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-info">
+        <h3>Employee Timesheets</h3>
+        <div class="stat-value">{{ weekly_timesheet_count }}</div>
+        <!-- <div class="stat-change positive">↑ 4.3% this month</div> -->
+      </div>
+      <div class="stat-icon icon-blue"><i class="fas fa-clock"></i></div>
+    </div>
+  </div>
+  <!-- Quick Links / Project Categories -->
+  <div class="card quick-links">
+    <div class="section-header">
+      <h2 class="section-title">Quick Links</h2>
+    </div>
+    <div class="ql-grid">
+      <a routerLink="/Register-Employee" class="ql-item">
+        <i class="fas fa-plus-circle"></i>
+        <span>Create Employee</span>
+      </a>
+      <a routerLink="/Employee-Timesheet" class="ql-item">
+        <i class="fas fa-users"></i>
+        <span>Employee Timesheet</span>
+      </a>
+      <a routerLink="/PM-Timesheets" class="ql-item">
+        <i class="fas fa-tasks"></i>
+        <span>PM Timesheet</span>
+      </a>
+
+      <a routerLink="/All-Employees" class="ql-item">
+        <i class="fas fa-chart-line"></i>
+        <span>Project Contribution</span>
+      </a>
+      <a routerLink="/Register-Employee" class="ql-item">
+        <i class="fas fa-calendar-alt"></i>
+        <span>Employee Performance</span>
+      </a>
+      <!-- <a routerLink="/Change-Password" class="ql-item">
+        <i class="fas fa-cog"></i>
+        <span>Settings</span>
+      </a> -->
+      <a class="ql-item" routerLink="/notesheet">
+        <i class="fas fa-sticky-note"></i>
+        <span>Note Sheet</span>
+      </a>
+
+      <a class="ql-item" routerLink="/tickets">
+        <i class="fas fa-ticket-alt"></i>
+        <span>Tickets</span>
+      </a>
+    </div>
+  </div>
+</div>
+<div class="dashboard2 mt-3" *ngIf="role === 4">
+  <!-- <div class="card">
+    <div>
+      <h2 class="section-title" style="margin-bottom: 20px">
+        Pending Requests
+      </h2>
+      <div class="todo-item">
+        <div class="todo-checkbox blue checked">
+          <i class="fas fa-check"></i>
+        </div>
+        <div class="todo-info">
+          <div class="todo-title">Approve Marketing Campaign Budget</div>
+          <div class="todo-date">Sep 20, 2025</div>
+        </div>
+        <a href="#" class="todo-edit">Review</a>
+      </div>
+      <div class="todo-item">
+        <div class="todo-checkbox orange"><i class="fas fa-envelope"></i></div>
+        <div class="todo-info">
+          <div class="todo-title">Client Feedback Required</div>
+          <div class="todo-date">Sep 22, 2025</div>
+        </div>
+        <a href="#" class="todo-edit">Reply</a>
+      </div>
+      <div class="todo-item">
+        <div class="todo-checkbox green"><i class="fas fa-search"></i></div>
+        <div class="todo-info">
+          <div class="todo-title">Research Tools for Automation</div>
+          <div class="todo-date">Sep 23, 2025</div>
+        </div>
+        <a href="#" class="todo-edit">Check</a>
+      </div>
+      <div class="todo-item">
+        <div class="todo-checkbox yellow">
+          <i class="fas fa-calendar-alt"></i>
+        </div>
+        <div class="todo-info">
+          <div class="todo-title">Schedule Project Review Meeting</div>
+          <div class="todo-date">Sep 24, 2025</div>
+        </div>
+        <a href="#" class="todo-edit">Schedule</a>
+      </div>
+      <div class="todo-item">
+        <div class="todo-checkbox blue">
+          <i class="fas fa-clipboard-list"></i>
+        </div>
+        <div class="todo-info">
+          <div class="todo-title">Update Sprint Backlog</div>
+          <div class="todo-date">Sep 25, 2025</div>
+        </div>
+        <a href="#" class="todo-edit">Update</a>
+      </div>
+      <div class="todo-item">
+        <div class="todo-checkbox red"><i class="fas fa-users"></i></div>
+        <div class="todo-info">
+          <div class="todo-title">Team Meeting with Developers</div>
+          <div class="todo-date">Sep 26, 2025</div>
+        </div>
+        <a href="#" class="todo-edit">Join</a>
+      </div>
+    </div>
+  </div> -->
+  <div class="card mt-4">
+    <h2 class="section-title" style="margin-bottom: 20px">
+      Employee Project Performance
+    </h2>
+    <div class="chart-container">
+      <ngx-charts-line-chart [view]="view" [scheme]="colorScheme" [results]="employeeProjectData" [gradient]="gradient"
+        [xAxis]="showXAxis" [yAxis]="showYAxis" [legend]="showLegend" [showXAxisLabel]="showXAxisLabel"
+        [showYAxisLabel]="showYAxisLabel" [xAxisLabel]="'Employee Name'" [yAxisLabel]="'Project Count'"
+        [timeline]="false">
+      </ngx-charts-line-chart>
+    </div>
+  </div>
+  <div class="card mt-4">
+    <h2 class="section-title" style="margin-bottom: 20px">
+      Employee Performance Metrics
+    </h2>
+    <div class="chart-container">
+      <ngx-charts-line-chart [view]="view" [scheme]="colorScheme" [results]="multi" [gradient]="gradient"
+        [xAxis]="showXAxis" [yAxis]="showYAxis" [legend]="showLegend" [showXAxisLabel]="showXAxisLabel"
+        [showYAxisLabel]="showYAxisLabel" [xAxisLabel]="xAxisLabel" [yAxisLabel]="yAxisLabel" [timeline]="timeline">
+      </ngx-charts-line-chart>
+    </div>
+  </div>
+</div>
+<div class="dashboard" *ngIf="role === 5">
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-info">
+        <h3>Total Projects</h3>
+        <div class="stat-value">{{ totalprojectbyBD }}</div>
+      </div>
+      <div class="stat-icon icon-purple">
+        <i class="fas fa-folder-open"></i>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-info">
+        <h3>Approved Projects</h3>
+        <div class="stat-value">{{ approvedproject }}</div>
+      </div>
+      <div class="stat-icon icon-orange"><i class="fas fa-users"></i></div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-info">
+        <h3>Pending Projects</h3>
+        <div class="stat-value">{{ pendingproject }}</div>
+      </div>
+      <div class="stat-icon icon-green"><i class="fas fa-tasks"></i></div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-info">
+        <h3>Project Value</h3>
+        <div class="stat-value">{{ projectvalue }}</div>
+      </div>
+      <div class="stat-icon icon-blue"><i class="fas fa-clock"></i></div>
+    </div>
+  </div>
+
+  <div class="card quick-links">
+    <div class="section-header">
+      <h2 class="section-title">Quick Links</h2>
+    </div>
+    <div class="ql-grid">
+      <a routerLink="/Create-project" class="ql-item">
+        <i class="fas fa-plus-circle"></i>
+        <span>Create Project</span>
+      </a>
+      <a routerLink="/Client" class="ql-item">
+        <i class="fas fa-users"></i>
+        <span>Create Client</span>
+      </a>
+      <a routerLink="/Timesheet" class="ql-item">
+        <i class="fas fa-tasks"></i>
+        <span> Timesheet</span>
+      </a>
+      <a href="#" class="ql-item">
+        <i class="fas fa-calendar-alt"></i>
+        <span>Leaves</span>
+      </a>
+      <a href="#" class="ql-item">
+        <i class="fas fa-chart-line"></i>
+        <span>Project Contribution</span>
+      </a>
+      <!-- <a routerLink="/Change-Password" class="ql-item">
+        <i class="fas fa-cog"></i>
+        <span>Settings</span>
+      </a> -->
+      <a class="ql-item" routerLink="/notesheet">
+        <i class="fas fa-sticky-note"></i>
+        <span>Note Sheet</span>
+      </a>
+
+      <a class="ql-item" routerLink="/tickets">
+        <i class="fas fa-ticket-alt"></i>
+        <span>Tickets</span>
+      </a>
+    </div>
+  </div>
+</div>
+<div class="dashboard2 mt-3" *ngIf="role === 5">
+  <div class="card">
+    <div>
+      <h2 class="section-title" style="margin-bottom: 20px">
+        Pending Requests on Approval
+      </h2>
+
+      <div *ngFor="let request of newjobs" class="todo-item">
+        <div class="todo-checkbox" [ngClass]="{
+            blue: request.status === 0,
+            green: request.status === 1,
+            
+          }">
+          <i class="fas" [ngClass]="{
+              'fa-star': request.status === 0,
+              'fa-check': request.status === 1,
+            }">
+          </i>
+        </div>
+
+        <div class="todo-info">
+          <div class="todo-title">
+            {{ request.project_name }}
+          </div>
+
+          <div class="todo-employee text-muted">PM: {{ request.pm_name }}</div>
+
+          <div class="todo-date">
+            {{ request.date | date : "MMM dd, yyyy" }}
+          </div>
+        </div>
+        <div>
+          <span *ngIf="request.pm_status === 0" class="blinking-new"
+            [routerLink]="'/Projectdetails/' + request.project_id">NEW</span>
+          <!-- <p><a [routerLink]="'/Projectdetails/' + request.id" class="todo-edit">View</a></p>  -->
+        </div>
+      </div>
+      <!-- <div class="todo-item">
+        <div class="todo-checkbox blue checked">
+          <i class="fas fa-check"></i>
+        </div>
+        <div class="todo-info">
+          <div class="todo-title">Approve Marketing Campaign Budget</div>
+          <div class="todo-date">Sep 20, 2025</div>
+        </div>
+        <a href="#" class="todo-edit">Review</a>
+      </div> -->
+    </div>
+  </div>
+
+  <div class="card">
+    <h2 class="section-title" style="margin-bottom: 20px">
+      Projects Overview (Month-wise)
+    </h2>
+    <div class="chart-container">
+      <ngx-charts-line-chart [view]="view" [scheme]="colorScheme" [results]="multi" [gradient]="gradient"
+        [xAxis]="showXAxis" [yAxis]="showYAxis" [legend]="showLegend" [showXAxisLabel]="showXAxisLabel"
+        [showYAxisLabel]="showYAxisLabel" [xAxisLabel]="xAxisLabel" [yAxisLabel]="yAxisLabel" [timeline]="timeline">
+      </ngx-charts-line-chart>
+    </div>
+  </div>
+</div>
+<div class="dashboard" *ngIf="role == 0">
+  <!-- Stats Cards -->
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-info">
+        <h3>Monthly Attendance</h3>
+        <div class="stat-value">0</div>
+        <!-- <div class="stat-change positive">↑ 5 this week</div> -->
+      </div>
+      <div class="stat-icon icon-purple">
+        <i class="fas fa-folder-open"></i>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-info">
+        <h3>Assigned Task</h3>
+        <div class="stat-value">{{ assignedtaskcount }}</div>
+        <!-- <div class="stat-change positive">↑ 8 new</div> -->
+      </div>
+      <div class="stat-icon icon-orange"><i class="fas fa-users"></i></div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-info">
+        <h3>Assigned Projects</h3>
+        <div class="stat-value">{{ assignedprojectcount }}</div>
+      </div>
+      <div class="stat-icon icon-green"><i class="fas fa-tasks"></i></div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-info">
+        <h3>Time Sheet</h3>
+        <div class="stat-value">{{ weekly_timesheet_count }}</div>
+      </div>
+      <div class="stat-icon icon-blue"><i class="fas fa-clock"></i></div>
+    </div>
+  </div>
+  <!-- Quick Links / Project Categories -->
+  <div class="card quick-links">
+    <div class="section-header">
+      <h2 class="section-title">Quick Links</h2>
+      <a href="#" class="view-all">View All</a>
+    </div>
+    <div class="ql-grid">
+      <a routerLink="/Projects" class="ql-item">
+        <i class="fas fa-plus-circle"></i>
+        <span>Projects</span>
+      </a>
+      <a routerLink="/Timesheet" class="ql-item">
+        <i class="fas fa-users"></i>
+        <span> Timesheets</span>
+      </a>
+      <a [routerLink]="'/employeedetails/' + empid" class="ql-item">
+        <i class="fas fa-calendar-alt"></i>
+        <span>Profile</span>
+      </a>
+      <!-- <a href="#" class="ql-item">
+        <i class="fas fa-tasks"></i>
+        <span>Apply Leaves</span>
+      </a> -->
+
+      <!-- <a href="#" class="ql-item">
+        <i class="fas fa-chart-line"></i>
+        <span>Reports</span>
+      </a> -->
+      <!-- <a routerLink="/Change-Password" class="ql-item">
+        <i class="fas fa-cog"></i>
+        <span>Settings</span>
+      </a> -->
+      <a class="ql-item" routerLink="/notesheet">
+        <i class="fas fa-sticky-note"></i>
+        <span>Note Sheet</span>
+      </a>
+
+      <a class="ql-item" routerLink="/tickets">
+        <i class="fas fa-ticket-alt"></i>
+        <span>Tickets</span>
+      </a>
+    </div>
+  </div>
+</div>
+<div class="dashboard2 mt-3" *ngIf="role == 0">
+  <div class="card">
+    <div>
+      <h2 class="section-title" style="margin-bottom: 20px">
+        Pending Requests on Job Indents
+      </h2>
+
+      <div *ngFor="let request of tasks" class="todo-item">
+        <div class="todo-checkbox" [ngClass]="{
+            blue: request.employee_status == 0,
+             yellow: request.employee_status == 1,
+            green: request.employee_status == 2,
+           
+          }">
+          <i class="fas" [ngClass]="{
+              'fa-star': request.employee_status == 0,
+              'fa-hourglass-half': request.employee_status == 1,
+              'fa-check': request.employee_status == 2,
+              
+            }">
+          </i>
+        </div>
+
+        <div class="todo-info">
+          <div class="todo-title">
+            {{ request.task_name }}
+          </div>
+
+          <div class="todo-date">
+            {{ request.start_date | date : "MMM dd, yyyy" }}
+          </div>
+        </div>
+
+        <span *ngIf="request.status === 0" class="blinking-new" routerLink="/Task-Details">NEW</span>
+        <!-- <span>{{request.assignment_status}}</span> -->
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <h2 class="section-title" style="margin-bottom: 20px">
+      Projects Overview (Month-wise)
+    </h2>
+    <div class="chart-container">
+      <ngx-charts-line-chart [view]="view" [scheme]="colorScheme" [results]="multi" [gradient]="gradient"
+        [xAxis]="showXAxis" [yAxis]="showYAxis" [legend]="showLegend" [showXAxisLabel]="showXAxisLabel"
+        [showYAxisLabel]="showYAxisLabel" [xAxisLabel]="xAxisLabel" [yAxisLabel]="yAxisLabel" [timeline]="timeline">
+      </ngx-charts-line-chart>
+    </div>
+  </div>
+</div>
+<div class="dashboard" *ngIf="role == 6">
+  <!-- Stats Cards -->
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-info">
+        <h3>Total Projects</h3>
+        <div class="stat-value">{{ totalprojectcount }}</div>
+      </div>
+      <div class="stat-icon icon-purple">
+        <i class="fas fa-folder-open"></i>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-info">
+        <h3>Ongoing Projects</h3>
+        <div class="stat-value">{{ ongoingProjectcount }}</div>
+        <!-- <div class="stat-change positive">↑ 8 new</div> -->
+      </div>
+      <div class="stat-icon icon-orange"><i class="fas fa-users"></i></div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-info">
+        <h3>Completed Projects</h3>
+        <div class="stat-value">{{ completedproject }}</div>
+        <!-- <div class="stat-change positive">↑ 312 today</div> -->
+      </div>
+      <div class="stat-icon icon-green"><i class="fas fa-tasks"></i></div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-info">
+        <h3>Total Records Entry</h3>
+        <div class="stat-value">0</div>
+        <!-- <div class="stat-change positive">↑ 4.3% this month</div> -->
+      </div>
+      <div class="stat-icon icon-blue"><i class="fas fa-clock"></i></div>
+    </div>
+  </div>
+  <!-- Quick Links / Project Categories -->
+  <div class="card quick-links">
+    <div class="section-header">
+      <h2 class="section-title">Quick Links</h2>
+      <a href="#" class="view-all">View All</a>
+    </div>
+    <div class="ql-grid">
+      <a class="ql-item" routerLink="/Projects">
+        <i class="fas fa-users"></i>
+        <span>Add Job Expense</span>
+      </a>
+      <!-- <a  class="ql-item">
+        <i class="fas fa-calendar-alt"></i>
+        <span>Timesheet</span>
+      </a> -->
+      <!-- <a  class="ql-item">
+        <i class="fas fa-chart-line"></i>
+        <span>Expense Reports</span>
+      </a> -->
+      <!-- <a routerLink="/Change-Password" class="ql-item">
+        <i class="fas fa-cog"></i>
+        <span>Settings</span>
+      </a> -->
+      <a class="ql-item" routerLink="/notesheet">
+        <i class="fas fa-sticky-note"></i>
+        <span>Note Sheet</span>
+      </a>
+
+      <a class="ql-item" routerLink="/tickets">
+        <i class="fas fa-ticket-alt"></i>
+        <span>Tickets</span>
+      </a>
+    </div>
+  </div>
+</div>
+<div class="dashboard2 mt-3" *ngIf="role == 6">
+  <!-- <div class="card">
+    <div>
+      <h2 class="section-title" style="margin-bottom: 20px">
+        Pending Requests
+      </h2>
+      <div class="todo-item">
+        <div class="todo-checkbox blue checked">
+          <i class="fas fa-check"></i>
+        </div>
+        <div class="todo-info">
+          <div class="todo-title">Approve Marketing Campaign Budget</div>
+          <div class="todo-date">Sep 20, 2025</div>
+        </div>
+        <a href="#" class="todo-edit">Review</a>
+      </div>
+      <div class="todo-item">
+        <div class="todo-checkbox orange"><i class="fas fa-envelope"></i></div>
+        <div class="todo-info">
+          <div class="todo-title">Client Feedback Required</div>
+          <div class="todo-date">Sep 22, 2025</div>
+        </div>
+        <a href="#" class="todo-edit">Reply</a>
+      </div>
+      <div class="todo-item">
+        <div class="todo-checkbox green"><i class="fas fa-search"></i></div>
+        <div class="todo-info">
+          <div class="todo-title">Research Tools for Automation</div>
+          <div class="todo-date">Sep 23, 2025</div>
+        </div>
+        <a href="#" class="todo-edit">Check</a>
+      </div>
+      <div class="todo-item">
+        <div class="todo-checkbox yellow">
+          <i class="fas fa-calendar-alt"></i>
+        </div>
+        <div class="todo-info">
+          <div class="todo-title">Schedule Project Review Meeting</div>
+          <div class="todo-date">Sep 24, 2025</div>
+        </div>
+        <a href="#" class="todo-edit">Schedule</a>
+      </div>
+      <div class="todo-item">
+        <div class="todo-checkbox blue">
+          <i class="fas fa-clipboard-list"></i>
+        </div>
+        <div class="todo-info">
+          <div class="todo-title">Update Sprint Backlog</div>
+          <div class="todo-date">Sep 25, 2025</div>
+        </div>
+        <a href="#" class="todo-edit">Update</a>
+      </div>
+      <div class="todo-item">
+        <div class="todo-checkbox red"><i class="fas fa-users"></i></div>
+        <div class="todo-info">
+          <div class="todo-title">Team Meeting with Developers</div>
+          <div class="todo-date">Sep 26, 2025</div>
+        </div>
+        <a href="#" class="todo-edit">Join</a>
+      </div>
+    </div>
+  </div> -->
+  <div class="card">
+    <h2 class="section-title" style="margin-bottom: 20px">
+      Projects Overview (Department-wise)
+    </h2>
+    <div class="chart-container">
+      <ngx-charts-line-chart [view]="view" [scheme]="colorScheme" [results]="multi" [gradient]="gradient"
+        [xAxis]="showXAxis" [yAxis]="showYAxis" [legend]="showLegend" [showXAxisLabel]="showXAxisLabel"
+        [showYAxisLabel]="showYAxisLabel" [xAxisLabel]="xAxisLabel" [yAxisLabel]="yAxisLabel" [timeline]="timeline">
+      </ngx-charts-line-chart>
+    </div>
+  </div>
+</div>

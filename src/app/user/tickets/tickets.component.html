@@ -1,0 +1,187 @@
+<section style="min-height: 90vh">
+    <div class="main_view">
+        <!-- View Section (Table) -->
+        <div class="view_section">
+            <div class="container-fluid">
+                <div class="row">
+                    <div class="col-md-12 row">
+                        <h3 class="head_pro">Employee Ticket List</h3>
+                    </div>
+
+                    <!-- Search Box -->
+                    <div class="col-md-12">
+                        <div class="search-section">
+                            <div class="search-box">
+                                <input type="text" placeholder="Search tickets by project, issue, or client..."
+                                    class="search-input" (keyup)="applyFilter($event)">
+                                <i class="fas fa-search"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-12 table-responsive">
+                        <table mat-table [dataSource]="dataSource" class="mat-elevation-z8 table table-striped pb-5">
+                            <!-- S.No Column -->
+                            <ng-container matColumnDef="sno">
+                                <th mat-header-cell class="tablehead" *matHeaderCellDef>SL</th>
+                                <td mat-cell *matCellDef="let element; index as i">
+                                    {{ i + 1 }}
+                                </td>
+                            </ng-container>
+
+                            <!-- Project Name Column -->
+                            <ng-container matColumnDef="project_name">
+                                <th mat-header-cell class="tablehead" *matHeaderCellDef>Project</th>
+                                <td mat-cell *matCellDef="let element">
+                                    <strong>{{ element.project_name }}</strong>
+                                </td>
+                            </ng-container>
+
+                            <!-- Issue Title Column -->
+                            <ng-container matColumnDef="issue_title">
+                                <th mat-header-cell class="tablehead" *matHeaderCellDef>Issue Title</th>
+                                <td mat-cell *matCellDef="let element">
+                                    {{ element.issue_title }}
+                                </td>
+                            </ng-container>
+
+                            <!-- Client Name Column -->
+                            <ng-container matColumnDef="client_name">
+                                <th mat-header-cell class="tablehead" *matHeaderCellDef>Client</th>
+                                <td mat-cell *matCellDef="let element">
+                                    {{ element.client_name }}
+                                </td>
+                            </ng-container>
+
+                            <!-- Priority Column (based on status) -->
+                            <ng-container matColumnDef="priority">
+                                <th mat-header-cell class="tablehead" *matHeaderCellDef>Priority</th>
+                                <td mat-cell *matCellDef="let element">
+                                    <div class="priority-container">
+                                        <span [ngClass]="getPriorityClass(element.status)">
+                                            {{ getPriorityLabel(element.status) }}
+                                        </span>
+                                    </div>
+                                </td>
+                            </ng-container>
+
+                            <!-- Progress Column (based on issue_progress) -->
+                            <ng-container matColumnDef="progress">
+                                <th mat-header-cell class="tablehead" *matHeaderCellDef>Progress</th>
+                                <td mat-cell *matCellDef="let element">
+                                    <div class="progress-container">
+                                        <span [ngClass]="getProgressClass(element.issue_progress)">
+                                            {{ getProgressLabel(element.issue_progress) }}
+                                        </span>
+                                        <button class="btn-update"
+                                            (click)="updateProgress(element.id, element.issue_progress)"
+                                            title="Update Progress">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                    </div>
+                                </td>
+                            </ng-container>
+
+                            <!-- Created At Column -->
+                            <ng-container matColumnDef="created_at">
+                                <th mat-header-cell class="tablehead" *matHeaderCellDef>Created Date</th>
+                                <td mat-cell *matCellDef="let element">
+                                    {{ formatDate(element.created_at) }}
+                                </td>
+                            </ng-container>
+
+                            <!-- Actions Column -->
+                            <ng-container matColumnDef="action">
+                                <th mat-header-cell class="tablehead" *matHeaderCellDef>Action</th>
+                                <td mat-cell *matCellDef="let element">
+                                    <button class="btn-view" (click)="viewTicket(element)" title="View Details">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                </td>
+                            </ng-container>
+
+                            <tr mat-header-row *matHeaderRowDef="displayedColumns; sticky: true"></tr>
+                            <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+
+                            <tr class="mat-row" *matNoDataRow>
+                                <td class="mat-cell" [colSpan]="displayedColumns.length" style="text-align: center">
+                                    No tickets found!
+                                </td>
+                            </tr>
+                        </table>
+
+                        <mat-paginator [length]="100" [pageSize]="10" [pageSizeOptions]="[10, 20, 30, 40, 50, 100]"
+                            aria-label="Select page">
+                        </mat-paginator>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- View Ticket Dialog -->
+    <!-- View Ticket Dialog -->
+    <div class="dialog-overlay" *ngIf="viewDialogVisible" (click)="closeViewDialog()">
+        <div class="dialog-container" (click)="$event.stopPropagation()">
+            <div class="dialog-header">
+                <h3>Ticket Details</h3>
+                <button class="dialog-close" (click)="closeViewDialog()">&times;</button>
+            </div>
+            <div class="dialog-body">
+                <div class="detail-row">
+                    <div class="detail-label">Project:</div>
+                    <div class="detail-value">{{ selectedTicket.project_name }}</div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label">Client:</div>
+                    <div class="detail-value">{{ selectedTicket.client_name }}</div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label">Issue Title:</div>
+                    <div class="detail-value"><strong>{{ selectedTicket.issue_title }}</strong></div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label">Description:</div>
+                    <div class="detail-value description-text">{{ selectedTicket.description ||
+                        selectedTicket.issue_description }}</div>
+                </div>
+                <div class="detail-row" *ngIf="selectedTicket.attachment">
+                    <div class="detail-label">Attachment:</div>
+                    <div class="detail-value">
+                        <a [href]="getAttachmentUrl(selectedTicket.attachment)" target="_blank" class="attachment-link">
+                            <i class="fas fa-paperclip"></i> View Attachment
+                        </a>
+                    </div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label">Priority:</div>
+                    <div class="detail-value">
+                        <span [ngClass]="getPriorityClass(selectedTicket.status)">
+                            {{ getPriorityLabel(selectedTicket.status) }}
+                        </span>
+                    </div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label">Progress:</div>
+                    <div class="detail-value">
+                        <span [ngClass]="getProgressClass(selectedTicket.issue_progress)">
+                            {{ getProgressLabel(selectedTicket.issue_progress) }}
+                        </span>
+                    </div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label">Created Date:</div>
+                    <div class="detail-value">{{ formatDate(selectedTicket.created_at) }}</div>
+                </div>
+                <div class="detail-row"
+                    *ngIf="selectedTicket.updated_at && selectedTicket.updated_at !== selectedTicket.created_at">
+                    <div class="detail-label">Last Updated:</div>
+                    <div class="detail-value">{{ formatDate(selectedTicket.updated_at) }}</div>
+                </div>
+            </div>
+            <div class="dialog-footer">
+                <button class="btn-close" (click)="closeViewDialog()">Close</button>
+            </div>
+        </div>
+    </div>
+</section>

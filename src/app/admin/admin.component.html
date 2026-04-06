@@ -1,0 +1,161 @@
+<div class="sidebar" [class.sidebar-close]="!openSidebar">
+  <div class="hamburger-menu">
+    <input
+      type="checkbox"
+      id="checkbox-hamburger-menu"
+      [(ngModel)]="openSidebar"
+    />
+    <label class="label-hamburger-menu" for="checkbox-hamburger-menu">
+      <div class="bar"></div>
+      <div class="bar"></div>
+      <div class="bar"></div>
+    </label>
+  </div>
+
+  <ul class="nav-links" id="nav-links">
+    <li routerLinkActive="active">
+      <div class="dropdown-title">
+        <a class="imgg_logo" routerLink="/adminDashbord">
+          <img src="assets/image/cropped-cropped-logo.png" alt="" />
+        </a>
+      </div>
+    </li>
+
+    <li routerLinkActive="active">
+      <div class="dropdown-title">
+        <a routerLink="/adminDashbord">
+          <i class="fa-solid fa-chart-line"></i> <!-- Updated icon -->
+          <span class="link_name">Dashboard</span>
+        </a>
+      </div>
+      <ul class="sub-menu">
+        <li>
+          <a routerLink="/adminDashbord" class="link_name">Dashboard</a>
+        </li>
+      </ul>
+    </li>
+    <li routerLinkActive="active">
+      <div class="dropdown-title">
+        <a>
+          <i class="fa-solid fa-users-gear"></i> <!-- Updated icon -->
+          <span class="link_name">Employee</span>
+        </a>
+      </div>
+      <ul class="sub-menu">
+        <li>
+          <a class="link_name" routerLink="/employee">Register Employee</a>
+        </li>
+      </ul>
+    </li>
+    <li routerLinkActive="active">
+      <div class="dropdown-title">
+        <a>
+          <i class="fa-solid fa-calendar-check"></i> <!-- Updated icon -->
+          <span class="link_name">Attendance</span>
+        </a>
+      </div>
+      <ul class="sub-menu">
+        <li>
+          <a class="link_name" routerLink="/attendance">Check Attendance</a>
+        </li>
+      </ul>
+    </li>
+    <li routerLinkActive="active">
+      <div class="dropdown-title">
+        <a>
+          <i class="fa-solid fa-file-signature"></i> <!-- Updated icon -->
+          <span class="link_name">Leave</span>
+        </a>
+      </div>
+      <ul class="sub-menu">
+        <li>
+          <a class="link_name" routerLink="/leaves">All Leaves</a>
+        </li>
+      </ul>
+    </li>
+    <li routerLinkActive="active">
+      <div class="dropdown-title">
+        <a>
+          <i class="fa-solid fa-clipboard-list"></i> <!-- Updated icon -->
+          <span class="link_name">Approval</span>
+        </a>
+      </div>
+      <ul class="sub-menu">
+        <li>
+          <a class="link_name" routerLink="/Project">Project Approval</a>
+        </li>
+        <li>
+          <a class="link_name" routerLink="/Project">Budget Approval</a>
+        </li>
+      </ul>
+    </li>
+    <li routerLinkActive="active">
+      <div class="dropdown-title">
+        <a>
+          <i class="fa-solid fa-chart-pie"></i> <!-- Updated icon -->
+          <span class="link_name">Reporting & Analytics</span> <!-- Updated name -->
+        </a>
+      </div>
+      <ul class="sub-menu">
+        <li>
+          <a class="link_name" routerLink="/Report">Project Reports</a>
+        </li>
+        <li>
+          <a class="link_name" routerLink="/FinancialReport">Financial Reports</a>
+        </li>
+      </ul>
+    </li>
+    <li routerLinkActive="active">
+      <div class="dropdown-title">
+        <a>
+          <i class="fa-solid fa-gear"></i>
+          <span class="link_name">Settings</span>
+        </a>
+      </div>
+      <ul class="sub-menu">
+        <li>
+          <a class="link_name">Settings</a>
+        </li>
+        <li>
+          <a class="link_name" routerLink="/Company-Profile">Company Profile</a>
+        </li>
+        <li>
+          <a class="link_name" routerLink="/Change-Password">Change Password</a>
+        </li>
+        <li>
+          <a class="link_name" routerLink="/designation">Designation</a>
+        </li>
+        <li>
+          <a class="link_name" routerLink="/department">Department</a>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</div>
+
+<section class="home-section">
+  <section class="dash_sec">
+    <div class="container-fluid">
+      <div class="row">
+        <div class="col-md-6">
+          <div class="topbar_fst">
+            <h3>MD Dashboard</h3>
+            <p>{{ greeting }}, Here's what's going on today</p>
+          </div>
+        </div>
+        <div class="col-md-6 topbar_scnd">
+          <p>
+            <a (click)="removeValue()"
+              ><i class="fa-solid fa-power-off"></i>Logout</a
+            >
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section>
+    <div class="home-view">
+      <router-outlet></router-outlet>
+    </div>
+  </section>
+</section>

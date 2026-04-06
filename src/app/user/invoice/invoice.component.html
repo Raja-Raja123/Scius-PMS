@@ -1,0 +1,439 @@
+<!-- ================= LIST VIEW ================= -->
+<div *ngIf="view === 'list'">
+
+
+    <div class="invoice-header">
+        <h2>Invoice Dashboard</h2>
+
+        <button class="btn-create" (click)="openCreate()">
+            + Create Invoice
+        </button>
+    </div>
+    <div class="invoice-stats">
+        <div class="inv-card total">
+            <h4>Total Invoices</h4>
+            <p>{{ totalInvoices }}</p>
+        </div>
+
+
+    </div>
+
+    <div class="invoice-table">
+        <table>
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Invoice No</th>
+                    <th>Client</th>
+                    <th>Date</th>
+
+                    <th>GST paid</th>
+                    <th>client paid</th>
+                    <th style="text-align: center;">Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr *ngFor="let inv of invoices; let i = index">
+                    <td>{{ i + 1 }}</td>
+                    <td>{{ inv.invoice_no }}</td>
+                    <td>{{ inv.client_name }}</td>
+                    <td>{{ inv.invoice_date | date:'dd MMM yyyy' }}</td>
+                    <td>null</td>
+                    <td>null</td>
+
+                    <!-- ✅ VIEW COLUMN -->
+                    <!-- <td>
+                        <span class="view-link" (click)="viewInvoice(inv)" style="text-decoration: underline;">
+                            View
+                        </span>
+                    </td> -->
+
+                    <!-- ✅ ACTION COLUMN -->
+                    <td class="action-buttons" style="display: flex; justify-content: center;">
+
+
+                        <span class="view-link" (click)="viewInvoice(inv)" style="text-decoration: underline;">
+                            View
+                        </span>
+
+
+                        <button class="btn edit" (click)="editInvoice(inv)">
+                            Edit
+                        </button>
+
+
+
+                        <button class=" btn delete" (click)="deleteInvoice(inv.id)">
+                            Delete
+                        </button>
+
+                        <button class="btn download" (click)="downloadInvoicePdf(inv.id)">
+                            Download
+                        </button>
+
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+
+<!-- ================= VIEW ================= -->
+
+<div *ngIf="view === 'view'" class="view-page">
+
+    <div class="page-header">
+        <h2>Invoice Details</h2>
+        <button class="btn-back" (click)="goBack()">← Back</button>
+    </div>
+
+    <!-- Invoice Info -->
+    <div class="invoice-wrapper" *ngIf="view === 'view'">
+
+        <!-- HEADER -->
+        <div class="header">
+            <div class="header-left">
+
+                <div class="company-name" style="color: rgb(53, 157, 248);">
+                    {{ company?.name }}
+                </div>
+                <br>
+
+                <div class="company-info">
+                    <strong>GSTIN</strong> : {{ company?.gstin }} <br>
+                    <strong>Branch</strong> : {{ company?.branch }} <br>
+                    <strong>PAN No</strong> : {{ company?.pan }}
+                </div>
+            </div>
+
+            <div class="header-right">
+                <div class="invoice-title">TAX INVOICE</div>
+            </div>
+        </div>
+
+        <div class="clear"></div>
+
+        <!-- CUSTOMER + META -->
+        <div class="top-section">
+
+            <!-- LEFT -->
+            <div class="customer-block">
+                <div class="section-title">Customer:</div>
+
+                <p><strong>{{ selectedInvoice?.client_name }}</strong></p>
+                <p>{{ selectedInvoice?.address }}</p>
+
+                <div>
+                    <strong>GST No :</strong> {{ selectedInvoice?.gst_number || '-' }}
+                </div>
+            </div>
+
+            <!-- RIGHT -->
+            <div class="invoice-meta">
+                <table>
+                    <tr>
+                        <td><strong>Invoice No</strong></td>
+                        <td>: {{ selectedInvoice?.invoice_no }}</td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>Invoice Date</strong></td>
+                        <td>: {{ selectedInvoice?.invoice_date | date:'dd/MM/yyyy' }}</td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>Order No</strong></td>
+                        <td>: {{ selectedInvoice?.order_no }}</td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>GST paid</strong></td>
+                        <td>
+                            :
+                            <span *ngIf="selectedInvoice?.gst_paid_date; else gstPending">
+                                {{ selectedInvoice.gst_paid_date | date:'dd MMM yyyy' }}
+                            </span>
+                            <ng-template #gstPending>
+                                <span class="status pending">Pending</span>
+                            </ng-template>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>Client paid</strong></td>
+                        <td>
+                            :
+                            <span *ngIf="selectedInvoice?.client_paid_date; else clientPending">
+                                {{ selectedInvoice.client_paid_date | date:'dd MMM yyyy' }}
+                            </span>
+                            <ng-template #clientPending>
+                                <span class="status pending">Pending</span>
+                            </ng-template>
+                        </td>
+                    </tr>
+
+                </table>
+            </div>
+        </div>
+
+        <div class="clear"></div>
+
+        <!-- ITEMS TABLE -->
+        <table class="items-table">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th class="text-left">Description</th>
+                    <th>SA Code</th>
+                    <th>Qty</th>
+                    <th>Rate</th>
+                    <th>Taxable</th>
+
+                    <th>CGST %</th>
+                    <th>CGST Amt</th>
+
+                    <th>SGST %</th>
+                    <th>SGST Amt</th>
+
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr *ngFor="let item of invoiceItems; let i = index">
+                    <td>{{ i + 1 }}</td>
+                    <td>{{ item.description }}</td>
+                    <td>{{ item.sa_code }}</td>
+                    <td>{{ item.qty }}</td>
+                    <td>₹ {{ item.rate }}</td>
+
+                    <td>{{ item.taxable_value }}</td>
+
+                    <td>9%</td>
+                    <td>{{ item.cgst }}</td>
+
+                    <td>9%</td>
+                    <td>{{ item.sgst }}</td>
+                </tr>
+
+                <!-- TOTAL ROW -->
+                <tr>
+                    <td colspan="5"><strong>Total</strong></td>
+
+                    <td><strong>{{ selectedInvoice?.total_amount }}</strong></td>
+
+                    <td>-</td>
+                    <td><strong>{{ selectedInvoice?.cgst_total }}</strong></td>
+
+                    <td>-</td>
+                    <td><strong>{{ selectedInvoice?.sgst_total }}</strong></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- TOTAL FIGURE -->
+        <div class="total-figure">
+            Total Invoice: ₹ {{ selectedInvoice?.grand_total }}
+        </div>
+
+        <!-- WORDS -->
+        <div class="words-box">
+            <strong>Total in Words :</strong>
+            {{ selectedInvoice?.grand_total_in_words || '-' }}
+        </div>
+
+        <!-- BANK DETAILS -->
+        <div class="bank-box">
+            <strong>Name of Account</strong> : {{ company?.account_name }} <br>
+            <strong>Banker</strong> : {{ company?.bank_name }} <br>
+            <strong>Branch</strong> : {{ company?.branch_name }} <br>
+            <strong>Account No</strong> : {{ company?.account_no }} <br>
+            <strong>IFSC Code</strong> : {{ company?.ifsc }}
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<!-- ================= INVOICE CREATE TEMPLATE ================= -->
+<div class="invoice-wrapper" *ngIf="view === 'create'">
+
+    <!-- <div class="actions">
+        <button class="btn-back" (click)="goBack()">← Back</button>
+    </div> -->
+    <!-- HEADER -->
+    <div class="header">
+        <div class="header-left">
+
+            <div class="company-name" style="color: rgb(87, 197, 224);">
+                {{ company?.name }}
+            </div>
+            <br>
+
+            <div class="company-info" *ngIf="mode === 'create'">
+                <strong>GSTIN</strong> : {{ company?.gstin }} <br>
+                <strong>Branch</strong> : {{ company?.branch }} <br>
+                <strong>PAN No</strong> : {{ company?.pan }}
+            </div>
+        </div>
+
+        <div class="header-right">
+            <div class="invoice-title">{{ mode === 'edit' ? 'EDIT INVOICE' : 'CREATE INVOICE' }}</div>
+        </div>
+    </div>
+
+    <div class="clear"></div>
+
+    <!-- CUSTOMER + META -->
+    <div class="top-section">
+
+        <!-- LEFT -->
+        <div class="customer-block" *ngIf="mode === 'create'">
+            <div class="section-title">Customer:</div>
+
+            <!-- CLIENT DROPDOWN -->
+            <select [(ngModel)]="selectedInvoice.client_id" (change)="onClientChange()">
+                <option *ngFor="let c of clients" [value]="c.id">
+                    {{ c.name }}
+                </option>
+            </select>
+
+            <textarea [(ngModel)]="selectedInvoice.address" placeholder="Address"></textarea>
+
+            <div>
+                <strong>GST No :</strong>
+                <input [(ngModel)]="selectedInvoice.gst_number">
+            </div>
+        </div>
+
+        <!-- RIGHT -->
+        <div class="invoice-meta">
+            <table>
+                <tr>
+                    <td><strong>Invoice No</strong></td>
+                    <td>{{ selectedInvoice.invoice_no }}</td>
+                </tr>
+
+
+                <tr>
+                    <td><strong>Order No</strong></td>
+                    <td>{{ selectedInvoice.order_no }}</td>
+                </tr>
+
+                <tr>
+                    <td><strong>Invoice Date</strong></td>
+                    <td>
+                        <input type="date" [(ngModel)]="selectedInvoice.invoice_date">
+                    </td>
+                </tr>
+
+
+            </table>
+        </div>
+    </div>
+
+    <div class="clear"></div>
+
+    <!-- ITEMS TABLE -->
+    <table class="items-table">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th class="text-left">Description</th>
+                <th>SA Code</th>
+                <th>Qty</th>
+                <th>Rate</th>
+                <th>Taxable</th>
+
+                <!-- CGST -->
+                <th>CGST %</th>
+                <th>CGST Amt</th>
+
+                <!-- SGST -->
+                <th>SGST %</th>
+                <th>SGST Amt</th>
+
+                <th>Total</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr *ngFor="let item of invoiceItems; let i = index">
+                <td>{{ i + 1 }}</td>
+
+                <td><input [(ngModel)]="item.description"></td>
+                <td>
+                    <select [(ngModel)]="item.sa_code" style="padding: 8px;">
+                        <option value="">Select SA Code</option>
+                        <option value="998314">998314</option>
+                        <option value="998313">998313</option>
+                    </select>
+                </td>
+                <td><input type="number" [(ngModel)]="item.qty"></td>
+                <td><input type="number" [(ngModel)]="item.rate"></td>
+
+                <!-- CALCULATIONS -->
+                <td>{{ getItemBase(item) | number:'1.2-2' }}</td>
+
+                <td>9%</td>
+                <td>{{ getCGST(item) | number:'1.2-2' }}</td>
+
+                <td>9%</td>
+                <td>{{ getSGST(item) | number:'1.2-2' }}</td>
+
+                <td><strong>{{ getItemTotal(item) | number:'1.2-2' }}</strong></td>
+            </tr>
+
+            <!-- TOTAL ROW -->
+            <tr>
+                <td colspan="5"><strong>Total</strong></td>
+
+                <td><strong>{{ getTotalTaxable() | number:'1.2-2' }}</strong></td>
+
+                <td>-</td>
+                <td><strong>{{ getTotalCGST() | number:'1.2-2' }}</strong></td>
+
+                <td>-</td>
+                <td><strong>{{ getTotalSGST() | number:'1.2-2' }}</strong></td>
+
+                <td><strong>{{ calculateGrandTotal() | number:'1.2-2' }}</strong></td>
+            </tr>
+
+        </tbody>
+    </table>
+
+    <!-- ADD ITEM -->
+    <button class="btn-add" (click)="addItem()">+ Add Item</button>
+
+    <!-- TOTAL FIGURE -->
+    <div class="total-figure">
+        Total Invoice: ₹ {{ calculateGrandTotal() | number:'1.2-2' }}
+    </div>
+
+    <!-- TOTAL WORDS -->
+    <div class="words-box">
+        <strong>Total in Words :</strong>
+        <input [(ngModel)]="selectedInvoice.grand_total_in_words" readonly>
+    </div>
+
+    <!-- BANK DETAILS (FROM API) -->
+    <div class="bank-box">
+        <strong>Name of Account</strong> : {{ company?.account_name }} <br>
+        <strong>Banker</strong> : {{ company?.bank_name }} <br>
+        <strong>Branch</strong> : {{ company?.branch_name }} <br>
+        <strong>Account No</strong> : {{ company?.account_no }} <br>
+        <strong>IFSC Code</strong> : {{ company?.ifsc }}
+    </div>
+
+    <!-- ACTIONS -->
+    <div class="actions" style="display: flex;">
+        <button class="btn-save" (click)="submitInvoice()">
+            {{ mode === 'edit' ? 'Update Invoice' : 'Save Invoice' }}
+        </button>
+    </div>
+
+</div>

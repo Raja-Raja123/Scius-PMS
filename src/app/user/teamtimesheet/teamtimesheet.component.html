@@ -1,0 +1,339 @@
+<div class="container-fluid">
+  <h4 class="mb-3 head_pro">Weekly Timesheets Approval</h4>
+
+  <!-- <form
+    [formGroup]="filterForm"
+    (ngSubmit)="fetchTimesheets()"
+    class="card p-3 shadow-sm mb-4"
+  >
+    <div class="row align-items-center g-3">
+      <div class="col-md-3 col-12">
+        <label class="form-label">Select Project</label>
+        <select
+          class="form-select"
+          formControlName="project_id"
+          (change)="onProjectChange($event)"
+          required
+        >
+          <option value="">-- Select Project --</option>
+          <option *ngFor="let row of projects" [value]="row.id">
+            {{ row.project_name }}
+          </option>
+        </select>
+      </div>
+      <div class="col-md-3 col-12">
+        <label class="form-label">Select Teammate</label>
+        <select class="form-select" formControlName="employee_id" required>
+          <option value="">-- Select Teammate --</option>
+          <option *ngFor="let emp of employees" [value]="emp.id">
+            {{ emp.name }}({{emp.emp_id}})
+          </option>
+        </select>
+      </div>
+      <mat-form-field appearance="outline" class="w-100">
+        <mat-label>Select Teammate</mat-label>
+
+        <input
+          type="text"
+          matInput
+          [matAutocomplete]="autoEmp"
+          formControlName="employee_id"
+        />
+
+        <mat-autocomplete
+          #autoEmp="matAutocomplete"
+          [displayWith]="displayEmployee"
+          (optionSelected)="onEmployeeSelected($event.option.value)"
+        >
+          <mat-option *ngFor="let emp of filteredEmployees" [value]="emp">
+            {{ emp.name }} ({{ emp.emp_id }})
+          </mat-option>
+        </mat-autocomplete>
+      </mat-form-field>
+
+      <div class="col-md-3 col-12">
+        <label class="form-label">Week End Date</label>
+        <input
+          type="date"
+          class="form-control"
+          formControlName="end_date"
+          required
+          [max]="today"
+        />
+      </div>
+
+      <div class="col-md-3 col-12">
+        <button class="btn btn-primary-f mt-md-4" type="submit">Filter</button>
+      </div>
+    </div>
+  </form> -->
+  <form
+    [formGroup]="filterForm"
+    (ngSubmit)="fetchTimesheets()"
+    class="card p-3 shadow-sm mb-4"
+  >
+    <div class="row g-3">
+      <!-- PROJECT (mat-select) -->
+      <div class="col-md-3 col-12">
+        <mat-form-field class="w-100" appearance="outline">
+          <mat-label>Select Project</mat-label>
+          <mat-select
+            formControlName="project_id"
+            (selectionChange)="onProjectChange($event.value)"
+          >
+            <mat-option value="">-- Select Project --</mat-option>
+            <mat-option *ngFor="let row of projects" [value]="row.id">
+              {{ row.project_name }}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+
+      <!-- TEAMMATE (autocomplete) -->
+      <div class="col-md-3 col-12">
+        <mat-form-field class="w-100" appearance="outline">
+          <mat-label>Select Teammate</mat-label>
+          <input
+            matInput
+            type="text"
+            [formControl]="employeeControl"
+            [matAutocomplete]="auto"
+          />
+
+          <mat-autocomplete
+            #auto="matAutocomplete"
+            [displayWith]="displayEmployee"
+            (optionSelected)="onEmployeeSelected($event.option.value)"
+          >
+            <mat-option
+              *ngFor="let emp of filteredEmployees$ | async"
+              [value]="emp"
+            >
+              {{ emp.name }} ({{ emp.emp_id }})
+            </mat-option>
+          </mat-autocomplete>
+        </mat-form-field>
+      </div>
+
+      <div class="col-md-3 col-12">
+        <mat-form-field class="w-100" appearance="outline">
+          <mat-label>Week End Date</mat-label>
+          <input
+            matInput
+            [matDatepicker]="picker"
+            formControlName="end_date"
+            [max]="todayDate"
+          />
+          <mat-datepicker-toggle
+            matSuffix
+            [for]="picker"
+          ></mat-datepicker-toggle>
+          <mat-datepicker #picker></mat-datepicker>
+        </mat-form-field>
+      </div>
+
+      <div class="col-md-3 col-12 d-flex align-items-start mt-4">
+        <button class="btn btn-primary-f w-100" type="submit">Filter</button>
+      </div>
+    </div>
+  </form>
+
+  <div
+    *ngIf="verifiedData && verifiedData?.length > 0"
+    class="employee-card mt-5"
+  >
+    <div class="card-body p-4">
+      <table
+        mat-table
+        [dataSource]="verifiedData"
+        class="mat-elevation-z8 w-100 mt-3"
+      >
+        <ng-container matColumnDef="select">
+          <th mat-header-cell *matHeaderCellDef>
+            <input type="checkbox" (change)="toggleSelectAll($event)" />
+          </th>
+
+          <td mat-cell *matCellDef="let element">
+            <input type="checkbox" [(ngModel)]="element.selected" />
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="date">
+          <th mat-header-cell *matHeaderCellDef>Date</th>
+          <td mat-cell *matCellDef="let element">
+            {{ element.start_date | date : "dd-MM-yyyy" }}
+          </td>
+        </ng-container>
+        <ng-container matColumnDef="emp">
+          <th mat-header-cell *matHeaderCellDef>Employee</th>
+          <td mat-cell *matCellDef="let element">
+            {{ element.employee_name }}
+          </td>
+        </ng-container>
+        <ng-container matColumnDef="project">
+          <th mat-header-cell *matHeaderCellDef>Project</th>
+          <td mat-cell *matCellDef="let element">
+            {{ element.project_id == 0 ? "Others" : element.project_name }}
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="task">
+          <th mat-header-cell *matHeaderCellDef>Work Done</th>
+          <td mat-cell *matCellDef="let element">
+            {{ element.task_description }}
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="hours">
+          <th mat-header-cell *matHeaderCellDef>Hours</th>
+          <td mat-cell *matCellDef="let element">{{ element.total_hours }}</td>
+        </ng-container>
+        <ng-container matColumnDef="status">
+          <th mat-header-cell *matHeaderCellDef>Status</th>
+          <td mat-cell *matCellDef="let element">
+            <span
+              class="fs-5 fw-bold"
+              [ngClass]="{
+                'text-success': element.pm_status == 3,
+                'text-warning': element.pm_status == 2,
+                'text-danger': element.pm_status == 1
+              }"
+              >{{
+                element.pm_status == 3
+                  ? "Good"
+                  : element.pm_status == 2
+                  ? "Satisfactory"
+                  : element.pm_status == 1
+                  ? "Not Satisfactory"
+                  : "Unacceptable"
+              }}</span
+            >
+          </td>
+        </ng-container>
+        <ng-container matColumnDef="note">
+          <th mat-header-cell *matHeaderCellDef>PM Note</th>
+          <td mat-cell *matCellDef="let element">{{ element.pm_note }}</td>
+        </ng-container>
+        <tr
+          mat-header-row
+          *matHeaderRowDef="[
+            'date',
+            'emp',
+            'project',
+            'task',
+            'hours',
+            'status',
+            'note'
+          ]"
+        ></tr>
+        <tr
+          mat-row
+          *matRowDef="
+            let row;
+            columns: [
+              'date',
+              'emp',
+              'project',
+              'task',
+              'hours',
+              'status',
+              'note'
+            ]
+          "
+        ></tr>
+      </table>
+    </div>
+  </div>
+
+  <div *ngIf="timesheetData.length > 0" class="card shadow-sm p-3">
+    <h5>Timesheets for Approval</h5>
+
+    <table
+      mat-table
+      [dataSource]="timesheetData"
+      class="mat-elevation-z8 w-100 mt-3"
+    >
+      <ng-container matColumnDef="select">
+        <th mat-header-cell *matHeaderCellDef>
+          <input type="checkbox" (change)="toggleSelectAll($event)" />
+        </th>
+
+        <td mat-cell *matCellDef="let element">
+          <input type="checkbox" [(ngModel)]="element.selected" />
+        </td>
+      </ng-container>
+      <ng-container matColumnDef="date">
+        <th mat-header-cell *matHeaderCellDef>Date</th>
+        <td mat-cell *matCellDef="let element">
+          {{ element.date | date : "dd-MM-yyyy" }}
+        </td>
+      </ng-container>
+      <ng-container matColumnDef="emp">
+        <th mat-header-cell *matHeaderCellDef>Employee</th>
+        <td mat-cell *matCellDef="let element">
+          {{ element.employee_name }}
+        </td>
+      </ng-container>
+      <ng-container matColumnDef="project">
+        <th mat-header-cell *matHeaderCellDef>Project</th>
+        <td mat-cell *matCellDef="let element">{{ element.project_name }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="task">
+        <th mat-header-cell *matHeaderCellDef>Work Done</th>
+        <td mat-cell *matCellDef="let element">
+          {{ element.task_description }}
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="hours">
+        <th mat-header-cell *matHeaderCellDef>Hours</th>
+        <td mat-cell *matCellDef="let element">{{ element.total_hours }}</td>
+      </ng-container>
+
+      <tr
+        mat-header-row
+        *matHeaderRowDef="['select', 'date', 'emp', 'project', 'task', 'hours']"
+      ></tr>
+      <tr
+        mat-row
+        *matRowDef="
+          let row;
+          columns: ['select', 'date', 'emp', 'project', 'task', 'hours']
+        "
+      ></tr>
+    </table>
+    <div class="row mb-3">
+      <div class="col-md-4">
+        <label class="form-label"> Status</label>
+        <select [(ngModel)]="overallStatus" class="form-select">
+          <option [value]="3">Good</option>
+          <option [value]="2">Satisfied</option>
+          <option [value]="1">Not Satisfied</option>
+        </select>
+      </div>
+
+      <div class="col-md-8">
+        <label class="form-label">Note</label>
+        <input
+          type="text"
+          [(ngModel)]="overallNote"
+          class="form-control"
+          placeholder="Enter note"
+        />
+      </div>
+    </div>
+
+    <div class="text-end mt-3">
+      <button class="btn btn-success-v" (click)="approveWeeklyTimesheet()">
+        Verify
+      </button>
+    </div>
+  </div>
+  <div
+    *ngIf="timesheetData?.length == 0 && verifiedData?.length == 0"
+    class="alert alert-warning mt-3"
+  >
+    No Timesheets Found!
+  </div>
+</div>

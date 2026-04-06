@@ -1,0 +1,116 @@
+<section style="min-height: 90vh">
+  <div class="main_view">
+    <div class="col-md-12"></div>
+
+    <div class="view_section">
+      <div class="container-fluid">
+        <div class="row">
+          <div class="col-md-9">
+            <h3>Jobcard Change Request</h3>
+          </div>
+          <div class="col-md-12">
+            <div class="card campaign-table-card">
+              <table class="table project-table table-hover">
+                <thead>
+                  <tr>
+                    <th>Project code</th>
+                    <th>Name</th>
+                    <th>Start Date</th>
+                    <th>End Date</th>
+                    <th>Change Note</th>
+                    <th>Created Date</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr
+                    *ngFor="let element of projects; let i = index"
+                    class="employee-card"
+                  >
+                    <td>
+                      {{ element.project_code }}
+                    </td>
+                    <td>{{ element.project_name }}</td>
+                    <td>
+                      {{ element.contract_start_date | date : "dd-MM-yy" }}
+                    </td>
+                    <td>{{ element.contract_end_date | date : "dd-MM-yy" }}</td>
+                    <td>
+                      {{ element.change_note }}
+                    </td>
+                    <td>
+                      {{ element.created_at | date : "dd-MM-yy" }}
+                    </td>
+                    <td>
+                      <span
+                        class="badge"
+                        [ngClass]="{
+                          'bg-success': element.status == 1,
+                          'bg-danger': element.status == 2,
+                          'bg-warning text-dark': element.status == 0
+                        }"
+                      >
+                        {{
+                          element.status == 1
+                            ? "Accepted"
+                            : element.status == 2
+                            ? "Rejected"
+                            : "Pending"
+                        }}
+                      </span>
+                    </td>
+
+                    <td>
+                      <div
+                        class="action-buttons col-md-1"
+                        *ngIf="element.status == 0"
+                      >
+                        <a
+                          class="btn-action btn-approve"
+                          title="Accept"
+                          (click)="acceptchange(1, element)"
+                        >
+                          <i class="fa-solid fa-check"></i>
+                        </a>
+                      </div>
+                      <div
+                        class="action-buttons col-md-1"
+                        *ngIf="element.status == 0"
+                      >
+                        <a
+                          class="btn-action btn-reject"
+                          title="Reject"
+                          (click)="acceptchange(2, element)"
+                        >
+                          <i class="fas fa-edit"></i>
+                        </a>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+
+              <div *ngIf="projects?.length === 0" class="no-data">
+                <i class="fas fa-users"></i>
+                <div>No records found in this table!</div>
+              </div>
+            </div>
+
+            <div class="pagination-container">
+              <mat-paginator
+                [length]="length"
+                [pageSize]="pageSize"
+                [pageIndex]="pageIndex"
+                [pageSizeOptions]="[10, 20, 50, 100]"
+                showFirstLastButtons
+                (page)="onPageChange($event)"
+              >
+              </mat-paginator>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

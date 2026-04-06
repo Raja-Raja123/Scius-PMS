@@ -1,0 +1,1829 @@
+<section style="min-height: 90vh">
+  <div class="main_view">
+    <div class="row">
+      <div class="col-md-3">
+        <div class="card summary-card">
+          <h4 class="text-center summary-heading">
+            Project Summary<button
+              class="btn btn-warning ml-2"
+              *ngIf="
+                projectData &&
+                (+role === 5 || +role === 2) &&
+                projectData.pm_status == 0
+              "
+              [routerLink]="'/updateproject/' + projectData?.id"
+            >
+              <i class="fa fa-edit"></i>
+            </button>
+          </h4>
+
+          <div class="project-name-container">
+            <h2 class="project-name">{{ projectData?.project_name }}</h2>
+          </div>
+          <div class="summary-details">
+            <p *ngIf="role == 2 || role == 5">
+              <strong>Value:</strong>
+              <span class="detail-value"
+                >₹ {{ projectData?.contract_value | number }}</span
+              >
+            </p>
+            <p>
+              <strong>Start Date:</strong>
+              <span class="detail-value">{{
+                projectData?.contract_start_date | date : "dd MMM yyyy"
+              }}</span>
+            </p>
+            <p>
+              <strong>End Date:</strong>
+              <span class="detail-value">{{
+                projectData?.contract_end_date | date : "dd MMM yyyy"
+              }}</span>
+            </p>
+            <!-- <p>
+              <strong>Project Manager Name:</strong>
+              <span class="detail-value">{{
+                projectData?.assigned_pm_name
+              }}</span>
+            </p> -->
+            <p>
+              <strong>Status:</strong>
+              <span
+                class="badge project-status-badge"
+                [ngClass]="{
+                  'bg-success': projectData?.status === 1,
+                  'bg-warning': projectData?.status === 0,
+                  'bg-danger': projectData?.status === 2
+                }"
+              >
+                {{
+                  projectData?.status === 1
+                    ? "Approved"
+                    : projectData?.status === 0
+                    ? "Pending"
+                    : projectData?.status === 2
+                    ? "Revised"
+                    : "Unknown"
+                }}
+              </span>
+            </p>
+            <p *ngIf="role == 2 || role == 5">
+              <strong>Client:</strong>
+              <span class="detail-value">{{ projectData?.client_name }}</span>
+            </p>
+            <p>
+              <strong>Department:</strong>
+              <span class="detail-value">{{
+                projectData?.department_name
+              }}</span>
+            </p>
+            <p>
+              <strong>Sub Department:</strong>
+              <span class="detail-value">{{
+                projectData?.subdepartment_name
+              }}</span>
+            </p>
+            <p *ngIf="role == 2 || role == 3 || role == 6">
+              <strong>Budget Approved:</strong>
+              <span
+                class="badge budget-status-badge"
+                [ngClass]="{
+                  'bg-success': projectData?.pm_status === 1,
+                  'bg-warning': projectData?.pm_status === 0,
+                  'bg-danger': projectData?.pm_status === 2
+                }"
+              >
+                {{
+                  projectData?.pm_status === 1
+                    ? "Approved"
+                    : projectData?.pm_status === 0
+                    ? "Pending"
+                    : projectData?.pm_status === 2
+                    ? "Revised"
+                    : "Unknown"
+                }}
+              </span>
+            </p>
+          </div>
+          <div class="action-group">
+            <div *ngIf="role == 2" class="admin-actions">
+              <button
+                *ngIf="projectData?.status == 0"
+                class="btn-action btn-approve"
+                title="Approve"
+                (click)="updateProjectStatus(1)"
+              >
+                <i class="fas fa-check"></i>
+              </button>
+              <button
+                *ngIf="projectData?.status == 0"
+                class="btn-action btn-reject"
+                title="Revise"
+                (click)="openProjectReviseModal(projectData?.id)"
+              >
+                <i class="fas fa-edit"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="custom-modal-backdrop" *ngIf="showProjectReviseModal">
+        <div class="custom-modal">
+          <h5>Revise Project</h5>
+
+          <textarea
+            class="form-control mb-3"
+            [(ngModel)]="projectReviseNote"
+            rows="4"
+            placeholder="Enter your revision note here..."
+          ></textarea>
+
+          <div class="text-end">
+            <button
+              class="btn btn-secondary me-2"
+              (click)="closeProjectReviseModal()"
+            >
+              Cancel
+            </button>
+            <button class="btn btn-success" (click)="submitProjectRevise()">
+              Submit
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-9">
+        <div class="card shadow p-3">
+          <ul class="nav nav-tabs">
+            <li class="nav-item">
+              <a
+                class="nav-link"
+                [class.active]="activeTab === 'overview'"
+                (click)="activeTab = 'overview'"
+              >
+                Overview
+              </a>
+            </li>
+            <li class="nav-item" *ngIf="role == 2 || role == 3 || role == 6">
+              <a
+                class="nav-link"
+                [class.active]="activeTab === 'budget'"
+                (click)="activeTab = 'budget'"
+              >
+                Estimate
+              </a>
+            </li>
+            <li class="nav-item" *ngIf="role == 6 || role == 2">
+              <a
+                class="nav-link"
+                [class.active]="activeTab === 'Expense'"
+                (click)="activeTab = 'Expense'"
+              >
+                Project Expense
+              </a>
+            </li>
+            <li class="nav-item">
+              <a
+                class="nav-link"
+                [class.active]="activeTab === 'documents'"
+                (click)="activeTab = 'documents'"
+              >
+                Documents
+              </a>
+            </li>
+            <li class="nav-item" *ngIf="role != 5">
+              <a
+                class="nav-link"
+                [class.active]="activeTab === 'team'"
+                (click)="activeTab = 'team'"
+              >
+                Team
+              </a>
+            </li>
+            <li class="nav-item" *ngIf="role == 2 || role == 3">
+              <a
+                class="nav-link"
+                [class.active]="activeTab === 'tasks'"
+                (click)="activeTab = 'tasks'"
+              >
+                TimeSheets
+              </a>
+            </li>
+
+            <li class="nav-item" *ngIf="role == 3">
+              <a
+                class="nav-link"
+                [class.active]="activeTab === 'Milestone'"
+                (click)="activeTab = 'Milestone'"
+              >
+                Milestone Status
+              </a>
+            </li>
+            <li class="nav-item" *ngIf="role == 3">
+              <a
+                class="nav-link"
+                [class.active]="activeTab === 'ProjectChange'"
+                (click)="activeTab = 'ProjectChange'"
+              >
+                Project Change Request
+              </a>
+            </li>
+          </ul>
+
+          <div class="tab-content mt-3">
+            <div *ngIf="activeTab === 'overview'">
+              <div class="project-overview-container">
+                <div *ngIf="role == 2">
+                  <h5>Project Overview</h5>
+                  <p>{{ projectData?.description }}</p>
+                  <div
+                    class="assign-manager-button"
+                    *ngIf="
+                      projectData?.status == 1 &&
+                      projectData?.pm_assign_id == null
+                    "
+                  >
+                    <button
+                      mat-raised-button
+                      class="btn btn-sm btn-secondary"
+                      color="primary"
+                      (click)="openAssignManagerDialog(assignManagerDialog)"
+                    >
+                      Assign Project Manager
+                    </button>
+                  </div>
+                  <div
+                    class="project-assigned-info"
+                    *ngIf="projectData?.pm_assign_id"
+                  >
+                    Project Assigned To
+                    <span>{{ projectData?.assigned_pm_name }}</span>
+                  </div>
+
+                  <div class="approve-message" *ngIf="projectData?.status == 0">
+                    <h5>This project is not approved yet!</h5>
+                  </div>
+                  <ng-template #assignManagerDialog style="width: 600px">
+                    <h2 mat-dialog-title>Assign Project Manager</h2>
+
+                    <mat-dialog-content>
+                      <form [formGroup]="assignManagerForm" class="w-full">
+                        <!-- <mat-form-field appearance="fill" class="w-full"> -->
+
+                        <mat-form-field appearance="fill" class="w-full">
+                          <mat-label>Select Project Manager</mat-label>
+
+                          <input
+                            matInput
+                            type="text"
+                            placeholder="Search manager..."
+                            [formControl]="managerControl"
+                            [matAutocomplete]="autoManager"
+                          />
+
+                          <mat-autocomplete
+                            #autoManager="matAutocomplete"
+                            [displayWith]="displayManager"
+                            (optionSelected)="
+                              onManagerSelected($event.option.value)
+                            "
+                          >
+                            <mat-option
+                              *ngFor="let manager of filteredManagers$ | async"
+                              [value]="manager"
+                            >
+                              <strong
+                                >{{ manager.name }}({{
+                                  manager.emp_id
+                                }})</strong
+                              >
+                              <div
+                                *ngIf="
+                                  manager.assigned_projects?.length;
+                                  else noProject
+                                "
+                              >
+                                <div
+                                  *ngFor="
+                                    let project of manager.assigned_projects
+                                  "
+                                  class="text-sm text-gray-600"
+                                >
+                                  {{ project.project_name }}
+                                  (Ends:
+                                  {{
+                                    project.project_end_date
+                                      | date : "mediumDate"
+                                  }})
+                                </div>
+                              </div>
+
+                              <ng-template #noProject>
+                                <div class="text-sm text-gray-500">
+                                  No assigned projects
+                                </div>
+                              </ng-template>
+                            </mat-option>
+                          </mat-autocomplete>
+
+                          <mat-error
+                            *ngIf="
+                              assignManagerForm.get('employee_id')?.invalid
+                            "
+                          >
+                            Project Manager is required
+                          </mat-error>
+                        </mat-form-field>
+                        <!-- </mat-form-field> -->
+                        <br />
+                        <mat-form-field appearance="fill" class="w-full">
+                          <mat-label>Note</mat-label>
+                          <textarea
+                            matInput
+                            formControlName="note"
+                            rows="3"
+                            placeholder="Enter note"
+                          ></textarea>
+                          <mat-error
+                            *ngIf="
+                              assignManagerForm
+                                .get('note')
+                                ?.hasError('required')
+                            "
+                          >
+                            Note is required
+                          </mat-error>
+                        </mat-form-field>
+                      </form>
+                    </mat-dialog-content>
+
+                    <mat-dialog-actions align="end">
+                      <button
+                        mat-button
+                        mat-dialog-close
+                        class="btn btn-sm btn-danger"
+                      >
+                        Cancel
+                      </button>
+                      <button
+                        mat-flat-button
+                        color="primary"
+                        (click)="saveAssignManager()"
+                        class="btn btn-sm btn-success"
+                      >
+                        Save
+                      </button>
+                    </mat-dialog-actions>
+                  </ng-template>
+                </div>
+                <div *ngIf="role != 2">
+                  <h5>Project Overview</h5>
+                  <p>{{ projectData?.description }}</p>
+                  <div *ngIf="projectData?.status == 2">
+                    <span style="color: #d32f2f"
+                      >Project is not Approved Yet. Please revise the
+                      project.</span
+                    >
+                    <div>
+                      Revision Note:{{ projectData?.project_revise_note }}
+                    </div>
+                  </div>
+
+                  <div
+                    class="project-assigned-info"
+                    *ngIf="projectData?.pm_assign_id"
+                  >
+                    Project Assigned To
+                    <span>{{ projectData?.assigned_pm_name }}</span>
+                  </div>
+                  <div *ngIf="projectData?.pm_status == 2">
+                    <span style="color: #d32f2f"
+                      >Project Budget is not Approved Yet. Please revise the
+                      budget.</span
+                    >
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div *ngIf="activeTab === 'budget'">
+              <div class="budget-container">
+                <h5>Project Deliverables</h5>
+                <div *ngIf="role == 2 || role == 6">
+                  <div *ngIf="Deliverableddata?.length; else noDataa">
+                    <table class="table table-bordered">
+                      <thead>
+                        <tr>
+                          <th rowspan="2">Sl. No</th>
+                          <th rowspan="2">Milestone Name</th>
+                          <th rowspan="2">Description</th>
+                          <th colspan="2">Duration</th>
+                          <th rowspan="2">Days</th>
+                          <th rowspan="2">Percentage (%)</th>
+                        </tr>
+                        <tr>
+                          <th>From</th>
+                          <th>To</th>
+                        </tr>
+                      </thead>
+
+                      <tbody>
+                        <tr *ngFor="let row of Deliverableddata; let i = index">
+                          <td>{{ i + 1 }}</td>
+                          <td>{{ row.milestone_name }}</td>
+                          <td>{{ row.description }}</td>
+                          <td>
+                            {{ row.start_date | date : "dd-MM-yyyy" }}
+                          </td>
+                          <td>
+                            {{ row.end_date | date : "dd-MM-yyyy" }}
+                          </td>
+                          <td>{{ row.days }}</td>
+                          <td>{{ row.percentage }}%</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+
+                  <ng-template #noDataa>
+                    <p>No deliverable data available.</p>
+                  </ng-template>
+                  <h5>Estimate Resource</h5>
+                  <div *ngIf="resoucedata?.length">
+                    <table class="table table-bordered">
+                      <thead>
+                        <tr>
+                          <th rowspan="2">Sl. No</th>
+                          <th rowspan="2">Category</th>
+                          <th rowspan="2">Employee</th>
+                          <th rowspan="2">Salary Grade</th>
+                          <th colspan="2">Duration</th>
+                          <th rowspan="2">Days</th>
+                          <th rowspan="2">Amount</th>
+                        </tr>
+                        <tr>
+                          <th>From</th>
+                          <th>To</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr *ngFor="let row of resoucedata; let i = index">
+                           <td>{{ i +1 }}</td>
+                          <td>{{ row.category_name }}</td>
+                          <td>
+                            {{ row.employee_name || "-" }}
+                          </td>
+                          <td>
+                            {{ row.grade_name || "-" }}
+                          </td>
+                          <td>
+                            {{ row.start_date | date : "dd-MM-yyyy" }}
+                          </td>
+                          <td>
+                            {{ row.end_date | date : "dd-MM-yyyy" }}
+                          </td>
+                          <td>{{ row.days }}</td>
+                          <td>{{ row.total_amount }}</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+
+                  <h5>Estimate Budget</h5>
+                  <div *ngIf="estimationData?.length; else noData">
+                    <table class="table table-bordered">
+                      <thead>
+                        <tr>
+                          <th>Sl. No</th>
+                          <th>Category</th>
+                          <th>Estimation Head</th>
+                          <th>Amount</th>
+                          <th>Unit</th>
+                          <th>Total Amount</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr *ngFor="let row of estimationData; let i = index">
+                          <td>{{ i +1 }}</td>
+                          <td>{{ row.category_name }}</td>
+
+                          <td>
+                            {{ row.estimation_name || "---" }}
+                          </td>
+                          <td>
+                            {{
+                              row.amount == 0
+                                ? "---"
+                                : (row.amount | number : "1.0-3")
+                            }}
+                          </td>
+                          <td>
+                            {{
+                              row.unit == null
+                                ? "---"
+                                : (row.unit | number : "1.0-3")
+                            }}
+                          </td>
+                          <td>{{ row.total_amount | number : "1.0-3" }}</td>
+                        </tr>
+                      </tbody>
+                      <tfoot>
+                        <tr>
+                          <th colspan="5" class="text-end">Grand Total</th>
+                          <th>
+                            {{ grandtotal | number : "1.0-3" }}
+                            <small
+                              >({{ numberToWords(grandtotal) }} Only)</small
+                            >
+                          </th>
+                        </tr>
+                        <tr>
+                          <th colspan="5" class="text-end">
+                            Overhead Cost (15%)
+                          </th>
+                          <th>
+                            {{ overhead | number : "1.0-3" }}
+                            <small>({{ numberToWords(overhead) }} Only)</small>
+                          </th>
+                        </tr>
+                        <tr>
+                          <th colspan="5" class="text-end">Total Cost</th>
+                          <th>
+                            {{ totalprojectcost | number : "1.0-3" }}
+                            <small>
+                              ({{
+                                numberToWords(totalprojectcost)
+                              }}
+                              Only)</small
+                            >
+                          </th>
+                        </tr>
+                        <!-- <tr>
+                          <th colspan="4" class="text-end">Profit</th>
+                          <th>
+                            {{ contractcost | number : "1.0-3" }} -
+                            {{ totalprojectcost | number : "1.0-3" }} =
+                            {{ profit }}
+                          </th>
+                        </tr> -->
+                      </tfoot>
+                    </table>
+
+                    <div class="btnss" *ngIf="role == 2">
+                      <button
+                        *ngIf="budgetstatus == 0"
+                        class="btn btn-success"
+                        title="Approve"
+                        (click)="updateBudgetStatus(1)"
+                      >
+                        Approve
+                      </button>
+
+                      <button
+                        *ngIf="budgetstatus == 0"
+                        class="btn btn-danger"
+                        title="Revise"
+                        (click)="openReviseModal()"
+                      >
+                        Revise
+                      </button>
+                    </div>
+                  </div>
+                  <ng-template #noData>
+                    <p>No estimation data available.</p>
+                  </ng-template>
+                </div>
+                <div *ngIf="role == 3">
+                  <div class="text-end">
+                    <button
+                      mat-raised-button
+                      color="accent"
+                      class="submit-btn"
+                      (click)="downloadPDF()"
+                    >
+                      Download
+                    </button>
+                  </div>
+                  <div class="col-md-12">
+                    <form
+                      [formGroup]="deliverableForm"
+                      (ngSubmit)="submitDeliverables()"
+                    >
+                      <div class="row" *ngIf="!projectData?.pmoverview">
+                        <div class="col-md-12">
+                          <label for="">Project Overview</label>
+                          <textarea
+                            class="form-control"
+                            formControlName="PMoverview"
+                          ></textarea>
+                        </div>
+
+                        <div class="col-md-6">
+                          <mat-form-field class="full-width">
+                            <mat-label> Start Date</mat-label>
+                            <input
+                              readonly
+                              matInput
+                              formControlName="PMstartDate"
+                              [matDatepicker]="picker"
+                              [min]="projectData?.contract_start_date"
+                              [max]="projectData?.contract_end_date"
+                            />
+                            <mat-datepicker-toggle
+                              matIconSuffix
+                              [for]="picker"
+                            ></mat-datepicker-toggle>
+                            <mat-datepicker #picker></mat-datepicker>
+                          </mat-form-field>
+                        </div>
+
+                        <div class="col-md-6">
+                          <mat-form-field class="full-width">
+                            <mat-label> End Date</mat-label>
+                            <input
+                              readonly
+                              matInput
+                              formControlName="PMendDate"
+                              [matDatepicker]="picker1"
+                              [min]="projectData?.contract_start_date"
+                              [max]="projectData?.contract_end_date"
+                            />
+                            <mat-datepicker-toggle
+                              matIconSuffix
+                              [for]="picker1"
+                            ></mat-datepicker-toggle>
+                            <mat-datepicker #picker1></mat-datepicker>
+                            <mat-error
+                              *ngIf="
+                                deliverableForm
+                                  .get('PMendDate')
+                                  ?.hasError('invalidEndDate')
+                              "
+                            >
+                              End date must be before the project end date ({{
+                                projectData?.contract_end_date
+                                  | date : "mediumDate"
+                              }})
+                            </mat-error>
+                          </mat-form-field>
+                        </div>
+                      </div>
+
+                      <div>
+                        <div *ngIf="!Deliverableddata?.length">
+                          <table class="table table-bordered">
+                            <thead>
+                              <tr>
+                                <th>Milestone Name</th>
+                                <th>Description</th>
+                                <th>Start Date</th>
+                                <th>End Date</th>
+                                <th>Days</th>
+                                <th>Percentage</th>
+                                <th>Action</th>
+                              </tr>
+                            </thead>
+
+                            <tbody formArrayName="milestones">
+                              <tr
+                                *ngFor="
+                                  let group of milestoneControls.controls;
+                                  let i = index
+                                "
+                                [formGroupName]="i"
+                              >
+                                <td>
+                                  <input
+                                    type="text"
+                                    formControlName="milestone_name"
+                                    placeholder="Enter milestone name"
+                                    class="form-control"
+                                  />
+                                </td>
+
+                                <td>
+                                  <textarea
+                                    formControlName="description"
+                                    placeholder="Enter description"
+                                    class="form-control"
+                                  ></textarea>
+                                </td>
+                                <td>
+                                  <input
+                                    type="date"
+                                    formControlName="start_date"
+                                    class="form-control"
+                                    [min]="projectData?.contract_start_date"
+                                    [max]="projectData?.contract_end_date"
+                                  />
+                                </td>
+                                <td>
+                                  <input
+                                    type="date"
+                                    formControlName="end_date"
+                                    class="form-control"
+                                    [min]="projectData?.contract_start_date"
+                                    [max]="projectData?.contract_end_date"
+                                  />
+                                </td>
+                                <td>
+                                  <input
+                                    type="number"
+                                    formControlName="days"
+                                    readonly
+                                    class="form-control"
+                                  />
+                                </td>
+                                <td>
+                                  <input
+                                    type="number"
+                                    formControlName="percentage"
+                                    min="1"
+                                    max="100"
+                                    class="form-control"
+                                    (input)="calculateTotalPercentage()"
+                                  />
+                                </td>
+                                <td>
+                                  <button
+                                    type="button"
+                                    class="btn btn-danger"
+                                    (click)="removeMilestone(i)"
+                                  >
+                                    -
+                                  </button>
+                                </td>
+                              </tr>
+                            </tbody>
+                          </table>
+
+                          <button
+                            type="button"
+                            class="btn btn-primary"
+                            (click)="addMilestone()"
+                          >
+                            +
+                          </button>
+
+                          <div class="mt-3">
+                            <button type="submit" class="btn btn-success">
+                              Submit
+                            </button>
+                          </div>
+                        </div>
+                        <div *ngIf="Deliverableddata?.length">
+                          <p>{{ projectData?.pmoverview }}</p>
+
+                          <div class="row">
+                            <div class="col-md-6">
+                              <label>Start Date</label>
+                              <p>
+                                {{
+                                  projectData?.pmstartdate
+                                    | date : "dd MMM yyyy"
+                                }}
+                              </p>
+                            </div>
+                            <div class="col-md-6">
+                              <label>End Date</label>
+                              <p>
+                                {{
+                                  projectData?.pmenddate | date : "dd MMM yyyy"
+                                }}
+                              </p>
+                            </div>
+                          </div>
+
+                          <table class="table table-bordered">
+                            <thead>
+                              <tr>
+                                <th rowspan="2">Sl. No</th>
+                                <th rowspan="2">Milestone Name</th>
+                                <th rowspan="2">Description</th>
+                                <th colspan="2">Duration</th>
+                                <th rowspan="2">Days</th>
+                                <th rowspan="2">Percentage (%)</th>
+                              </tr>
+                              <tr>
+                                <th>From</th>
+                                <th>To</th>
+                              </tr>
+                            </thead>
+
+                            <tbody>
+                              <tr
+                                *ngFor="
+                                  let row of Deliverableddata;
+                                  let i = index
+                                "
+                              >
+                                <td>{{ i + 1 }}</td>
+                                <td>{{ row.milestone_name }}</td>
+                                <td>{{ row.description }}</td>
+                                <td>
+                                  {{ row.start_date | date : "dd-MM-yyyy" }}
+                                </td>
+                                <td>
+                                  {{ row.end_date | date : "dd-MM-yyyy" }}
+                                </td>
+                                <td>{{ row.days }}</td>
+                                <td>{{ row.percentage }}%</td>
+                              </tr>
+                            </tbody>
+                          </table>
+                        </div>
+                      </div>
+                    </form>
+                  </div>
+
+                  <h5>Estimate Budget</h5>
+                  <div>
+                    <div *ngIf="!resoucedata?.length">
+                      <form
+                        [formGroup]="resourceForm"
+                        (ngSubmit)="submitResourceEstimation()"
+                      >
+                        <h5>Resource Estimation</h5>
+                        <table class="table table-bordered">
+                          <thead>
+                            <tr>
+                              <th>Category</th>
+                              <th>Employee</th>
+                              <th>Task</th>
+                              <th>Salary Grade</th>
+                              <th>Start Date</th>
+                              <th>End Date</th>
+                              <th>Days</th>
+                              <th>Action</th>
+                            </tr>
+                          </thead>
+
+                          <tbody formArrayName="resources">
+                            <tr
+                              *ngFor="
+                                let group of resourceControls.controls;
+                                let i = index
+                              "
+                              [formGroupName]="i"
+                            >
+                              <td>
+                                <select
+                                  formControlName="recategory"
+                                  class="form-control"
+                                >
+                                  <option value="">Select Category</option>
+                                  <option
+                                    *ngFor="let c of resourceCategories"
+                                    [value]="c.id"
+                                  >
+                                    {{ c.category_name }}
+                                  </option>
+                                </select>
+                              </td>
+
+                              <!-- <td>
+                                <select
+                                  formControlName="employee"
+                                  (change)="onEmployeeSelect(i)"
+
+                                >
+                                  <option value="">Select Employee</option>
+                                  <option
+                                    *ngFor="let emp of employees"
+                                    [value]="emp.id"
+                                  >
+                                    {{ emp.name }}({{emp.emp_id}})
+                                  </option>
+                                </select>
+                              </td> -->
+                              <td class="position-relative">
+                                <input
+                                  type="text"
+                                  class="form-control"
+                                  placeholder="Enter Employee Name..."
+                                  [value]="getEmployeeDisplay(i)"
+                                  (input)="
+                                    filterEmployees(
+                                      $any($event.target).value,
+                                      i
+                                    )
+                                  "
+                                  (focus)="showEmpDropdown[i] = true"
+                                  autocomplete="off"
+                                />
+
+                                <ul
+                                  class="autocomplete-list"
+                                  *ngIf="
+                                    showEmpDropdown[i] &&
+                                    filteredEmployees[i]?.length
+                                  "
+                                >
+                                  <li
+                                    *ngFor="let emp of filteredEmployees[i]"
+                                    (click)="selectEmployee(emp, i)"
+                                  >
+                                    {{ emp.name }}({{ emp.emp_id }},{{
+                                      emp.department_short_name
+                                    }})
+                                  </li>
+                                </ul>
+                              </td>
+
+                              <td>
+                                <textarea
+                                  class="form-control"
+                                  formControlName="task"
+                                  placeholder="Enter task"
+                                ></textarea>
+                              </td>
+
+                              <td>
+                                <input
+                                  class="form-control"
+                                  formControlName="salary_grade_id"
+                                  placeholder="Salary Grade"
+                                  type="hidden"
+                                />
+                                <input
+                                  class="form-control"
+                                  formControlName="salaryGrade"
+                                  placeholder="Salary Grade"
+                                  type="text"
+                                  readonly
+                                />
+                              </td>
+                              <td>
+                                <input
+                                  type="date"
+                                  formControlName="start_date"
+                                  class="form-control"
+                                  [min]="projectData?.contract_start_date"
+                                  [max]="projectData?.contract_end_date"
+                                />
+                              </td>
+                              <td>
+                                <input
+                                  type="date"
+                                  formControlName="end_date"
+                                  class="form-control"
+                                  [min]="projectData?.contract_start_date"
+                                  [max]="projectData?.contract_end_date"
+                                />
+                              </td>
+                              <td>
+                                <input
+                                  class="form-control"
+                                  formControlName="days"
+                                  min="1"
+                                  placeholder="Enter days"
+                                  type="number"
+                                  [max]="getProjectMaxDays()"
+                                  (change)="onDaysChange(i)"
+                                  readonly
+                                />
+                              </td>
+
+                              <td>
+                                <button
+                                  type="button"
+                                  class="btn btn-danger"
+                                  (click)="removeResourceRow(i)"
+                                >
+                                  -
+                                </button>
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
+
+                        <button
+                          type="button"
+                          class="btn btn-primary"
+                          (click)="addResourceRow()"
+                        >
+                          +
+                        </button>
+
+                        <div class="mt-3">
+                          <button type="submit" class="btn btn-success">
+                            Submit
+                          </button>
+                        </div>
+                      </form>
+                    </div>
+                    <div *ngIf="resoucedata?.length">
+                      <table class="table table-bordered">
+                        <thead>
+                          <tr>
+                            <th rowspan="2">Sl. No</th>
+                            <th rowspan="2">Category</th>
+                            <th rowspan="2">Employee</th>
+                            <th rowspan="2">Salary Grade</th>
+                            <th colspan="2">Duration</th>
+                            <th rowspan="2">Days</th>
+                          </tr>
+                          <tr>
+                            <th>From</th>
+                            <th>To</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr *ngFor="let row of resoucedata; let i = index">
+                            <td>{{ i + 1 }}</td>
+                            <td>{{ row.category_name }}</td>
+                            <td>
+                              {{ row.employee_name || "-" }}
+                            </td>
+                            <td>
+                              {{ row.grade_name || "-" }}
+                            </td>
+                            <td>
+                              {{ row.start_date | date : "dd-MM-yyyy" }}
+                            </td>
+                            <td>
+                              {{ row.end_date | date : "dd-MM-yyyy" }}
+                            </td>
+                            <td>{{ row.days }}</td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                    <div *ngIf="!estimationData?.length">
+                      <form
+                        [formGroup]="estimationForm"
+                        (ngSubmit)="submitEstimation()"
+                      >
+                        <table class="table table-bordered">
+                          <thead>
+                            <tr>
+                              
+                              <th>Category</th>
+                              <th>Estimation Head</th>
+                              <th>Amount</th>
+                              <th>Unit/Days</th>
+                              <th>Total Amount</th>
+                              <th>Action</th>
+                            </tr>
+                          </thead>
+
+                          <tbody formArrayName="estimations">
+                            <tr
+                              *ngFor="
+                                let group of estimationControls.controls;
+                                let r = index
+                              "
+                              [formGroupName]="r"
+                            >
+                              <td>
+                                <select
+                                  formControlName="category"
+                                  (change)="onCategoryChange(r)"
+                                  class="form-control"
+                                >
+                                  <option value="">Select Category</option>
+                                  <option
+                                    *ngFor="let emp of catagories"
+                                    [value]="emp.id"
+                                  >
+                                    {{ emp.category_name }}
+                                  </option>
+                                </select>
+                              </td>
+
+                              <td>
+                                <input
+                                  class="form-control"
+                                  formControlName="estimationName"
+                                  placeholder="Enter Description"
+                                />
+                              </td>
+
+                              <td>
+                                <input
+                                  class="form-control"
+                                  type="number"
+                                  min="1"
+                                  formControlName="amount"
+                                  (input)="updateTotal(r)"
+                                />
+                              </td>
+
+                              <td>
+                                <input
+                                  class="form-control"
+                                  formControlName="unit"
+                                  min="1"
+                                  placeholder="Enter unit"
+                                  type="number"
+                                  (input)="updateTotal(r)"
+                                />
+                              </td>
+
+                              <td>
+                                <input
+                                  class="form-control"
+                                  formControlName="totalAmount"
+                                  readonly
+                                />
+                              </td>
+
+                              <td>
+                                <button
+                                  type="button"
+                                  class="btn btn-danger"
+                                  (click)="removeRow(r)"
+                                >
+                                  -
+                                </button>
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
+
+                        <button
+                          type="button"
+                          class="btn btn-primary"
+                          (click)="addRow()"
+                        >
+                          +
+                        </button>
+
+                        <div class="mt-3">
+                          <strong
+                            >Grand Total:
+                            {{
+                              estimationForm.get("grandTotal")?.value
+                                | number : "1.0-3"
+                            }}</strong
+                          >
+                        </div>
+                        <div class="mt-3">
+                          <strong
+                            >Overhead Cost (15%):
+                            {{
+                              estimationForm.get("overheadCost")?.value
+                                | number : "1.2-2"
+                            }}</strong
+                          >
+                        </div>
+                        <div class="mt-3">
+                          <strong
+                            >Total Cost:
+                            {{
+                              estimationForm.get("totalcost")?.value
+                                | number : "1.2-2"
+                            }}</strong
+                          >
+                        </div>
+
+                        <div class="mt-3">
+                          <button type="submit" class="btn btn-success">
+                            Submit
+                          </button>
+                        </div>
+                      </form>
+                    </div>
+
+                    <div *ngIf="estimationData?.length; else noData">
+                      <table class="table table-bordered">
+                        <thead>
+                          <tr>
+                            <th>Sl. No</th>
+                            <th>Category</th>
+                            <th>Estimation Head</th>
+                            <th>Amount</th>
+                            <th>Unit</th>
+                            <th>Total Amount</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr *ngFor="let row of estimationData; let i = index">
+                            <td>{{i+1}}</td>
+                            <td>{{ row.category_name }}</td>
+                            
+                            <td>
+                              {{ row.estimation_name || "---" }}
+                            </td>
+                            <td
+                              *ngIf="
+                                row.category_name?.toLowerCase() !== 'salary';
+                                else noAmount
+                              "
+                            >
+                              {{
+                                row.amount == 0
+                                  ? "---"
+                                  : (row.amount | number : "1.0-3")
+                              }}
+                            </td>
+                            <ng-template #noAmount>
+                              <td>-</td>
+                            </ng-template>
+
+                            <td>
+                              {{
+                                row.unit == null
+                                  ? "---"
+                                  : (row.unit | number : "1.0-3")
+                              }}
+                            </td>
+                            <td>{{ row.total_amount | number : "1.0-3" }}</td>
+                          </tr>
+                        </tbody>
+                        <tfoot>
+                          <tr>
+                            <th colspan="5" class="text-end">Grand Total</th>
+                            <th>
+                              {{ grandtotal | number : "1.0-3" }}
+                              <small
+                                >({{ numberToWords(grandtotal) }} Only)</small
+                              >
+                            </th>
+                          </tr>
+                          <tr>
+                            <th colspan="5" class="text-end">
+                              Overhead Cost (15%)
+                            </th>
+                            <th>
+                              {{ overhead | number : "1.0-3" }}
+                              <small
+                                >({{ numberToWords(overhead) }} Only)</small
+                              >
+                            </th>
+                          </tr>
+                          <tr>
+                            <th colspan="5" class="text-end">Total Cost</th>
+                            <th>
+                              {{ totalprojectcost | number : "1.0-3" }}
+                              <small
+                                >({{
+                                  numberToWords(totalprojectcost)
+                                }}
+                                Only)</small
+                              >
+                            </th>
+                          </tr>
+                        </tfoot>
+                      </table>
+                    </div>
+                    <ng-template #noData>
+                      <p>No estimation data available.</p>
+                    </ng-template>
+                    <div
+                      *ngIf="
+                        projectData?.pm_status == 2 ||
+                        projectData?.estimation_status == 0 ||
+                        projectData?.project_change_status == 1
+                      "
+                    >
+                      <button
+                        mat-flat-button
+                        color="primary"
+                        [routerLink]="'/estimation-update/' + projectData?.id"
+                        class="btn btn-sm btn-success"
+                      >
+                        Edit
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="custom-modal-backdrop" *ngIf="showReviseModal">
+              <div class="custom-modal">
+                <h5>Revise Budget</h5>
+                <textarea
+                  class="form-control mb-3"
+                  [(ngModel)]="reviseNote"
+                  rows="4"
+                  placeholder="Enter your revision note here..."
+                ></textarea>
+
+                <div class="text-end">
+                  <button
+                    class="btn btn-secondary me-2"
+                    (click)="closeReviseModal()"
+                  >
+                    Cancel
+                  </button>
+                  <button class="btn btn-success" (click)="submitRevise()">
+                    Submit
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div *ngIf="activeTab === 'documents'">
+              <div class="documents-container">
+                <h5>Project Documents</h5>
+
+                <div *ngIf="projectData?.rfp_pdf">
+                  <a
+                    href="{{ imgUrl }}/{{ projectData?.rfp_pdf }}"
+                    download="{{ projectData?.project_name }}_workdocument"
+                    target="_blank"
+                    class="btn btn-sm btn-secondary mb-2"
+                  >
+                    View RFP Document
+                  </a>
+                </div>
+                <div *ngIf="projectData?.timeline_pdf">
+                  <a
+                    href="{{ imgUrl }}/{{ projectData?.timeline_pdf }}"
+                    download="{{ projectData?.project_name }}_workdocument"
+                    target="_blank"
+                    class="btn btn-sm btn-secondary mb-2"
+                  >
+                    Upload Technical Bid Document
+                  </a>
+                </div>
+                <div *ngIf="projectData?.work_load_pdf">
+                  <a
+                    href="{{ imgUrl }}/{{ projectData?.work_load_pdf }}"
+                    download="{{ projectData?.project_name }}_workdocument"
+                    target="_blank"
+                    class="btn btn-sm btn-secondary mb-2"
+                  >
+                    View WorkOrder Document
+                  </a>
+                </div>
+                <div *ngIf="projectData?.scope_of_work_pdf">
+                  <a
+                    href="{{ imgUrl }}/{{ projectData?.scope_of_work_pdf }}"
+                    download="{{ projectData?.project_name }}_scopedocument"
+                    target="_blank"
+                    class="btn btn-sm btn-secondary mb-2"
+                  >
+                    View Scope of Work Document
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <div *ngIf="activeTab === 'team'">
+              <div class="team-container">
+                <h5>Team Members</h5>
+                <table class="table table-bordered">
+                  <thead>
+                    <tr>
+                      <th>#</th>
+                      <th>Name</th>
+                      <th>Task</th>
+                      <!-- <th>Contact</th> -->
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr *ngFor="let member of teamMembers; let i = index">
+                      <td>{{ i + 1 }}</td>
+                      <td>{{ member.employee_name }}</td>
+                      <td>{{ member.task_names }}</td>
+                      <!-- <td>{{ member.contact }}</td> -->
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div *ngIf="activeTab === 'tasks'">
+              <div class="team-container">
+                <h5>Project Tasks</h5>
+                <table class="table table-bordered">
+                  <thead>
+                    <tr>
+                      <th>#</th>
+                      <th>Date</th>
+                      <th>Employee Name</th>
+                      <th>Task</th>
+                      <th>Hrs.</th>
+                      <!-- <th>Status</th> -->
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr *ngFor="let task of timesheetdata; let i = index">
+                      <td>{{ i + 1 }}</td>
+                      <td>{{ task.date | date : "dd MMM yyyy" }}</td>
+                      <td>{{ task.employee_name }}</td>
+                      <td>{{ task.task_description }}</td>
+                      <td>{{ task.total_hours }}</td>
+                      <!-- <td>
+                        <span
+                          class="badge"
+                          [ngClass]="{
+                  'bg-warning': task.is_approved == 0,
+                  'bg-success': task.is_approved == 1,
+                }"
+                        >
+                          {{
+                            task.is_approved == 0
+                              ? "Not Verified"
+                              : task.is_approved == 1
+                              ? "Verified"
+                              : ""
+                          }}
+                        </span>
+                      </td> -->
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div *ngIf="activeTab === 'Expense'" class="input_class">
+              <h5>Project Expense</h5>
+              <div *ngIf="role == 2">
+                <div *ngIf="estimateexpensedata?.length; else noData">
+                  <div class="table-responsive">
+                    <table
+                      class="table table-bordered table-striped text-center align-middle"
+                    >
+                      <thead class="table-primary">
+                        <tr>
+                          <th>Category</th>
+                          <th>Estimation</th>
+                          <th>Expense</th>
+                        </tr>
+                      </thead>
+
+                      <tbody>
+                        <tr
+                          *ngFor="let row of estimateexpensedata; let i = index"
+                        >
+                          <td>{{ row.category_name }}</td>
+                          <td>
+                            {{ row.estimation_total }}
+                          </td>
+                          <td>
+                            {{ row.expense_total }}
+                          </td>
+                        </tr>
+                      </tbody>
+
+                      <tfoot class="table-light">
+                        <tr>
+                          <td><strong>Grand Total</strong></td>
+                          <td>
+                            <strong>{{
+                              exmgrandtotal | number : "1.2-2"
+                            }}</strong>
+                            <small
+                              >({{ numberToWords(exmgrandtotal) }} Only)</small
+                            >
+                          </td>
+                          <td>
+                            <strong>{{
+                              estmategrandtotal | number : "1.2-2"
+                            }}</strong>
+                            <small
+                              >({{
+                                numberToWords(estmategrandtotal)
+                              }}
+                              Only)</small
+                            >
+                          </td>
+                        </tr>
+                      </tfoot>
+                    </table>
+                  </div>
+
+                  <div class="mt-3">
+                    <label><strong>Notes:</strong></label>
+                    <p class="text-muted">
+                      {{ notes || "No additional notes available." }}
+                    </p>
+                  </div>
+                </div>
+
+                <ng-template #noData>
+                  <div class="alert alert-warning text-center mt-3">
+                    No expense data available.
+                  </div>
+                </ng-template>
+
+                <ng-template #noData>
+                  <p>No Expense data available.</p>
+                </ng-template>
+              </div>
+
+              <div *ngIf="role == 6">
+                <div>
+                  <form [formGroup]="expenseForm" (ngSubmit)="submitExpense()">
+                    <table class="table table-bordered">
+                      <thead>
+                        <tr class="row">
+                          <th class="col-md-3">Category</th>
+                          <th class="col-md-2">Expense Head/Type of Expense</th>
+                          <th class="col-md-2">Date</th>
+                          <th class="col-md-1">Amount</th>
+                          <th class="col-md-1">Unit/Days</th>
+                          <th class="col-md-2">Total Amount</th>
+                          <th class="col-md-1">Action</th>
+                        </tr>
+                      </thead>
+
+                      <tbody formArrayName="expenses">
+                        <tr
+                          *ngFor="
+                            let group of expenseControls.controls;
+                            let i = index
+                          "
+                          [formGroupName]="i"
+                          class="row"
+                        >
+                          <td class="col-md-3">
+                            <select formControlName="excategory">
+                              <option value="">Select Category</option>
+                              <option
+                                *ngFor="let cat of categorydata"
+                                [value]="cat.id"
+                              >
+                                {{ cat.category_name }}
+                              </option>
+                            </select>
+                          </td>
+
+                          <td class="col-md-2">
+                            <input
+                              formControlName="exestimationName"
+                              placeholder="Enter expense head"
+                            />
+                          </td>
+                          <td class="col-md-2">
+                            <input
+                              type="date"
+                              formControlName="date"
+                              class="form-control"
+                            />
+                          </td>
+
+                          <td class="col-md-1">
+                            <input
+                              type="number"
+                              min="1"
+                              formControlName="examount"
+                              (input)="updateexpenseTotal(i)"
+                            />
+                          </td>
+
+                          <td class="col-md-1">
+                            <input
+                              formControlName="exunit"
+                              min="1"
+                              placeholder="Enter unit"
+                              type="number"
+                              (input)="updateexpenseTotal(i)"
+                            />
+                          </td>
+
+                          <td class="col-md-2">
+                            <input formControlName="extotalAmount" readonly />
+                          </td>
+
+                          <td class="col-md-1">
+                            <button
+                              type="button"
+                              class="btn btn-danger"
+                              (click)="removeexpenseRow(i)"
+                            >
+                              -
+                            </button>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+
+                    <button
+                      type="button"
+                      class="btn btn-primary"
+                      (click)="addexpenseRow()"
+                    >
+                      +
+                    </button>
+
+                    <div class="mt-3">
+                      <label>Notes</label>
+                      <textarea
+                        formControlName="exnotes"
+                        class="form-control"
+                      ></textarea>
+                    </div>
+
+                    <div class="mt-3">
+                      <strong
+                        >Grand Total:
+                        {{
+                          expenseForm.get("exgrandTotal")?.value
+                            | number : "1.0-3"
+                        }}</strong
+                      >
+                    </div>
+
+                    <div class="mt-3">
+                      <button type="submit" class="btn btn-success">
+                        Submit
+                      </button>
+                    </div>
+                  </form>
+                </div>
+                <div *ngIf="expensedata?.length; else noData">
+                  <table class="table table-bordered">
+                    <thead>
+                      <tr class="row">
+                        <th class="col-md-3">Category</th>
+                        <th class="col-md-2">Expense Head/Type of Expense</th>
+                        <th class="col-md-2">Date</th>
+                        <th class="col-md-2">Amount</th>
+                        <th class="col-md-1">Unit</th>
+                        <th class="col-md-2">Total Amount</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr
+                        *ngFor="let row of expensedata; let i = index"
+                        class="row"
+                      >
+                        <td class="col-md-3">{{ row.category_name }}</td>
+                        <td class="col-md-2">
+                          {{ row.expense_name || "-" }}
+                        </td>
+                        <td class="col-md-2">
+                          {{ row.expense_date }}
+                        </td>
+                        <td class="col-md-2">
+                          {{
+                            row.amount == 0
+                              ? "---"
+                              : (row.amount | number : "1.0-3")
+                          }}
+                        </td>
+
+                        <td class="col-md-1">
+                          {{
+                            row.unit == null
+                              ? "---"
+                              : (row.unit | number : "1.0-3")
+                          }}
+                        </td>
+                        <td class="col-md-2">
+                          {{ row.total_amount | number : "1.0-3" }}
+                        </td>
+                      </tr>
+                    </tbody>
+                    <tfoot>
+                      <tr>
+                        <td colspan="5" class="text-end">
+                          <b
+                            >Grand Total :
+                            {{ exgrandtotal | number : "1.0-3" }}</b
+                          >
+                          <small
+                            >({{ numberToWords(exgrandtotal) }} Only)</small
+                          >
+                        </td>
+                      </tr>
+                    </tfoot>
+                  </table>
+
+                  <div class="mt-3">
+                    <label><strong>Notes:</strong></label>
+                    <p>{{ exnotes }}</p>
+                  </div>
+                </div>
+                <ng-template #noData>
+                  <p>No Expense data available.</p>
+                </ng-template>
+              </div>
+            </div>
+            <div *ngIf="activeTab === 'Milestone'" class="input_class">
+              <h5>Milestone Status Update</h5>
+              <table class="table table-bordered">
+                <thead>
+                  <tr>
+                    <th>Milestone Name</th>
+                    <th>Description</th>
+                    <th>Percentage (%)</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+
+                <tbody>
+                  <tr *ngFor="let row of Deliverableddata; let i = index">
+                    <td>{{ row.milestone_name }}</td>
+                    <td>{{ row.description }}</td>
+                    <td>{{ row.percentage }} %</td>
+
+                    <td>
+                      <ng-container *ngIf="editIndex === i; else viewMode">
+                        <select
+                          [(ngModel)]="row.newStatus"
+                          class="form-select form-select-sm"
+                        >
+                          <option [value]="0">Pending</option>
+                          <option [value]="1">Completed</option>
+                        </select>
+                      </ng-container>
+
+                      <ng-template #viewMode>
+                        <span
+                          class="badge"
+                          [ngClass]="{
+                            'bg-danger': row.milestone_status == 0,
+                            'bg-success': row.milestone_status == 1
+                          }"
+                        >
+                          {{
+                            row.milestone_status == 1 ? "Completed" : "Pending"
+                          }}
+                        </span>
+                      </ng-template>
+                    </td>
+
+                    <td>
+                      <ng-container *ngIf="editIndex === i; else normalActions">
+                        <button
+                          class="btn btn-sm btn-success me-1"
+                          (click)="saveStatus(row, i)"
+                        >
+                          <i class="fa fa-save"></i>
+                        </button>
+                        <button
+                          class="btn btn-sm btn-secondary"
+                          (click)="cancelEdit()"
+                        >
+                          <i class="fa fa-times"></i>
+                        </button>
+                      </ng-container>
+
+                      <ng-template #normalActions>
+                        <button
+                          class="btn btn-sm btn-primary"
+                          (click)="editRow(i)"
+                        >
+                          <i class="fa fa-edit"></i>
+                        </button>
+                      </ng-template>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div *ngIf="activeTab === 'ProjectChange'" class="input_class">
+              <div class="assign-manager-button">
+                <button
+                  mat-raised-button
+                  class="btn btn-sm btn-danger"
+                  color="primary"
+                  (click)="openChangerequestDialog(sendchangerequest)"
+                >
+                  Send Change Request
+                </button>
+              </div>
+              <ng-template #sendchangerequest>
+                <h2 mat-dialog-title>Project Change Request</h2>
+
+                <mat-dialog-content>
+                  <form [formGroup]="ProjectchangeForm" class="w-full">
+                    <mat-form-field class="w-full">
+                      <mat-label>Note</mat-label>
+                      <textarea
+                        matInput
+                        formControlName="note"
+                        placeholder="Enter note"
+                      ></textarea>
+                      <mat-error
+                        *ngIf="
+                          assignManagerForm.get('note')?.hasError('required')
+                        "
+                      >
+                        Note is required
+                      </mat-error>
+                    </mat-form-field>
+                  </form>
+                </mat-dialog-content>
+
+                <mat-dialog-actions align="end">
+                  <button
+                    mat-button
+                    mat-dialog-close
+                    class="btn btn-sm btn-danger"
+                  >
+                    Cancel
+                  </button>
+                  <button
+                    mat-flat-button
+                    color="primary"
+                    (click)="sendrequest()"
+                    class="btn btn-sm btn-success"
+                  >
+                    Save
+                  </button>
+                </mat-dialog-actions>
+              </ng-template>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

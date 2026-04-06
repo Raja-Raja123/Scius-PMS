@@ -1,0 +1,254 @@
+<section style="min-height: 90vh">
+  <div class="main_view">
+    <div class="card p-3">
+      <div class="row">
+        <div class="col-md-1">
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label> Year</mat-label>
+            <mat-select [(ngModel)]="selectedYear">
+              <mat-option *ngFor="let year of financialYears" [value]="year">
+                {{ year }}
+              </mat-option>
+            </mat-select>
+          </mat-form-field>
+        </div>
+
+        <div class="col-md-1">
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>Month</mat-label>
+            <mat-select [(ngModel)]="selectedMonth">
+              <mat-option value="">All</mat-option>
+              <mat-option *ngFor="let m of months" [value]="m.value">
+                {{ m.name }}
+              </mat-option>
+            </mat-select>
+          </mat-form-field>
+        </div>
+        <!-- DATE -->
+        <div class="col-md-2">
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>Date</mat-label>
+            <input
+              matInput
+              [matDatepicker]="picker"
+              [(ngModel)]="selectedDate"
+              placeholder="Select date"
+            />
+            <mat-datepicker-toggle
+              matSuffix
+              [for]="picker"
+            ></mat-datepicker-toggle>
+            <mat-datepicker #picker></mat-datepicker>
+          </mat-form-field>
+        </div>
+
+        <div class="col-md-2">
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>Department</mat-label>
+            <mat-select
+              [(ngModel)]="selectedDepartment"
+              (selectionChange)="onDepartmentChange()"
+            >
+              <mat-option value="">All</mat-option>
+              <mat-option *ngFor="let d of departments" [value]="d.id">
+                {{ d.name }}
+              </mat-option>
+            </mat-select>
+          </mat-form-field>
+        </div>
+
+        <div class="col-md-2">
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>Sub Department</mat-label>
+            <mat-select
+              [(ngModel)]="selectedSubDepartment"
+              (selectionChange)="onSubDepartmentChange()"
+            >
+              <mat-option value="">All</mat-option>
+              <mat-option *ngFor="let s of subdepts" [value]="s.id">
+                {{ s.name }}
+              </mat-option>
+            </mat-select>
+          </mat-form-field>
+        </div>
+
+        <div class="col-md-2">
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>Select Employee</mat-label>
+
+            <input
+              type="text"
+              matInput
+              [formControl]="employeeControl"
+              [matAutocomplete]="auto"
+              placeholder="Select employee..."
+            />
+
+            <mat-autocomplete
+              #auto="matAutocomplete"
+              [displayWith]="displayEmployee"
+              (optionSelected)="onEmployeeSelected($event.option.value)"
+            >
+              <!-- <mat-option value="">All</mat-option> -->
+              <mat-option *ngFor="let emp of filteredEmployees" [value]="emp">
+                {{ emp.name }} ({{ emp.emp_id }})
+              </mat-option>
+            </mat-autocomplete>
+          </mat-form-field>
+        </div>
+
+        <div class="col-md-2 d-flex align-items-start btn-main">
+          <button
+            mat-raised-button
+            color="primary"
+            class="w-100"
+            (click)="applyFilter()"
+          >
+            Filter
+          </button>
+          <button
+            mat-raised-button
+            color="accent"
+            class="w-100"
+            (click)="downloadExcel()"
+          >
+            Excel
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="view_section">
+      <div class="container-fluid">
+        <div class="row">
+          <div class="col-md-9">
+            <h3>All Employees Timesheets</h3>
+          </div>
+          <div class="col-md-12">
+            <div class="card campaign-table-card">
+              <table class="table project-table table-hover">
+                <thead>
+                  <tr>
+                    <th>Sl No.</th>
+                    <th>Employee</th>
+                    <th>Date</th>
+                    <th>Total Hours</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr
+                    *ngFor="let row of paginatedData; let i = index"
+                    (click)="openDialog(row)"
+                    class="clickable-row"
+                  >
+                    <td>{{ i + 1 }}</td>
+                    <td>{{ row.employee_name }}</td>
+                    <td>{{ row.date | date : "dd-MM-yyyy" }}</td>
+                    <td>{{ formatDecimalToTime(row.total_hours) }}</td>
+                  </tr>
+                </tbody>
+              </table>
+
+              <!-- No Data Message -->
+              <div *ngIf="paginatedData?.length === 0" class="no-data">
+                <i class="fas fa-users"></i>
+                <div>No records found in this table!</div>
+              </div>
+            </div>
+
+            <!-- Pagination -->
+            <div class="pagination-container">
+              <mat-paginator
+                [length]="length"
+                [pageSize]="pageSize"
+                [pageIndex]="pageIndex"
+                [pageSizeOptions]="[10, 20, 50, 100]"
+                showFirstLastButtons
+                (page)="onPageChange($event)"
+              >
+              </mat-paginator>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- TIMESHEET DETAILS DIALOG -->
+    <ng-template #timesheetDialog>
+      <!-- HEADER -->
+      <div class="ts-header">
+        <div>
+          <h2>Timesheet Details</h2>
+          <div class="ts-meta">
+            <span>
+              <mat-icon>person</mat-icon>
+              {{ selectedRow?.employee_name }}
+            </span>
+            <span>
+              <mat-icon>event</mat-icon>
+              {{ selectedRow?.date | date : "dd-MM-yyyy" }}
+            </span>
+          </div>
+        </div>
+
+        <!-- <button mat-icon-button class="close-btn" (click)="dialogRef.close()">
+      <mat-icon>close</mat-icon>
+    </button> -->
+      </div>
+
+      <!-- CONTENT -->
+      <mat-dialog-content class="ts-content">
+        <mat-progress-bar
+          *ngIf="loading"
+          mode="indeterminate"
+        ></mat-progress-bar>
+
+        <table *ngIf="!loading && details.length" class="ts-table">
+          <thead>
+            <tr>
+              <th>Project</th>
+              <th>Task / Output</th>
+              <th>Start</th>
+              <th>End</th>
+              <th class="text-right">Hours</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr *ngFor="let item of details">
+              <td>
+                <span class="project-chip">
+                  {{ item.project_id == 0 ? "Other" : item.project_name }}
+                </span>
+              </td>
+              <td>{{ item.task_description }}</td>
+              <td>{{ item.start_time }}</td>
+              <td>{{ item.end_time }}</td>
+              <td class="text-right hours">
+                {{ formatDecimalToTime(item.total_hours ) }}
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <!-- EMPTY -->
+        <div *ngIf="!loading && !details.length" class="empty">
+          <mat-icon>hourglass_empty</mat-icon>
+          <p>No timesheet entries found</p>
+        </div>
+      </mat-dialog-content>
+
+      <!-- FOOTER -->
+      <mat-dialog-actions class="ts-footer">
+        <div class="total">
+          Total Hours:
+          <span>{{ getTotalHoursFormatted() }}</span>
+        </div>
+        <div class="btn-main">
+          <button mat-raised-button color="primary" (click)="dialogRef.close()">
+            Close
+          </button>
+        </div>
+      </mat-dialog-actions>
+    </ng-template>
+  </div>
+</section>

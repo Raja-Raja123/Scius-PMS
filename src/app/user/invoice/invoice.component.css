@@ -1,0 +1,325 @@
+.invoice-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.btn-create {
+    background: #10b981;
+    color: #fff;
+    padding: 10px 15px;
+    border-radius: 8px;
+    border: none;
+}
+
+.invoice-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.inv-card {
+    padding: 20px;
+    border-radius: 12px;
+    color: #fff;
+}
+
+.total {
+    background: #6366f1;
+}
+
+.paid {
+    background: #16a34a;
+}
+
+.pending {
+    background: #f59e0b;
+}
+
+.invoice-table {
+    background: #fff;
+    padding: 20px;
+    border-radius: 12px;
+}
+
+.invoice-table table {
+    width: 100%;
+}
+
+.invoice-table th,
+.invoice-table td {
+    padding: 10px;
+}
+
+/* CREATE PAGE */
+.create-page {
+    padding: 20px;
+}
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.btn-back {
+    background: #6b7280;
+    color: white;
+    padding: 8px 12px;
+    border-radius: 6px;
+    border: none;
+}
+
+.form-card {
+    background: #fff;
+    padding: 20px;
+    border-radius: 12px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 15px;
+}
+
+.form-grid input,
+.form-grid select {
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+}
+
+.actions {
+    width: 100%;
+    margin-top: 15px;
+    display: flex;
+    gap: 10px;
+}
+
+.btn-save {
+    background: #3b82f6;
+    color: #fff;
+    padding: 8px 14px;
+}
+
+.btn-preview {
+    background: #f59e0b;
+    color: #fff;
+    padding: 8px 14px;
+}
+
+.btn-download {
+    background: #10b981;
+    color: #fff;
+    padding: 8px 14px;
+}
+
+.preview-card {
+    margin-top: 20px;
+    padding: 20px;
+    background: #fff;
+    border-radius: 12px;
+}
+
+/* Status colors */
+.paid {
+    color: #16a34a;
+    font-weight: bold;
+}
+
+.pending {
+    color: #d97706;
+    font-weight: bold;
+}
+
+.overdue {
+    color: #dc2626;
+    font-weight: bold;
+}
+
+.mt-3 {
+    margin-top: 20px;
+}
+
+.invoice-table h3 {
+    margin-bottom: 10px;
+}
+
+.btn-view {
+    background: #16a34a;
+    /* green */
+    color: #fff;
+    padding: 6px 12px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+}
+
+.invoice-wrapper {
+    background: #fff;
+    padding: 20px;
+}
+
+.header-left {
+    float: left;
+    width: 60%;
+}
+
+.header-right {
+    float: right;
+    width: 40%;
+    text-align: right;
+}
+
+.logo-img {
+    height: 60px;
+}
+
+.company-name {
+    font-weight: bold;
+    font-size: 16px;
+}
+
+.invoice-title {
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.clear {
+    clear: both;
+}
+
+.top-section {
+    margin-top: 15px;
+}
+
+.customer-block {
+    float: left;
+    width: 55%;
+}
+
+.invoice-meta {
+    float: right;
+    width: 40%;
+}
+
+.items-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+.items-table th,
+.items-table td {
+    border: 1px solid #000;
+    padding: 6px;
+    font-size: 12px;
+}
+
+.text-left {
+    text-align: left;
+}
+
+.words-box,
+.bank-box {
+    padding: 10px;
+    margin-top: 15px;
+}
+
+.total-figure {
+    float: right;
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+input,
+textarea {
+    width: 100%;
+    padding: 5px;
+    margin-top: 4px;
+}
+
+.btn-add {
+    margin-top: 10px;
+    background: #3b82f6;
+    color: white;
+    padding: 6px 10px;
+}
+
+.btn-save {
+    margin-top: 15px;
+    background: #16a34a;
+    color: white;
+    padding: 8px 14px;
+}
+
+.btn-download {
+    background: #28a745;
+    color: #fff;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.btn-download:hover {
+    background: #218838;
+}
+
+/* View link style */
+.view-link {
+    color: #007bff;
+    cursor: pointer;
+    font-weight: 500;
+
+}
+
+.view-link:hover {
+    text-decoration: underline;
+}
+
+/* Action buttons layout */
+.action-buttons {
+    display: flex;
+    gap: 8px;
+}
+
+/* Buttons */
+.btn {
+    border: none;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 12px;
+    cursor: pointer;
+    color: #fff;
+}
+
+/* Edit */
+.btn.edit {
+    background: #ffc107;
+    color: #000;
+}
+
+/* Delete */
+.btn.delete {
+    background: #dc3545;
+}
+
+/* Download */
+.btn.download {
+    background: #28a745;
+}
+
+.status {
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+/* Pending */
+.status.pending {
+    background: #fff3cd;
+    color: #856404;
+}

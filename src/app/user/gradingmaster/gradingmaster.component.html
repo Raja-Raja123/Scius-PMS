@@ -1,0 +1,220 @@
+<section style="min-height: 90vh">
+  <div class="main_view">
+    <div class="col-md-12">
+      <!-- <div class="btnshowwwdiv btn_top">
+        <button (click)="onBtnclick()" class="btn_submit">
+          {{ visible ? "Add +" : "View" }}
+        </button>
+      </div> -->
+    </div>
+
+    <div>
+      <form [formGroup]="EmpForm">
+        <div class="head_sec">
+          <div class="head_nav">
+            <div class="container-fluid">
+              <h2 class="pt-3 pb-2 head_pro">Grading Master</h2>
+              <div class="wht_top">
+                <div class="container-fluid">
+                  <div class="row">
+                    <div class="col-md-4 col-6">
+                      <mat-form-field class="full-width">
+                        <mat-label>Department </mat-label>
+                        <mat-select formControlName="department_id">
+                          <mat-option
+                            *ngFor="let option of departments"
+                            [value]="option.id"
+                            >{{ option.name }}</mat-option
+                          >
+                        </mat-select>
+                        <mat-error
+                          *ngIf="EmpForm.controls['department_id'].invalid"
+                          >Department is required!</mat-error
+                        >
+                      </mat-form-field>
+                    </div>
+                    <div class="col-md-4 col-4">
+                      <mat-form-field class="full-width">
+                        <mat-label>Grade Name</mat-label>
+                        <!-- <input matInput type="text" formControlName="name" /> -->
+                        <mat-select formControlName="grade_name">
+                          <mat-option
+                          *ngFor="let row of grades"
+                          [value]="row.grade_name"
+                        >
+                          {{ row.grade_code }}
+                        </mat-option>
+                        </mat-select>
+                        <mat-error *ngIf="EmpForm.controls['grade_name'].invalid">
+                          Name is required!
+                        </mat-error>
+                      </mat-form-field>
+                    </div>
+
+                    <div class="col-md-4 col-4">
+                      <mat-form-field class="full-width">
+                        <mat-label>Salary</mat-label>
+                        <input matInput type="text" formControlName="upper" />
+                        <mat-error *ngIf="EmpForm.controls['upper'].invalid">
+                          Salary is required!
+                        </mat-error>
+                      </mat-form-field>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <section class="bttn_sec">
+          <div class="container-fluid">
+            <div class="row">
+              <div class="col-md-6 text-start col-6">
+                <button (click)="insertGrademaster()" type="submit">
+                  Submit
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </form>
+    </div>
+
+    <div class="view_section">
+      <div class="container-fluid">
+        <div class="row">
+          <div class="col-md-12 row"></div>
+
+          <div class="col-md-12 table-responsive">
+            <table
+              mat-table
+              [dataSource]="dataSource"
+              class="mat-elevation-z8 table table-striped pb-5"
+            >
+              <ng-container matColumnDef="sno">
+                <th mat-header-cell class="tablehead" *matHeaderCellDef>Sl</th>
+                <td mat-cell *matCellDef="let element; index as i">
+                  {{ i + 1 }}
+                </td>
+              </ng-container>
+
+              <ng-container matColumnDef="name">
+                <th mat-header-cell class="tablehead" *matHeaderCellDef>
+                  Grade Name
+                </th>
+                <td mat-cell *matCellDef="let element">
+                  <div *ngIf="!isEditing(element.id); else editField">
+                    {{ element.grade_code }}
+                  </div>
+                  <ng-template #editField>
+                    <mat-form-field class="full-width">
+                      <mat-select [(ngModel)]="editExpense.grade_name">
+                       <mat-option
+                          *ngFor="let row of grades"
+                          [value]="row.grade_name"
+                        >
+                          {{ row.grade_code }}
+                        </mat-option>
+                      </mat-select>
+                    </mat-form-field>
+                  </ng-template>
+                </td>
+              </ng-container>
+              <ng-container matColumnDef="department">
+                <th mat-header-cell class="tablehead" *matHeaderCellDef>
+                  Department
+                </th>
+                <td mat-cell *matCellDef="let element">
+                  <div *ngIf="!isEditing(element.id); else editField">
+                    {{ element.department_name }}
+                  </div>
+                  <ng-template #editField>
+                    <mat-form-field class="full-width">
+                      <mat-select [(ngModel)]="editExpense.department_id">
+                        <mat-option
+                          *ngFor="let dept of departments"
+                          [value]="dept.id"
+                        >
+                          {{ dept.name }}
+                        </mat-option>
+                      </mat-select>
+                    </mat-form-field>
+                  </ng-template>
+                </td>
+              </ng-container>
+              <ng-container matColumnDef="upper">
+                <th mat-header-cell class="tablehead" *matHeaderCellDef>
+                  Salary
+                </th>
+                <td mat-cell *matCellDef="let element">
+                  <div *ngIf="!isEditing(element.id); else editField">
+                    {{ element.max_range }}
+                  </div>
+                  <ng-template #editField>
+                    <mat-form-field>
+                      <input matInput [(ngModel)]="editExpense.max_range" />
+                    </mat-form-field>
+                  </ng-template>
+                </td>
+              </ng-container>
+
+              <ng-container matColumnDef="action">
+                <th mat-header-cell class="tablehead" *matHeaderCellDef>
+                  Actions
+                </th>
+                <td mat-cell *matCellDef="let element">
+                  <button
+                    *ngIf="!isEditing(element.id)"
+                    class="btn btn-primary-f"
+                    (click)="startEdit(element)"
+                  >
+                    <i class="fa-regular fa-pen-to-square"></i>
+                  </button>
+                  <button
+                    *ngIf="isEditing(element.id)"
+                    class="btn btn-primary-s"
+                    (click)="saveEdit(element.id)"
+                  >
+                    Save
+                  </button>
+                  <button
+                    class="btn btn-danger-d m-2"
+                    (click)="deleteGrademaster(element.id)"
+                  >
+                    <i class="fa-regular fa-trash-can"></i>
+                  </button>
+                </td>
+              </ng-container>
+
+              <tr
+                mat-header-row
+                *matHeaderRowDef="displayedColumns; sticky: true"
+              ></tr>
+              <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+
+              <tr class="mat-row" *matNoDataRow>
+                <td
+                  class="mat-cell"
+                  [colSpan]="displayedColumns.length"
+                  style="text-align: center"
+                >
+                  No records found in this table!
+                </td>
+              </tr>
+            </table>
+
+            <!-- Paginator -->
+            <mat-paginator
+              [length]="100"
+              [pageSize]="10"
+              [pageSizeOptions]="[10, 20, 30, 40, 50, 100]"
+              aria-label="Select page"
+            >
+            </mat-paginator>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,138 @@
+<section style="min-height: 90vh">
+  <div class="main_view">
+    <div class="col-md-12 row">
+      <!-- <div class="filter-section mb-3 col-md-3">
+        <label>Select Financial Year:</label>
+        <select
+          id="monthFilter"
+          class="form-control"
+          [(ngModel)]="selectedYear"
+          (change)="onYearSelect()"
+        >
+          <option *ngFor="let year of financialYears" [ngValue]="year">
+            {{ year }}
+          </option>
+        </select>
+      </div> -->
+      <div class="filter-section mb-3 col-md-3">
+        <label>Department:</label>
+        <select
+          class="form-control"
+          [(ngModel)]="selectedDepartment"
+          (change)="onDepartmentChange()"
+        >
+          <option value="">All</option>
+          <option *ngFor="let dept of departments" [value]="dept.id">
+            {{ dept.name }}
+          </option>
+        </select>
+      </div>
+
+      <div class="filter-section mb-3 col-md-3">
+        <label>Sub Department:</label>
+        <select
+          class="form-control"
+          [(ngModel)]="selectedSubDepartment"
+          (change)="onSubDepartmentChange()"
+        >
+          <option value="">All</option>
+          <option *ngFor="let sub of subdepts" [value]="sub.id">
+            {{ sub.name }}
+          </option>
+        </select>
+      </div>
+        <div class="filter-section mb-3 col-md-3 d-flex align-items-end">
+        <button class="btn btn-success w-100" (click)="downloadExcel()">
+          <i class="fas fa-file-excel"></i> Download Excel
+        </button>
+      </div>
+    </div>
+
+    <div class="view_section">
+      <div class="container-fluid">
+        <div class="row">
+          <div class="col-md-9">
+            <h3>Profit /Loss Report</h3>
+          </div>
+          <div class="col-md-12">
+            <div class="card campaign-table-card">
+              <table class="table project-table table-hover">
+                <thead>
+                  <tr>
+                    <th>Project Reference Id</th>
+                    <th>Name</th>
+
+                    <th>Contract Cost</th>
+                    <th>Estimation Cost</th>
+                    <th>Expense</th>
+                    <th>Profit</th>
+                    <!-- <th>Action</th> -->
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let row of paginatedData">
+                     <td>{{ row.project_code }}</td>
+                    <td>{{ row.project_name }}</td>
+                   
+                    <td>{{ row.contract_value }}</td>
+                    <td>{{ row.estimation_cost }}</td>
+                    <td>{{ row.actual_expense }}</td>
+                    <td>{{ row.profit }}</td>
+                    <!-- <td>
+                      <span
+                        class="badge"
+                        [ngClass]="{
+                  'bg-warning': row.status == 0,
+                  'bg-info': row.status == 1,
+                   'bg-success': row.status == 2,
+                }"
+                      >
+                        {{
+                          row.status == 0
+                            ? "Pending"
+                            : row.status == 1
+                            ? "Approved"
+                            : row.status == 2
+                            ? "Completed"
+                            : ""
+                        }}
+                      </span>
+                    </td> -->
+                    <!-- <td>
+                      <button
+                        mat-raised-button
+                        class="submit"
+                        (click)="generateReport(row.id)"
+                      >
+                        Generate Report
+                      </button>
+                    </td> -->
+                  </tr>
+                </tbody>
+              </table>
+
+              <!-- No Data Message -->
+              <div *ngIf="paginatedData?.length === 0" class="no-data">
+                <i class="fas fa-users"></i>
+                <div>No records found in this table!</div>
+              </div>
+            </div>
+
+            <!-- Pagination -->
+            <div class="pagination-container">
+              <mat-paginator
+                [length]="length"
+                [pageSize]="pageSize"
+                [pageIndex]="pageIndex"
+                [pageSizeOptions]="[10, 20, 50, 100]"
+                showFirstLastButtons
+                (page)="onPageChange($event)"
+              >
+              </mat-paginator>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

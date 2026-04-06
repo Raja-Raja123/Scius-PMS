@@ -1,0 +1,539 @@
+<section style="min-height: 90vh">
+  <div class="main_view">
+    <div class="col-md-12">
+      <!-- <div class="btnshowwwdiv btn_top">
+        <button (click)="onBtnclick()" class="btn_submit">
+          {{ visible ? "Add +" : "View" }}
+        </button>
+      </div> -->
+    </div>
+    <div class="">
+      <form [formGroup]="EmpForm">
+        <div class="head_sec">
+          <!-- <div class="head_sec"> -->
+            <div class="head_nav">
+              <div class="container-fluid">
+                <h2 class="pt-3 pb-2 head_pro">Create Job Indent</h2>
+                <div class="wht_top">
+                  <div class="container-fluid">
+                    <!-- <h3 class="form_inner">Personal Details</h3> -->
+                    <div class="row">
+                      <div class="col-md-4 col-6">
+                        <mat-form-field class="full-width">
+                          <mat-label>Financial Year</mat-label>
+                          <mat-select formControlName="finyear">
+                            <mat-option
+                              *ngFor="let year of financialYears"
+                              [value]="year"
+                            >
+                              {{ year }}
+                            </mat-option>
+                          </mat-select>
+                          <mat-error
+                            *ngIf="EmpForm.controls['finyear'].invalid"
+                          >
+                            Financial Year is required!
+                          </mat-error>
+                        </mat-form-field>
+                      </div>
+
+                      <div class="col-md-4 col-6">
+                        <mat-form-field class="full-width">
+                          <mat-label>Department Name</mat-label>
+                          <mat-select
+                            formControlName="deptname"
+                            (selectionChange)="fetchsubdeptbydept($event)"
+                          >
+                            <mat-option
+                              *ngFor="let option of departments"
+                              [value]="option.id"
+                              >{{ option.name }}</mat-option
+                            >
+                          </mat-select>
+                          <mat-error
+                            *ngIf="EmpForm.controls['deptname'].invalid"
+                          >
+                            Department Name is required!</mat-error
+                          >
+                        </mat-form-field>
+                      </div>
+                      <div class="col-md-4 col-6" *ngIf="subdepts?.length > 0">
+                        <mat-form-field class="full-width">
+                          <mat-label>Sub Department</mat-label>
+                          <mat-select formControlName="subdept">
+                            <mat-option
+                              *ngFor="let option of subdepts"
+                              [value]="option.id"
+                              >{{ option.name }}</mat-option
+                            >
+                          </mat-select>
+                          <mat-error *ngIf="EmpForm.controls['subdept'].invalid"
+                            >Sub Department is required!</mat-error
+                          >
+                        </mat-form-field>
+                      </div>
+                      <div class="col-md-4 col-6">
+                        <mat-form-field class="full-width">
+                          <mat-label>Project Name</mat-label>
+                          <input matInput type="text" formControlName="name" />
+                          <mat-error *ngIf="EmpForm.controls['name'].invalid">
+                           Project Name is required!</mat-error
+                          >
+                        </mat-form-field>
+                      </div>
+                       <div class="col-md-4 col-6">
+                        <mat-form-field class="full-width">
+                          <mat-label>Project Type</mat-label>
+                          <input
+                            matInput
+                            type="text"
+                            formControlName="projecttype"
+                          />
+                          <mat-error
+                            *ngIf="EmpForm.controls['projecttype'].invalid"
+                          >
+                            Project Types is required!</mat-error
+                          >
+                        </mat-form-field>
+                      </div>
+                      <div class="col-md-4 col-6">
+                        <mat-form-field class="full-width">
+                          <mat-label>Client Name</mat-label>
+                          <mat-select formControlName="client">
+                            <mat-option
+                              *ngFor="let option of clients"
+                              [value]="option.id"
+                              >{{ option.name }}</mat-option
+                            >
+                          </mat-select>
+                          <mat-error *ngIf="EmpForm.controls['client'].invalid">
+                            Client Name is required!</mat-error
+                          >
+                        </mat-form-field>
+                      </div>
+                      <div class="col-md-4 col-6">
+                        <mat-form-field class="full-width">
+                          <mat-label>Description</mat-label>
+                          <input
+                            matInput
+                            type="text"
+                            formControlName="description"
+                          />
+                          <mat-error
+                            *ngIf="EmpForm.controls['description'].invalid"
+                            >Description is required!</mat-error
+                          >
+                        </mat-form-field>
+                      </div>
+                     
+                      <div class="col-md-4 col-6">
+                        <mat-form-field class="full-width">
+                          <mat-label>Contract Value</mat-label>
+                          <input
+                            matInput
+                            type="number"
+                            formControlName="contvalue"
+                          />
+                          <mat-error
+                            *ngIf="EmpForm.controls['contvalue'].invalid"
+                            >Contract Value is required!</mat-error
+                          >
+                        </mat-form-field>
+                      </div>
+                      <div class="col-md-4 col-6">
+                        <mat-form-field class="full-width">
+                          <mat-label>Contract Start Date</mat-label>
+                          <input
+                            readonly
+                            matInput
+                            formControlName="startTime"
+                            [matDatepicker]="picker"
+                          />
+                          <mat-datepicker-toggle
+                            matIconSuffix
+                            [for]="picker"
+                          ></mat-datepicker-toggle>
+                          <mat-datepicker #picker></mat-datepicker>
+                          <mat-error
+                            *ngIf="EmpForm.controls['startTime'].invalid"
+                            >Contract Start Date is required!</mat-error
+                          >
+                        </mat-form-field>
+                      </div>
+                      <div class="col-md-4 col-6">
+                        <mat-form-field class="full-width">
+                          <mat-label>Contract End Date</mat-label>
+                          <input
+                            readonly
+                            matInput
+                            formControlName="endTime"
+                            [matDatepicker]="picker1"
+                          />
+                          <mat-datepicker-toggle
+                            matIconSuffix
+                            [for]="picker1"
+                          ></mat-datepicker-toggle>
+                          <mat-datepicker #picker1></mat-datepicker>
+                          <mat-error *ngIf="EmpForm.controls['endTime'].invalid"
+                            >Contract End Date is required!</mat-error
+                          >
+                        </mat-form-field>
+                      </div>
+
+                      <div class="col-md-4 col-6">
+                        <mat-form-field appearance="outline" class="full-width">
+                          <mat-label>Upload Work Order</mat-label>
+                          <button
+                            type="button"
+                            mat-icon-button
+                            matPrefix
+                            (click)="workOrderInput.click()"
+                          >
+                            <mat-icon>attach_file</mat-icon>
+                          </button>
+                          <input
+                            type="text"
+                            readonly
+                            matInput
+                            [value]="databaseDocument?.name || ''"
+                            formControlName="databaseDocument"
+                          />
+                          <input
+                            #workOrderInput
+                            type="file"
+                            hidden
+                            accept=".pdf"
+                            (change)="databaseDocumentupload($event)"
+                          />
+                          <mat-error
+                            *ngIf="
+                              EmpForm.get('databaseDocument')?.touched &&
+                              EmpForm.get('databaseDocument')?.hasError(
+                                'required'
+                              )
+                            "
+                          >
+                            This field is <strong>required</strong>
+                          </mat-error>
+                          <mat-error
+                            *ngIf="
+                              EmpForm.get('databaseDocument')?.touched &&
+                              EmpForm.get('databaseDocument')?.hasError(
+                                'maxSize'
+                              )
+                            "
+                          >
+                            Maximum File Size Limit is <strong>2MB</strong>
+                          </mat-error>
+                          <mat-error
+                            *ngIf="
+                              EmpForm.get('databaseDocument')?.touched &&
+                              EmpForm.get('databaseDocument')?.hasError(
+                                'invalidType'
+                              )
+                            "
+                          >
+                            Only <strong>PDF</strong> files are allowed
+                          </mat-error>
+                        </mat-form-field>
+                      </div>
+                      <div class="col-md-4 col-6">
+                        <mat-form-field appearance="outline" class="full-width">
+                          <mat-label>Upload Scope of Work</mat-label>
+                          <button
+                            type="button"
+                            mat-icon-button
+                            matPrefix
+                            (click)="scopeWorkInput.click()"
+                          >
+                            <mat-icon>attach_file</mat-icon>
+                          </button>
+                          <input
+                            type="text"
+                            readonly
+                            matInput
+                            [value]="scopeOfWork?.name || ''"
+                            formControlName="scopeOfWork"
+                          />
+                          <input
+                            #scopeWorkInput
+                            type="file"
+                            hidden
+                            accept=".pdf"
+                            (change)="projectDocumentupload($event)"
+                          />
+                          <mat-error
+                            *ngIf="
+                              EmpForm.get('scopeOfWork')?.touched &&
+                              EmpForm.get('scopeOfWork')?.hasError('required')
+                            "
+                          >
+                            This field is <strong>required</strong>
+                          </mat-error>
+                          <mat-error
+                            *ngIf="
+                              EmpForm.get('scopeOfWork')?.touched &&
+                              EmpForm.get('scopeOfWork')?.hasError('maxSize')
+                            "
+                          >
+                            Maximum File Size Limit is <strong>2MB</strong>
+                          </mat-error>
+                          <mat-error
+                            *ngIf="
+                              EmpForm.get('scopeOfWork')?.touched &&
+                              EmpForm.get('scopeOfWork')?.hasError(
+                                'invalidType'
+                              )
+                            "
+                          >
+                            Only <strong>PDF</strong> files are allowed
+                          </mat-error>
+                        </mat-form-field>
+                      </div>
+                       <div class="col-md-4 col-6">
+                        <mat-form-field appearance="outline" class="full-width">
+                          <mat-label>Upload RFP Document</mat-label>
+                          <button
+                            type="button"
+                            mat-icon-button
+                            matPrefix
+                            (click)="rapInput.click()"
+                          >
+                            <mat-icon>attach_file</mat-icon>
+                          </button>
+                          <input
+                            type="text"
+                            readonly
+                            matInput
+                            [value]="rapdoc?.name || ''"
+                            formControlName="rapDocument"
+                          />
+                          <input
+                            #rapInput
+                            type="file"
+                            hidden
+                            accept=".pdf"
+                            (change)="rapDocumentupload($event)"
+                          />
+                          <mat-error
+                            *ngIf="
+                              EmpForm.get('rapDocument')?.touched &&
+                              EmpForm.get('rapDocument')?.hasError(
+                                'required'
+                              )
+                            "
+                          >
+                            This field is <strong>required</strong>
+                          </mat-error>
+                          <mat-error
+                            *ngIf="
+                              EmpForm.get('rapDocument')?.touched &&
+                              EmpForm.get('rapDocument')?.hasError(
+                                'maxSize'
+                              )
+                            "
+                          >
+                            Maximum File Size Limit is <strong>2MB</strong>
+                          </mat-error>
+                          <mat-error
+                            *ngIf="
+                              EmpForm.get('rapDocument')?.touched &&
+                              EmpForm.get('rapDocument')?.hasError(
+                                'invalidType'
+                              )
+                            "
+                          >
+                            Only <strong>PDF</strong> files are allowed
+                          </mat-error>
+                        </mat-form-field>
+                      </div>
+                       <div class="col-md-4 col-6">
+                        <mat-form-field appearance="outline" class="full-width">
+                          <mat-label>Upload Technical Bid Document</mat-label>
+                          <button
+                            type="button"
+                            mat-icon-button
+                            matPrefix
+                            (click)="timelinedocument.click()"
+                          >
+                            <mat-icon>attach_file</mat-icon>
+                          </button>
+                          <input
+                            type="text"
+                            readonly
+                            matInput
+                            [value]="timelinedoc?.name || ''"
+                            formControlName="timelinedocument"
+                          />
+                          <input
+                            #timelinedocument
+                            type="file"
+                            hidden
+                            accept=".pdf"
+                            (change)="timelineDocumentupload($event)"
+                          />
+                          <mat-error
+                            *ngIf="
+                              EmpForm.get('timelinedocument')?.touched &&
+                              EmpForm.get('timelinedocument')?.hasError(
+                                'required'
+                              )
+                            "
+                          >
+                            This field is <strong>required</strong>
+                          </mat-error>
+                          <mat-error
+                            *ngIf="
+                              EmpForm.get('timelinedocument')?.touched &&
+                              EmpForm.get('timelinedocument')?.hasError(
+                                'maxSize'
+                              )
+                            "
+                          >
+                            Maximum File Size Limit is <strong>2MB</strong>
+                          </mat-error>
+                          <mat-error
+                            *ngIf="
+                              EmpForm.get('timelinedocument')?.touched &&
+                              EmpForm.get('timelinedocument')?.hasError(
+                                'invalidType'
+                              )
+                            "
+                          >
+                            Only <strong>PDF</strong> files are allowed
+                          </mat-error>
+                        </mat-form-field>
+                      </div>
+                      <div class="col-md-8 col-6"></div>
+                      
+                      <div class="col-md-6 text-start col-6">
+                        <button
+                          (click)="insertProject()"
+                          type="submit"
+                          class="submit"
+                        >
+                          Submit
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          <!-- </div> -->
+        </div>
+        <section class="bttn_sec">
+          <div class="container-fluid">
+            <div class="row"></div>
+          </div>
+        </section>
+      </form>
+    </div>
+    <!-- <div class="view_section" *ngIf="visible">
+      <div class="container-fluid">
+        <div class="row">
+          <div class="col-md-9">
+            <h3 class="section-title">Manage Job Indent</h3>
+          </div>
+          <div class="col-md-12">
+            <div class="card campaign-table-card">
+              <div class="table-responsive">
+                <table class="table table-hover project-table">
+                  <thead>
+                    <tr>
+                      <th>Project Code</th>
+                      <th>Name</th>
+                      <th>BD Name</th>
+                      <th>Start Date</th>
+                      <th>End Date</th>
+                      <th>Status</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr
+                      *ngFor="let element of projects; let i = index"
+                      class="project-row"
+                    >
+                      <td>{{ element.project_code }}</td>
+                      <td>{{ element.project_name }}</td>
+                      <td>{{ element.employee_name }}</td>
+                      <td>
+                        {{ element.contract_start_date | date : "dd-MM-yy" }}
+                      </td>
+                      <td>
+                        {{ element.contract_end_date | date : "dd-MM-yy" }}
+                      </td>
+                      <td>
+                        <span
+                          class="status-badge"
+                          [ngClass]="{
+                            'status-approved': element.status == 1,
+                            'status-rejected': element.status == 2,
+                            'status-pending': element.status == 0
+                          }"
+                        >
+                          {{
+                            element.status == 1
+                              ? "Approved"
+                              : element.status == 2
+                              ? "Rejected"
+                              : "Pending"
+                          }}
+                        </span>
+                      </td>
+                      <td>
+                        <div class="action-group">
+                          <a
+                            class="btn-action btn-view"
+                            [routerLink]="'/Projectdetails/' + element.id"
+                            title="View"
+                          >
+                            <i class="fas fa-eye"></i>
+                          </a>
+                          <div *ngIf="role == 2" class="admin-actions">
+                            <button
+                              *ngIf="element.status == 0"
+                              class="btn-action btn-approve"
+                              title="Approve"
+                              (click)="updateProjectStatus(element.id, 1)"
+                            >
+                              <i class="fas fa-check"></i>
+                            </button>
+                            <button
+                              *ngIf="element.status == 0"
+                              class="btn-action btn-reject"
+                              title="Reject"
+                              (click)="updateProjectStatus(element.id, 2)"
+                            >
+                              <i class="fas fa-times"></i>
+                            </button>
+                          </div>
+                        </div>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div *ngIf="projects?.length === 0" class="no-data">
+                <i class="fas fa-database"></i>
+                <div>No records found in this table!</div>
+              </div>
+            </div>
+
+            <div class="pagination-container">
+              <mat-paginator
+                [length]="length"
+                [pageSize]="pageSize"
+                [pageIndex]="pageIndex"
+                [pageSizeOptions]="[10, 20, 50, 100]"
+                showFirstLastButtons
+                (page)="onPageChange($event)"
+              ></mat-paginator>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div> -->
+  </div>
+</section>

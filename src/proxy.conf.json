@@ -1,0 +1,8 @@
+{
+    "/api": {
+      "target": "https://sciussolution.com/MMJJM/",
+      "secure": false,
+      "changeOrigin": true,
+      "logLevel": "debug"
+    }
+  }

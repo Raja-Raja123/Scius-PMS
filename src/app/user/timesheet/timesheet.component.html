@@ -1,0 +1,411 @@
+<div class="container-fluid timesheet-container">
+  <div class="row">
+    <div class="col-md-8">
+      <h3 class="mb-3 text-dark">Employee Timesheet</h3>
+    </div>
+    <div class="col-md-4">
+      <button class="btn btn-outline-primary mb-3" (click)="toggleForm()">
+        {{ showForm ? "View" : "Add Timesheet" }}
+      </button>
+    </div>
+  </div>
+
+  <div *ngIf="showForm">
+    <form
+      [formGroup]="timesheetForm"
+      (ngSubmit)="submitTimesheet()"
+      class="timesheet-form card p-3 shadow-sm mb-4"
+    >
+      <div class="row mb-3">
+        <div class="col-md-6">
+          <label class="form-label">Date</label>
+          <mat-form-field appearance="outline" class="w-100">
+            <input
+              matInput
+              [matDatepicker]="picker"
+              formControlName="date"
+              
+              [max]="today"
+              readonly
+            />
+            <mat-datepicker-toggle
+              matSuffix
+              [for]="picker"
+            ></mat-datepicker-toggle>
+            <mat-datepicker #picker></mat-datepicker>
+          </mat-form-field>
+        </div>
+        <div class="badge bg-primary fs-6" class="col-md-6">
+          <h4 class="idle-h">
+            Idle Hr: {{ formatDecimalToTime(remainingHours) }}
+          </h4>
+        </div>
+      </div>
+
+      <div class="table-responsive">
+        <table class="table table-bordered table-striped align-middle">
+          <thead class="table-light">
+            <tr>
+              <th>Project</th>
+              <!-- <th>Assigned By</th> -->
+              <th>Task/ Output Description</th>
+              <th>Start Time</th>
+              <th>End Time</th>
+              <!-- <th>Status</th> -->
+              <th>Total Hours</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+
+          <tbody formArrayName="timesheets">
+            <tr
+              *ngFor="let group of timesheetControls.controls; let i = index"
+              [formGroupName]="i"
+            >
+              <td>
+                <select
+                  class="form-control"
+                  formControlName="project_id"
+                  (change)="onProjectChange(i)"
+                >
+                  <option value="">Select Project</option>
+                  <option
+                    *ngFor="let project of projects"
+                    [value]="project.project_id"
+                  >
+                    {{ project.project_name }}
+                  </option>
+                  <option value="0">General/Others</option>
+                </select>
+              </td>
+
+              <!-- <td>
+                <select class="form-control" formControlName="assigned_by">
+                  <option value="">Select Employee</option>
+                  <option *ngFor="let emp of employees" [value]="emp.id">
+                    {{ emp.name }}
+                  </option>
+                </select>
+              </td> -->
+
+              <td>
+                <textarea
+                  class="form-control"
+                  formControlName="task_description"
+                  rows="1"
+                  placeholder="Describe the task"
+                ></textarea>
+              </td>
+
+              <td>
+                <input
+                  type="time"
+                  class="form-control"
+                  formControlName="start_time"
+                  (change)="calculateTotalHours(i)"
+                />
+              </td>
+
+              <td>
+                <input
+                  type="time"
+                  class="form-control"
+                  formControlName="end_time"
+                  (change)="calculateTotalHours(i)"
+                />
+              </td>
+
+              <!-- <td>
+                <select class="form-control" formControlName="status">
+                  <option value="">Select Status</option>
+                  <option value="Pending">Pending</option>
+                  <option value="Ongoing">Ongoing</option>
+                  <option value="Completed">Completed</option>
+                </select>
+              </td> -->
+
+              <!-- Total Hours -->
+              <td>
+                <input
+                  type="text"
+                  class="form-control text-center"
+                  [value]="formatDecimalToTime(group.get('total_hours')?.value)"
+                  readonly
+                />
+              </td>
+
+              <td>
+                <button
+                  type="button"
+                  class="btn btn-danger btn-sm"
+                  (click)="removeRow(i)"
+                >
+                  -
+                </button>
+              </td>
+            </tr>
+          </tbody>
+          <tfoot>
+            <tr class="table-info">
+              <td colspan="5" class="text-end">
+                <strong>Total Hours:</strong>
+              </td>
+              <td class="text-center">
+                <strong>{{ formatDecimalToTime(totalProjectHours) }}</strong>
+              </td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+
+      <div class="d-flex justify-content-between mt-3">
+        <button type="button" class="btn btn-primary-f" (click)="addRow()">
+          + Add
+        </button>
+
+        <button type="submit" class="btn-tim">Submit Timesheet</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- <div class="card p-3" *ngIf="!showForm">
+    <div class="col-md-4">
+      <mat-card>
+        <mat-calendar
+          [(selected)]="selectedDate"
+          (selectedChange)="onDateSelect($event)"
+        >
+        </mat-calendar>
+      </mat-card>
+    </div>
+    <div class="card-body">
+      <table
+        mat-table
+        [dataSource]="dataSource"
+        class="mat-elevation-z8 full-width-table"
+      >
+        <ng-container matColumnDef="project">
+          <th mat-header-cell *matHeaderCellDef>Project</th>
+          <td mat-cell *matCellDef="let row">
+            {{ row.project_id == 0 ? "Others" : row.project_name }}
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="date">
+          <th mat-header-cell *matHeaderCellDef>Date</th>
+          <td mat-cell *matCellDef="let row">
+            {{ row.date | date : "dd-MM-yyyy" }}
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="task_name">
+          <th mat-header-cell *matHeaderCellDef>Task/ Output Description</th>
+          <td mat-cell *matCellDef="let row">{{ row.task_description }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="start_time">
+          <th mat-header-cell *matHeaderCellDef>Start Time</th>
+          <td mat-cell *matCellDef="let row">{{ row.start_time }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="end_time">
+          <th mat-header-cell *matHeaderCellDef>End Time</th>
+          <td mat-cell *matCellDef="let row">{{ row.end_time }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="total_hours">
+          <th mat-header-cell *matHeaderCellDef>Total Hours</th>
+          <td mat-cell *matCellDef="let row">{{ row.total_hours }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="pmstatus">
+          <th mat-header-cell *matHeaderCellDef>PM Status</th>
+          <td mat-cell *matCellDef="let row">
+            <span
+              class="badge"
+              [ngClass]="row.pm_status == null ? 'bg-danger' : 'bg-success'"
+            >
+              {{
+                row.hr_status != null && row.project_manager_id == empid
+                  ? "Self"
+                  : row.pm_status == null && row.project_manager_id == null
+                  ? "---"
+                  : row.pm_status != null && row.project_manager_id != empid
+                  ? "Verified"
+                  : "Not Verified"
+              }}
+            </span>
+          </td>
+        </ng-container>
+        <ng-container matColumnDef="status">
+          <th mat-header-cell *matHeaderCellDef>RM Status</th>
+          <td mat-cell *matCellDef="let row">
+            <span
+              class="badge"
+              [ngClass]="row.rm_status == null ? 'bg-danger' : 'bg-success'"
+            >
+              {{ row.rm_status == null ? "Not Verified" : "Verified" }}
+            </span>
+          </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+        <tr class="mat-row" *matNoDataRow>
+          <td
+            class="mat-cell"
+            [colSpan]="displayedColumns.length"
+            style="text-align: center"
+          >
+            No records found in this table!
+          </td>
+        </tr>
+      </table>
+
+      <mat-paginator [pageSizeOptions]="[20, 30, 40]" showFirstLastButtons>
+      </mat-paginator>
+    </div>
+  </div> -->
+  <div class="card p-3" *ngIf="!showForm">
+    <div class="row g-3">
+      <div class="col-lg-3 col-md-4">
+        <mat-card class="calendar-card">
+          <div class="calendar-header">
+            <!-- <h6>Selected Date</h6> -->
+            <!-- <span>{{ selectedDate | date: 'dd MMM yyyy' }}</span> -->
+          </div>
+
+          <mat-calendar
+            [(selected)]="selectedDate"
+            (selectedChange)="onDateSelect($event)"
+            [dateClass]="dateClass"
+          >
+          </mat-calendar>
+        </mat-card>
+      </div>
+
+      <!-- RIGHT: TABLE -->
+      <div class="col-lg-9 col-md-8">
+        <mat-card class="table-card">
+          <div class="mb-2 timesheet-date-header">
+            <mat-icon>event</mat-icon> {{ selectedDate | date : "dd-MM-yyyy" }}
+          </div>
+
+          <div class="table-responsive">
+            <table
+              mat-table
+              [dataSource]="dataSource"
+              class="mat-elevation-z1 full-width-table"
+            >
+              <ng-container matColumnDef="project">
+                <th mat-header-cell *matHeaderCellDef>Project</th>
+                <td mat-cell *matCellDef="let row">
+                  {{ row.project_id == 0 ? "Others" : row.project_name }}
+                </td>
+              </ng-container>
+
+              <!-- <ng-container matColumnDef="date">
+                <th mat-header-cell *matHeaderCellDef>Date</th>
+                <td mat-cell *matCellDef="let row">
+                  {{ row.date | date : "dd-MM-yyyy" }}
+                </td>
+              </ng-container> -->
+
+              <ng-container matColumnDef="task_name">
+                <th mat-header-cell *matHeaderCellDef>
+                  Task/ Output Description
+                </th>
+                <td mat-cell *matCellDef="let row">
+                  {{ row.task_description }}
+                </td>
+              </ng-container>
+
+              <ng-container matColumnDef="start_time">
+                <th mat-header-cell *matHeaderCellDef>Start Time</th>
+                <td mat-cell *matCellDef="let row">{{ row.start_time }}</td>
+              </ng-container>
+
+              <ng-container matColumnDef="end_time">
+                <th mat-header-cell *matHeaderCellDef>End Time</th>
+                <td mat-cell *matCellDef="let row">{{ row.end_time }}</td>
+              </ng-container>
+
+              <ng-container matColumnDef="total_hours">
+                <th mat-header-cell *matHeaderCellDef>Total Hours</th>
+                <td mat-cell *matCellDef="let row">
+                  {{ formatDecimalToTime(row.total_hours) }}
+                </td>
+              </ng-container>
+
+              <ng-container matColumnDef="pmstatus">
+                <th mat-header-cell *matHeaderCellDef>PM Status</th>
+                <td mat-cell *matCellDef="let row">
+                  <span
+                    class="badge"
+                    [ngClass]="
+                      row.pm_status == null ? 'bg-danger' : 'bg-success'
+                    "
+                  >
+                    {{
+                      row.hr_status != null && row.project_manager_id == empid
+                        ? "Self"
+                        : row.pm_status == null &&
+                          row.project_manager_id == null
+                        ? "---"
+                        : row.pm_status != null &&
+                          row.project_manager_id != empid
+                        ? "Verified"
+                        : "Not Verified"
+                    }}
+                  </span>
+                </td>
+              </ng-container>
+              <ng-container matColumnDef="status">
+                <th mat-header-cell *matHeaderCellDef>RM Status</th>
+                <td mat-cell *matCellDef="let row">
+                  <span
+                    class="badge"
+                    [ngClass]="
+                      row.rm_status == null ? 'bg-danger' : 'bg-success'
+                    "
+                  >
+                    {{ row.rm_status == null ? "Not Verified" : "Verified" }}
+                  </span>
+                </td>
+              </ng-container>
+              <ng-container matColumnDef="action">
+                <th mat-header-cell class="tablehead" *matHeaderCellDef>
+                  Actions
+                </th>
+                <td mat-cell *matCellDef="let element">
+                  <button
+                    
+                    class="btn btn-primary-f"
+                    (click)="deletetimesheet(element.task_id)"
+                  >
+                    <i class="fa-regular fa-trash-can"></i>
+                  </button>
+                </td>
+              </ng-container>
+              <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+              <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+
+              <tr class="mat-row" *matNoDataRow>
+                <td
+                  class="mat-cell"
+                  [colSpan]="displayedColumns.length"
+                  style="text-align: center"
+                >
+                  No records found for this date
+                </td>
+              </tr>
+            </table>
+          </div>
+
+          <mat-paginator [pageSizeOptions]="[20, 30, 40]" showFirstLastButtons>
+          </mat-paginator>
+        </mat-card>
+      </div>
+    </div>
+  </div>
+</div>

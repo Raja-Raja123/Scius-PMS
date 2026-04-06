@@ -1,0 +1,234 @@
+/* Container */
+.container-fluid {
+  background: #fff;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0px 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Heading */
+h4 {
+  font-weight: 600;
+  color: #343a40;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+/* Form Labels */
+label {
+  font-weight: 500;
+  margin-bottom: 5px;
+  display: inline-block;
+}
+
+/* Table */
+.table {
+  background: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.table thead {
+  background: #343a40;
+  color: #fff;
+}
+
+.table th,
+.table td {
+  vertical-align: middle;
+  text-align: center;
+  font-size: 14px;
+  padding: 10px;
+}
+
+.table tbody tr:hover {
+  background: #f1f3f5;
+  transition: background 0.3s ease;
+}
+
+/* Textareas */
+textarea.form-control {
+  resize: none;
+  font-size: 14px;
+  padding: 6px;
+}
+
+.idle-h{
+  text-align: right;
+  font-weight: 600;
+  font-size: 18px;
+}
+/* Buttons */
+.btn {
+  background-color: #51a200;
+  color: #fff;
+  font-size: 14px;
+  padding: 6px 12px;
+  border-radius: 5px;
+}
+.btn-tim{
+  background: #febf10 !important;
+    color: #000;
+    border: 1px solid #0a0a0a;
+    padding: 5px 20px;
+    border-radius: 17px;
+}
+.btn-primary-f{
+  background-color: #002f6d;
+  color: #fff;
+}
+
+.btn-primary {
+  background-color: #007bff;
+  border: none;
+}
+
+.btn-primary:hover {
+  background-color: #0056b3;
+}
+
+.btn-danger {
+  background-color: #dc3545;
+  border: none;
+}
+
+.btn-danger:hover {
+  background-color: #a71d2a;
+}
+
+.btn-success {
+  background-color: #28a745;
+  border: none;
+}
+
+.btn-success:hover {
+  background-color: #218838;
+}
+
+/* Action Buttons */
+.action-btns {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+}
+
+/* Section Titles */
+.section-title {
+  font-size: 18px;
+  font-weight: 600;
+  margin-top: 30px;
+  color: #343a40;
+}
+
+/* View Table Styling */
+.view-table .badge {
+  font-size: 12px;
+  padding: 6px 10px;
+  border-radius: 12px;
+}
+
+.badge-pending {
+  background-color: #ffc107;
+  color: #212529;
+}
+
+.badge-initiated {
+  background-color: #17a2b8;
+  color: #fff;
+}
+
+.badge-ongoing {
+  background-color: #007bff;
+  color: #fff;
+}
+
+.badge-completed {
+  background-color: #28a745;
+  color: #fff;
+}
+.timesheet-container {
+  padding: 20px;
+}
+
+.timesheet-form {
+  border: 1px solid #e0e0e0;
+  background: #fdfdfd;
+}
+
+.table th, .table td {
+  vertical-align: middle;
+  text-align: center;
+}
+.card{
+  border: none !important;
+}
+.btn-outline-primary{
+  float: right;
+}
+th {
+    background-color: #7bb342 !important;
+    color: #ffffff !important;
+    font-weight: 600;
+    padding: .5rem .5rem !important;
+    text-align: left;
+    text-transform: uppercase;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+    border-right: 2px solid #fff !important ;
+}
+
+th:last-child {
+    border-top-right-radius: 10px !important;
+}
+
+th:first-child {
+    border-top-left-radius: 10px !important;
+}
+
+.table textarea {
+  resize: none;
+}
+
+.table thead {
+  background-color: #f1f1f1;
+}
+
+button {
+  min-width: 80px;
+}
+
+.mat-paginator {
+  margin-top: 15px;
+}
+
+.badge {
+  padding: 5px 10px;
+  font-size: 0.8rem;
+}
+::ng-deep .has-timesheet .mat-calendar-body-cell-content {
+  position: relative;
+}
+
+::ng-deep .has-timesheet .mat-calendar-body-cell-content::after {
+  content: '';
+  width: 6px;
+  height: 6px;
+  background-color: #2e7d32; /* green */
+  border-radius: 50%;
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.timesheet-date-header {
+  font-size: 16px;
+  font-weight: 600;
+  color: #2e7d32;
+  display: flex;
+  padding-bottom: 10px;
+}
+.table-card {
+    height: 100%;
+    padding: 15px;
+}

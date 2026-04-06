@@ -1,0 +1,114 @@
+<div class="container mt-4 project-report">
+  <!-- Header Section -->
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h3 class="report-title mt-3"><strong class="p-name"> {{ summary?.project_name }}</strong>({{summary?.project_code}})</h3>
+    <button mat-raised-button color="accent" class="submit-btn" (click)="downloadPLPDF()">
+     Download PDF
+    </button>
+  </div>
+
+  <div id="reportContent">
+    <!-- Project Summary -->
+    <mat-card class="section-card mb-4 p-3">
+      <h5 class="section-header">Project Summary</h5>
+      <div class="row mb-3">
+        <div class="col-md-3"><strong>Project Name:</strong> {{ summary?.project_name }}</div>
+        <div class="col-md-3"><strong>Start Date:</strong> {{ summary?.start_date | date }}</div>
+        <div class="col-md-3"><strong>End Date:</strong> {{ summary?.end_date | date }}</div>
+        <div class="col-md-3"><strong>Project Manager:</strong> {{ summary?.pm_name }}</div>
+      </div>
+
+      <div class="row text-center">
+        <div class="col-md-4">
+          <div class="summary-box blue">
+            <h6>Contract Cost</h6>
+            <h5>{{ summary?.contract_cost | number : "1.0-2" }}</h5>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="summary-box green">
+            <h6>Project Estimation Cost</h6>
+            <h5>{{ summary?.estimation_cost | number : "1.0-2" }}</h5>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="summary-box red">
+            <h6>Actual Expense</h6>
+            <h5>{{ summary?.actual_expense | number : "1.0-2" }}</h5>
+          </div>
+        </div>
+      </div>
+    </mat-card>
+
+    <!-- Estimation Table -->
+    <mat-card class="section-card mb-4">
+      <h5 class="section-header">Project Estimation Details</h5>
+      <table class="table table-bordered table-hover">
+        <thead class="table-header">
+          <tr>
+            <th>Category</th>
+            <th>Estimation Name</th>
+            <th>Amount</th>
+            <th>Unit/Days</th>
+            <th>Total Amount</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let est of estimationData">
+            <td>{{ est.category_name }}</td>
+            <td>{{ est.estimation_name }}</td>
+            <td>{{ est.amount ==0 ?"---":est.amount | number : "1.0-2" }}</td>
+            <td>{{ est.unit ==0 ?"---":est.unit }}</td>
+            <td>{{ est.total_amount | number : "1.0-2" }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </mat-card>
+
+    <!-- Expense Table -->
+    <mat-card class="section-card mb-4">
+      <h5 class="section-header">Project Expense Details</h5>
+      <table class="table table-bordered table-hover">
+        <thead class="table-header">
+          <tr>
+            <th>Category</th>
+            <th>Expense Head</th>
+            <th>Date</th>
+            <th>Amount</th>
+            <th>Unit/Days</th>
+            <th>Total Amount</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let exp of expenseData">
+            <td>{{ exp.category_name }}</td>
+            <td>{{ exp.expense_name }}</td>
+            <td>{{ exp.date | date }}</td>
+            <td>{{ exp.amount == 0?"---":exp.amount | number : "1.0-2" }}</td>
+            <td>{{ exp.unit == 0?"---":exp.unit }}</td>
+            <td>{{ exp.total_amount | number : "1.0-2" }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </mat-card>
+
+    <!-- Team Members -->
+    <mat-card class="section-card">
+      <h5 class="section-header">Project Team Members</h5>
+      <table class="table table-bordered table-hover">
+        <thead class="table-header">
+          <tr>
+            <th>Employee Name</th>
+            <th>Designation</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let member of teamData">
+            <td>{{ member.name }}</td>
+            <td>{{ member.designation }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </mat-card>
+  </div>
+</div>

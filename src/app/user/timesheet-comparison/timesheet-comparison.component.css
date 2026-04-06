@@ -1,0 +1,185 @@
+
+.section-title {
+  font-weight: 700;
+  color: #2c3e50; /* Darker heading color */
+  margin-bottom: 25px;
+}
+
+/* Table Styling */
+.campaign-table-card {
+  padding: 5px;
+    border: none !important;
+}
+
+.project-table {
+  width: 100%;
+  border-collapse: separate;
+}
+
+.project-table thead th {
+  background-color: #7bb342; /* The vibrant green header background */
+}
+
+.project-table th {
+  color: #ffffff; /* White text for contrast */
+  font-weight: 600;
+  padding: 10x;
+  text-align: left; /* Left alignment for headers */
+  text-transform: uppercase;
+  font-size: 13px;
+  letter-spacing: 0.5px;
+}
+
+.project-table th:first-child {
+  border-top-left-radius: 10px;
+}
+
+.project-table th:last-child {
+  border-top-right-radius: 10px;
+}
+
+.project-table tbody tr {
+  background-color: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.project-table tbody tr:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+}
+
+.project-table td {
+  padding: 18px 15px;
+  border-top: none;
+  vertical-align: middle;
+  text-align: left; /* Left alignment for all table data */
+  font-size: 14px;
+}
+
+/* Status Badges */
+.status-badge {
+  display: inline-block;
+  padding: 8px 16px;
+  border-radius: 50px; /* A rounded, pill-like shape */
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.status-approved {
+  background-color: #d9f3d6; /* Light green */
+  color: #5c8c5c;
+}
+.status-pending{
+    background-color: #ee8673; /* Light green */
+  color: #fff;
+}
+
+/* Actions Column Alignment */
+.action-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-direction: column;
+}
+
+.action-group .btn-action {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 16px;
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+  border: none;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.action-group .btn-action:hover {
+  transform: scale(1.15);
+}
+
+.btn-view {
+  background-color: #ecf0f1;
+  color: #34495e;
+}
+/* Action Button Group */
+.action-group {
+  display: flex;
+  align-items: center;
+  gap: 8px; /* Creates space between buttons */
+}
+
+/* Individual Action Button */
+.btn-action {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%; /* Makes the buttons circular */
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 14px;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  border: none;
+}
+
+.btn-action:hover {
+  transform: scale(1.1); /* Buttons grow slightly on hover */
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* View Button Style */
+.btn-view {
+  background-color: #e9ecef;
+  color: #6c757d;
+}
+
+.btn-view:hover {
+  background-color: #dee2e6;
+}
+
+/* Approve Button Style */
+.btn-approve {
+  background-color: #7bb342; /* A vibrant green for positive action */
+  color: #ffffff;
+}
+
+.btn-approve:hover {
+  background-color: #6a9b3a; /* Darkens on hover */
+}
+
+/* Reject Button Style */
+.btn-reject {
+  background-color: #dc3545; /* A strong red for negative action */
+  color: #ffffff;
+}
+
+.btn-reject:hover {
+  background-color: #c82333; /* Darkens on hover */
+}
+.submit{
+      background: #febf10;
+    color: #000;
+    border: 1px solid #7bb342;
+    padding: 5px 20px;
+    border-radius: 17px;
+}
+.btn-main button{
+    border: none;
+    background: #000c47;
+    padding: 10px;
+    margin-right: 5px;
+    color: #fff;
+}
+.row-match {
+  background-color: #d4edda !important; /* light green */
+}
+
+.row-mismatch {
+  background-color: #f8d7da !important; /* light red */
+}

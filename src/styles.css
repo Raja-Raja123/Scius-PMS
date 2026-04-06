@@ -1,0 +1,685 @@
+/* You can add global styles to this file, and also import other style files */
+
+/* --open sans-- */
+
+@import url("https://fonts.googleapis.com/css2?family=Moderustic:wght@300..800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Roboto+Condensed:ital,wght@0,100..900;1,100..900&display=swap");
+
+* {
+  margin: 0px;
+  padding: 0px;
+  font-family: "Moderustic", sans-serif;
+  text-decoration: none !important;
+
+}
+
+@import "@webdatarocks/webdatarocks/webdatarocks.min.css";
+
+a {
+  text-decoration: none !important;
+}
+
+p {
+  color: #222222;
+  font-size: 16px;
+  line-height: 1.4;
+  margin: 0px 0px 20px 0px;
+  font-family: "Open Sans", sans-serif;
+  font-weight: 400;
+}
+
+.low-txt {
+  text-align: center;
+}
+
+.btnshowwwdiv {
+  text-align: right;
+  margin-top: 15px;
+  margin-right: 30px;
+}
+
+.head_pro {
+  font-size: 22px;
+  color: #7bb342;
+  margin-bottom: 20px;
+}
+
+.example-form {
+  /* min-width: 150px; */
+  /* max-width: 500px; */
+  width: 100%;
+}
+
+.example-full-width {
+  width: 100%;
+}
+
+td {
+  padding-right: 8px;
+}
+
+.form-bg {
+  background-color: #fff !important;
+  padding: 20px;
+  margin-top: 10px;
+  /* box-shadow: 0 2px 4px rgba(0, 0, 0, .1), 0 8px 16px rgba(0, 0, 0, .1) !important; */
+  box-shadow: 0 2px 1px -1px #0003, 0 1px 10px #00000024, 0 1px 3px #0000001f !important;
+}
+
+.form-head {
+  color: #000 !important;
+}
+
+.form_card_snd .mat-mdc-form-field {
+  width: 100% !important;
+}
+
+.wht_top .mat-mdc-form-field {
+  width: 100% !important;
+}
+
+.form_card .mat-mdc-form-field {
+  width: 100% !important;
+}
+
+.label-class {
+  background-color: #ccc !important;
+}
+
+.mdc-text-field:not(.mdc-text-field--disabled) .mdc-floating-label {
+  color: #0009 !important;
+}
+
+::ng-deep .wht_top .mdc-text-field--filled:not(.mdc-text-field--disabled) {
+  background-color: white !important;
+  border: 1px solid #ccc !important;
+  height: 53px !important;
+  line-height: 30px !important;
+}
+
+::ng-deep .form_card .mdc-text-field--filled:not(.mdc-text-field--disabled) {
+  background-color: white !important;
+  border: 1px solid #ccc !important;
+  height: 53px !important;
+  line-height: 30px !important;
+}
+
+/* 
+.head_sec {
+    padding: 25px 30px;
+} */
+
+.head_nav {
+  /* background: url('/assets/image/download.svg '), #ccc; */
+  /* background: url("./assets/image/taxture-1.jpg"); */
+  background-size: cover;
+  background-position: center;
+  background-color: #fff;
+  box-shadow: 1px -2px 4px 0px #d5c6c64f;
+  padding: 10px;
+  /* background-blend-mode: multiply; */
+}
+
+.form_card {
+  margin: 50px 45px;
+  box-shadow: 1px 0px 5px 0px #a7a7a7;
+  padding: 12px 12px;
+}
+
+.form_card_snd {
+  margin: 50px 45px;
+}
+
+.form_card_snd .inner_form {
+  box-shadow: 1px 0px 5px 0px #a7a7a7;
+  padding: 25px 20px;
+  border-radius: 8px;
+  height: 100%;
+}
+
+.form_inner {
+  font-size: 18px;
+  margin-bottom: 15px;
+  color: #000;
+  border-bottom: 1px solid #ccc;
+  padding-bottom: 10px;
+}
+
+.gender mat-label {
+  display: grid !important;
+  font-weight: 500;
+  padding-bottom: 9px !important;
+}
+
+::ng-deep .gender .mdc-form-field {
+  margin-right: 50px !important;
+}
+
+.bttn_sec {
+  padding: 10px 10px 10px 10px;
+}
+
+.admin-down {
+  position: absolute;
+  top: 8px;
+  right: 2px;
+  color: #fff;
+  font-size: 13px;
+}
+
+.bttn_sec button {
+ background: #febf10 !important;
+    color: #000;
+    border: 1px solid #0a0a0a;
+    padding: 5px 20px;
+    border-radius: 17px;
+}
+
+.mdc-radio {
+  width: 5px !important;
+  height: 20px;
+  margin-left: -8px;
+  margin-right: 6px;
+}
+
+.mat-mdc-radio-button.mat-mdc-radio-checked .mdc-radio__background::before {
+  background-color: #000 !important;
+}
+
+.mat-mdc-radio-button .mdc-radio .mdc-radio__native-control:enabled:checked+.mdc-radio__background .mdc-radio__outer-circle {
+  border-color: #000 !important;
+}
+
+.mat-mdc-radio-button .mdc-radio .mdc-radio__native-control:enabled+.mdc-radio__background .mdc-radio__inner-circle {
+  border-color: #000 !important;
+}
+
+.mat-mdc-radio-button .mdc-form-field {
+  border: 1px solid #363535;
+  height: 28px;
+  text-align: center;
+  border-radius: 20px;
+  padding: 5px 5px 5px 5px;
+  margin-right: 16px;
+  margin-top: 10px;
+  margin-bottom: 20px;
+}
+
+.gender {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.wht_top .mdc-text-field--filled:not(.mdc-text-field--disabled) {
+  background-color: white !important;
+  border: 1px solid #ccc !important;
+  height: 53px !important;
+  line-height: 30px !important;
+}
+
+.mdc-text-field--filled:not(.mdc-text-field--disabled) {
+  background-color: white !important;
+  border: 1px solid #ccc !important;
+  height: 53px !important;
+  line-height: 30px !important;
+}
+
+.mdc-text-field--filled:not(.mdc-text-field--disabled) .mdc-line-ripple::before {
+  border-bottom-color: rgba(0, 0, 0, 0.42);
+  border: none !important;
+}
+
+.dd mat-label {
+  display: grid !important;
+  font-weight: 500;
+  padding-bottom: 9px !important;
+}
+
+.p_cl {
+  display: flex;
+  align-items: center;
+}
+
+.ttt-down {
+  position: absolute;
+  top: 17px;
+  right: 2px;
+  color: #fff;
+  font-size: 13px;
+}
+
+.btn_menu {
+  background: #7bb342;
+}
+
+.btn_submit {
+  border: none;
+  outline: none;
+  padding: 8px 28px;
+  color: #fff;
+  background: #7bb342;
+  border-radius: 20px;
+}
+
+/* table {
+    width: 100%;
+    border: 1px solid #bb4917;
+} */
+
+.tablehead {
+  color: #0e2fa3 !important;
+  z-index: 1 !important;
+  /* border: 1px solid #0170bb !important; */
+  padding: 0 !important;
+  text-align: center !important;
+  line-height: normal !important;
+  padding: 10px !important;
+}
+
+/* .select-option {
+    background: #ebc0ad61 !important;
+} */
+
+.anul_plan {
+  margin: 43px 40px;
+}
+
+.anul_plan table tr td {
+  border: 1px solid #2988c6 !important;
+  padding: 16px 5px 0;
+  text-align: center;
+  width: 100%;
+  font-weight: 500;
+  font-size: 14px;
+}
+
+.anul_plan table tr th {
+  border: 1px solid #2988c6 !important;
+  padding: 13px 10px 13px;
+  text-align: center;
+  background: #bf6d48;
+  color: #fff;
+  width: 100%;
+}
+
+.anul_plan table {
+  overflow-x: scroll;
+}
+
+.view_section {
+  padding: 15px 10px;
+}
+
+.view_section h3 {
+  font-size: 25px;
+  color: #000;
+  margin-bottom: 20px;
+  padding-top: 10px;
+}
+
+.table_snd {
+  border: 1px solid #2988c6;
+}
+
+.tod_p {
+  padding: 7px 13px;
+  margin: 0;
+  background: linear-gradient(95deg, #2988c6, #e5b29c);
+  color: #fff;
+  box-shadow: -5px 2px 5px #9f9c9c;
+  border-radius: 4px;
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+
+.btn_top {
+  position: absolute;
+  right: 0;
+}
+
+.main_view {
+  position: relative;
+}
+
+.home-view {
+  background-color: #f5f5f5;
+}
+
+.table_snd table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0;
+}
+
+.table_snd th {
+  border: 1px solid #2988c6;
+  padding: 5px;
+  width: 50%;
+  color: #2988c6;
+}
+
+.table_snd td {
+  border: 1px solid #2988c6;
+  padding: 7px;
+  width: 50%;
+}
+
+/* .jss_head {
+    text-align: center;
+    background: #2988C6;
+} */
+
+.jss_head h4 {
+  margin: 0;
+  color: #fff;
+  background-color: #e0f0fa !important;
+}
+
+.f2 {
+  border: none !important;
+}
+
+.f1 {
+  border-right: 1px solid #2988c6 !important;
+  border-left: none !important;
+  border-top: none !important;
+  border-bottom: none !important;
+}
+
+/* .table_snd tr:nth-child(1) {
+    background: #2988C6;
+    color: #fff;
+}
+
+.top_p_span {
+    padding-left: 15px;
+    font-weight: 400;
+} */
+
+.team_head .head_pro {
+  padding: 0 50px;
+}
+
+.pass_btn {
+  background: none;
+  border: none;
+  margin: 0px;
+  padding: 0;
+}
+
+.pad_btn {
+  padding-bottom: 20px;
+}
+
+.anul_plan h3 {
+  font-size: 16px;
+  text-align: center;
+  background: #b16c4d;
+  height: 52px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #fff;
+}
+
+.anul_plan mat-form-field {
+  width: 100%;
+}
+
+.responsive_table {
+  overflow-x: auto;
+}
+
+mat-label {
+  display: grid !important;
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.table td {
+  padding: 5px 5px 5px 5px !important;
+  text-align: center;
+}
+
+.table-responsive .m-2 {
+  margin: 0 !important;
+  margin-left: 4px !important;
+}
+
+.trrrt table {
+  border: 1px solid #2988c6;
+  width: 100%;
+  margin-bottom: 0;
+}
+
+.jssh4 {
+  background: #bf6d48;
+  color: #fff !important;
+}
+
+.display_desktop {
+  display: none;
+}
+
+.btn-primary {
+  border: none !important;
+  outline: none !important;
+  padding: 6px 8px !important;
+  color: #fff !important;
+  background: #2988c6 !important;
+  border-radius: 0 !important;
+  margin-left: 12px;
+}
+
+.btn-primary i {
+  font-size: 13px !important;
+  padding-right: 5px !important;
+}
+
+.mt_btn button {
+  margin-top: 30px;
+}
+
+.mat-mdc-option {
+  border-bottom: 1px solid #cccc;
+}
+
+.mat_width mat-form-field {
+  width: 100%;
+}
+
+/* th:first-child,
+td:first-child {
+  position: sticky;
+  left: 0px;
+  background-color: grey;
+} */
+@media screen and (max-width: 600px) {
+  .head_nav .container-fluid {
+    padding: 7px;
+  }
+
+  .display_mob {
+    display: none;
+  }
+
+  .display_desktop {
+    display: block;
+  }
+
+  .trr_main .offset-1 {
+    margin-left: 0 !important;
+  }
+
+  .treet .offset-1 {
+    margin-left: 0 !important;
+  }
+
+  .my_heading {
+    font-size: 25px;
+    margin-bottom: 15px;
+  }
+
+  .table-responsive {
+    overflow: auto;
+  }
+
+  .btnshowwwdiv {
+    margin-top: 15px;
+    margin-right: 0;
+  }
+
+  .view_section {
+    padding: 10px;
+  }
+
+  .btn_top {
+    padding-top: 10px;
+    margin-bottom: 10px;
+  }
+
+  .tablehead {
+    line-height: normal !important;
+  }
+
+  .view_section h3 {
+    font-size: 19px;
+  }
+
+  .head_nav {
+    padding: 10px 5px !important;
+  }
+
+  .mat-mdc-text-field-wrapper:not(.mdc-text-field--outlined) .mat-mdc-form-field-infix {
+    padding-top: 10px !important;
+    padding-bottom: 8px;
+  }
+
+  .head_nav2 {
+    padding: 10px 10px !important;
+  }
+
+  .form_card {
+    margin: 15px 10px !important;
+  }
+
+  .head_pro {
+    font-size: 19px;
+    color: #2988c6;
+    margin-bottom: 10px;
+  }
+
+  .form_card_snd {
+    margin: 20px 0px !important;
+  }
+
+  .gender {
+    display: inline !important;
+  }
+
+  input[type="file"] {
+    width: 100%;
+  }
+
+  mat-label {
+    display: grid !important;
+    font-weight: 60;
+    font-size: 13px;
+  }
+
+  .mat-mdc-select-min-line {
+    font-size: 14px;
+  }
+
+  .mdc-list-item__primary-text {
+    font-size: 14px !important;
+  }
+
+  .mat-mdc-option .mat-pseudo-checkbox-minimal {
+    margin-left: 0;
+  }
+
+  .mat-pseudo-checkbox {
+    width: 8px !important;
+  }
+
+  .mat-pseudo-checkbox-minimal.mat-pseudo-checkbox-checked::after {
+    width: 8px !important;
+    height: 4px !important;
+  }
+
+  .mat-mdc-option {
+    padding-left: 7px !important;
+    padding-right: 7px !important;
+    min-height: 40px !important;
+  }
+
+  .mat-mdc-form-field-subscript-wrapper {
+    height: 5px;
+  }
+
+  .mat-mdc-form-field-error {
+    display: block;
+    margin-top: -72px;
+    font-size: 8px;
+  }
+
+  .mdc-text-field--filled:not(.mdc-text-field--disabled) {
+    height: 45px !important;
+  }
+
+  .head_nav .col-6 {
+    padding: 0 2px;
+  }
+}
+
+.cpyy p {
+  text-align: center;
+}
+
+.mat-mdc-table .mdc-data-table__header-row {
+  height: 40px !important;
+}
+
+.mat-mdc-table .mdc-data-table__row {
+  height: 45px !important;
+}
+
+table tr td {
+  /* border: 1px solid #ccc; */
+  font-size: 14px !important;
+}
+
+.mdc-floating-label {
+  display: flex;
+}
+
+.micro .col-md-6 .card1 {
+  background-color: #fff;
+  box-shadow: 1px -2px 4px 0px #d5c6c64f;
+}
+
+.addbtn {
+  margin-bottom: 10px;
+}
+
+.micro {
+  margin-top: 20px;
+}
+
+.wht_top table {
+  overflow: auto;
+}
+
+.full_w mat-form-field {
+  width: 100%;
+}
+
+.fxt-template-layout4 {
+  min-height: 100vh;
+  background: url("assets/image/signupnew-background.webp");
+  background-size: cover;
+  background-attachment: fixed;
+  font-family: 'poppins';
+}

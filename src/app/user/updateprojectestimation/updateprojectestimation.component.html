@@ -1,0 +1,529 @@
+<section style="min-height: 90vh">
+  <div class="main_view card">
+    <div class="container-fluid mt-3 p-4">
+      <h2>Project:{{ projectData?.project_name }}</h2>
+      <div class="bttn-back text-end">
+        <button
+          type="button"
+          mat-stroked-button
+          color="warn"
+          (click)="goBack()"
+        >
+          <i class="fa-solid fa-arrow-left"></i> Back
+        </button>
+      </div>
+
+      <h3 class="pt-3 pb-2 head_pro">Edit Milestone</h3>
+      <table class="table table-bordered">
+        <thead>
+          <tr>
+            <th>Milestone Name</th>
+            <th>Description</th>
+            <th>Start Date</th>
+            <th>End Date</th>
+            <th>Days</th>
+            <th>Percentage (%)</th>
+
+            <th>Status</th>
+            <!-- <th>Action</th> -->
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let row of Deliverableddata; let i = index">
+            <td>
+              <ng-container *ngIf="editMode; else viewMilestone">
+                <input
+                  type="text"
+                  [(ngModel)]="row.newMilestoneName"
+                  class="form-control form-control-sm"
+                />
+              </ng-container>
+              <ng-template #viewMilestone>
+                {{ row.milestone_name }}
+              </ng-template>
+            </td>
+
+            <td>
+              <ng-container *ngIf="editMode; else viewDescription">
+                <input
+                  type="text"
+                  [(ngModel)]="row.newDescription"
+                  class="form-control form-control-sm"
+                />
+              </ng-container>
+              <ng-template #viewDescription>
+                {{ row.description }}
+              </ng-template>
+            </td>
+            <td>
+              <ng-container *ngIf="editMode; else viewstart">
+                <input
+                  type="date"
+                  [(ngModel)]="row.newstartdate"
+                  [min]="projectData?.contract_start_date"
+                  [max]="projectData?.contract_end_date"
+                  class="form-control form-control-sm"
+                  (ngModelChange)="calculateDaysForRow(row)"
+                />
+              </ng-container>
+              <ng-template #viewstart>
+                {{ row.start_date }}
+              </ng-template>
+            </td>
+            <td>
+              <ng-container *ngIf="editMode; else viewend">
+                <input
+                  type="date"
+                  [(ngModel)]="row.newenddate"
+                  [min]="projectData?.contract_start_date"
+                  [max]="projectData?.contract_end_date"
+                  class="form-control form-control-sm"
+                  (ngModelChange)="calculateDaysForRow(row)"
+                />
+              </ng-container>
+              <ng-template #viewend>
+                {{ row.end_date }}
+              </ng-template>
+            </td>
+            <td>
+              <ng-container *ngIf="editMode; else viewdays">
+                <input
+                  type="number"
+                  [(ngModel)]="row.newdays"
+                  class="form-control form-control-sm"
+                  readonly
+                />
+              </ng-container>
+              <ng-template #viewdays>
+                {{ row.days }}
+              </ng-template>
+            </td>
+
+            <td>
+              <ng-container *ngIf="editMode; else viewPercentage">
+                <input
+                  type="number"
+                  [(ngModel)]="row.newPercentage"
+                  class="form-control form-control-sm"
+                  min="0"
+                  max="100"
+                />
+              </ng-container>
+              <ng-template #viewPercentage>
+                {{ row.percentage }} %
+              </ng-template>
+            </td>
+
+            <td>
+              <ng-container *ngIf="editMode; else viewStatus">
+                <select
+                  [(ngModel)]="row.newStatus"
+                  class="form-select form-select-sm"
+                >
+                  <option [value]="0">Pending</option>
+                  <option [value]="1">Completed</option>
+                </select>
+              </ng-container>
+              <ng-template #viewStatus>
+                <span
+                  class="badge"
+                  [ngClass]="{
+                    'bg-danger': row.milestone_status == 0,
+                    'bg-success': row.milestone_status == 1
+                  }"
+                >
+                  {{ row.milestone_status == 1 ? "Completed" : "Pending" }}
+                </span>
+              </ng-template>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="text-end">
+        <button
+          class="btn btn-sm btn-success"
+          *ngIf="!editMode"
+          (click)="enableEditAll()"
+        >
+          <i class="fa fa-edit"></i>
+        </button>
+        <button
+          class="btn btn-sm btn-success"
+          (click)="saveAll()"
+          *ngIf="editMode"
+        >
+          <i class="fa fa-save"></i>
+        </button>
+        <button
+          class="btn btn-sm btn-secondary"
+          (click)="cancelEdit()"
+          *ngIf="editMode"
+        >
+          <i class="fa fa-times"></i>
+        </button>
+      </div>
+      <h3 class="pt-3 pb-2 head_pro">Edit Estimation</h3>
+
+      <div *ngIf="estimationData?.length && !showEstimationEdit">
+        <table class="table table-bordered">
+          <thead>
+            <tr>
+              <th>Category</th>
+              <th>Estimation Name</th>
+              <th>Amount</th>
+              <th>Unit</th>
+              <th>Total Amount</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let row of estimationData; let i = index">
+              <td>{{ row.category_name }}</td>
+              <td>{{ row.estimation_name || "---" }}</td>
+              <td
+                *ngIf="
+                  row.category_name?.toLowerCase() !== 'salary';
+                  else noAmount
+                "
+              >
+                {{ row.amount == 0 ? "---" : (row.amount | number : "1.0-3") }}
+              </td>
+              <ng-template #noAmount><td>-</td></ng-template>
+              <td>
+                {{ row.unit == null ? "---" : (row.unit | number : "1.0-3") }}
+              </td>
+              <td>{{ row.total_amount | number : "1.0-3" }}</td>
+              <td>
+                <button
+                  *ngIf="!showEstimationEdit"
+                  mat-flat-button
+                  color="primary"
+                  class="btn btn-sm btn-success"
+                  (click)="editEstimation()"
+                >
+                  <i class="fa fa-edit"></i>
+                </button>
+              </td>
+            </tr>
+          </tbody>
+          <tfoot>
+            <tr>
+              <th colspan="5" class="text-end">Grand Total</th>
+              <th>{{ grandtotal | number : "1.0-3" }}</th>
+            </tr>
+            <tr>
+              <th colspan="5" class="text-end">Overhead Cost (20%)</th>
+              <th>{{ overhead | number : "1.0-3" }}</th>
+            </tr>
+            <tr>
+              <th colspan="5" class="text-end">Total Cost</th>
+              <th>{{ totalprojectcost | number : "1.0-3" }}</th>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+
+      <div *ngIf="showResourceTable" class="mt-4">
+        <form
+          [formGroup]="resourceForm"
+          (ngSubmit)="submitResourceEstimation()"
+        >
+          <h5 class="text-primary">Resource Estimation</h5>
+
+          <table class="table table-bordered">
+            <thead>
+              <tr>
+                <th class="col-md-2">Category</th>
+                <th>Employee</th>
+                <th>Task</th>
+                <th>Salary Grade</th>
+                <th>Start Date</th>
+                <th>End Date</th>
+                <th>Days</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+
+            <tbody formArrayName="resources">
+              <tr
+                *ngFor="let group of resourceControls.controls; let i = index"
+                [formGroupName]="i"
+              >
+                <td>
+                  <select formControlName="category_id" class="form-select">
+                    <option value="">Select Category</option>
+                    <option
+                      *ngFor="let c of resourceCategories"
+                      [value]="c.id"
+                      [disabled]="isCategoryDisabled(i, c)"
+                    >
+                      {{ c.category_name }}
+                    </option>
+                  </select>
+                </td>
+
+                <td class="position-relative">
+                  <input
+                    type="text"
+                    class="form-control"
+                    placeholder="Enter Employee Name..."
+                    [value]="getEmployeeDisplay(i)"
+                    (input)="filterEmployees($any($event.target).value, i)"
+                    (focus)="showEmpDropdown[i] = true"
+                    autocomplete="off"
+                  />
+
+                  <ul
+                    class="autocomplete-list"
+                    *ngIf="showEmpDropdown[i] && filteredEmployees[i]?.length"
+                  >
+                    <li
+                      *ngFor="let emp of filteredEmployees[i]"
+                      (click)="selectEmployee(emp, i)"
+                    >
+                      {{ emp.name }} ({{ emp.emp_id }},{{
+                        emp.department_short_name
+                      }})
+                    </li>
+                  </ul>
+                </td>
+                <td>
+                  <textarea
+                    class="form-control"
+                    formControlName="task"
+                    placeholder="Enter task"
+                  ></textarea>
+                </td>
+
+                <td>
+                  <input formControlName="salary_grade_id" type="hidden" />
+                  <input
+                    formControlName="salaryGrade"
+                    type="text"
+                    class="form-control"
+                    placeholder="Salary Grade"
+                    readonly
+                  />
+                </td>
+                <td>
+                  <input
+                    type="date"
+                    formControlName="start_date"
+                    class="form-control"
+                    [min]="projectData?.contract_start_date"
+                    [max]="projectData?.contract_end_date"
+                  />
+                </td>
+                <td>
+                  <input
+                    type="date"
+                    formControlName="end_date"
+                    class="form-control"
+                    [min]="projectData?.contract_start_date"
+                    [max]="projectData?.contract_end_date"
+                  />
+                </td>
+                <td>
+                  <input
+                    formControlName="days"
+                    type="number"
+                    class="form-control"
+                    min="1"
+                    placeholder="Enter days"
+                    [max]="getProjectMaxDays()"
+                    (change)="onDaysChange(i)"
+                  
+                  />
+                </td>
+
+                <td class="text-center">
+                  <button
+                    type="button"
+                    class="btn btn-danger btn-sm"
+                    (click)="removeResourceRow(i)"
+                    *ngIf="resourceControls.length > 1"
+                  >
+                    -
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="d-flex justify-content-between mt-2">
+            <button
+              type="button"
+              class="btn btn-primary btn-sm"
+              (click)="addResourceRow()"
+            >
+              + Add Row
+            </button>
+            <div>
+              <button type="submit" class="btn btn-success me-2">Save</button>
+              <button
+                type="button"
+                class="btn btn-secondary"
+                (click)="closeResourceTable()"
+              >
+                Cancel
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <div class="mt-3">
+        <label><strong>Revision Notes From MD:</strong></label>
+        <p>{{ notes }}</p>
+      </div>
+
+      <div *ngIf="showEstimationEdit" class="mt-4">
+        <form [formGroup]="estimationForm" (ngSubmit)="submitEstimation()">
+          <h5 class="text-primary">Edit Estimation</h5>
+
+          <table class="table table-bordered">
+            <thead>
+              <tr>
+                <th>Category</th>
+                <th>Estimation Head</th>
+                <th>Amount</th>
+                <th>Unit/Days</th>
+                <th>Total Amount</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+
+            <tbody formArrayName="estimations">
+              <tr
+                *ngFor="let group of estimationControls.controls; let r = index"
+                [formGroupName]="r"
+              >
+                <td>
+                  <select
+                    formControlName="category"
+                    class="form-select"
+                    [disabled]="group.disabled"
+                  >
+                    <option value="">Select Category</option>
+                    <option
+                      *ngFor="let cat of catagories"
+                      [value]="cat.id"
+                      [disabled]="
+                        cat.category_name.toLowerCase() === 'resource'
+                      "
+                    >
+                      {{ cat.category_name }}
+                    </option>
+                  </select>
+                </td>
+
+                <td>
+                  <input
+                    formControlName="estimationName"
+                    class="form-control"
+                    placeholder="Enter Description"
+                    [disabled]="group.disabled"
+                  />
+                </td>
+
+                <td>
+                  <input
+                    type="number"
+                    formControlName="amount"
+                    class="form-control"
+                    (input)="updateTotal(r)"
+                    [disabled]="group.disabled"
+                  />
+                </td>
+
+                <td>
+                  <input
+                    type="number"
+                    formControlName="unit"
+                    class="form-control"
+                    (input)="updateTotal(r)"
+                    [disabled]="group.disabled"
+                  />
+                </td>
+
+                <td>
+                  <input
+                    formControlName="totalAmount"
+                    class="form-control"
+                    readonly
+                  />
+                </td>
+
+                <td>
+                  <button
+                    *ngIf="isResourceCategory(group.get('category')?.value)"
+                    type="button"
+                    class="btn btn-info btn-sm"
+                    (click)="openResourceForm()"
+                  >
+                    Resource
+                  </button>
+
+                  <!-- Otherwise, show remove (-) button -->
+                  <!-- <ng-template #normalBtn> -->
+                  <button
+                    *ngIf="!isResourceCategory(group.get('category')?.value)"
+                    type="button"
+                    class="btn btn-danger btn-sm"
+                    (click)="removeRow(r)"
+                    [disabled]="group.disabled"
+                  >
+                    -
+                  </button>
+                  <!-- </ng-template> -->
+                </td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="d-flex justify-content-between">
+            <button
+              type="button"
+              class="btn btn-primary btn-sm"
+              (click)="addRow()"
+            >
+              + Add Row
+            </button>
+            <div>
+              <button type="submit" class="btn btn-success me-2">Save</button>
+              <button
+                type="button"
+                class="btn btn-secondary"
+                (click)="cancelestiEdit()"
+              >
+                Cancel
+              </button>
+            </div>
+          </div>
+
+          <div class="mt-3 text-end">
+            <strong
+              >Grand Total:
+              {{
+                estimationForm.get("grandTotal")?.value | number : "1.0-3"
+              }}</strong
+            ><br />
+            <strong
+              >Overhead (15%):
+              {{
+                estimationForm.get("overheadCost")?.value | number : "1.0-3"
+              }}</strong
+            ><br />
+            <strong
+              >Total Cost:
+              {{
+                estimationForm.get("totalcost")?.value | number : "1.0-3"
+              }}</strong
+            >
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>

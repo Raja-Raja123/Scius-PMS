@@ -1,0 +1,237 @@
+
+<section style="min-height: 90vh">
+  <div class="main_view">
+    <div class="col-md-12">
+      <!-- <div class="btnshowwwdiv btn_top">
+        <button (click)="onBtnclick()" class="btn_submit">
+          {{ visible ? "Add +" : "View" }}
+        </button>
+      </div> -->
+    </div>
+
+    <!-- Add Form Section -->
+    <div>
+      <form [formGroup]="EmpForm">
+        <div class="head_sec">
+          <div class="head_nav">
+            <div class="container-fluid">
+              <h2 class="pt-3 pb-2 head_pro">Sub Department Master</h2>
+              <div class="wht_top">
+                <div class="container-fluid">
+                  <div class="row">
+                    <div class="col-md-3 col-6">
+                      <mat-form-field class="full-width">
+                        <mat-label>Department </mat-label>
+                        <mat-select formControlName="department_id">
+                          <mat-option
+                            *ngFor="let option of departments"
+                            [value]="option.id"
+                            >{{ option.name }}</mat-option
+                          >
+                        </mat-select>
+                        <mat-error
+                          *ngIf="EmpForm.controls['department_id'].invalid"
+                          >Department is required!</mat-error
+                        >
+                      </mat-form-field>
+                    </div>
+                    <div class="col-md-3 col-4">
+                      <mat-form-field class="full-width">
+                        <mat-label>Sub Department Name</mat-label>
+                        <input
+                          matInput
+                          type="text"
+                          formControlName="name"
+                        />
+                        <mat-error
+                          *ngIf="EmpForm.controls['name'].invalid"
+                        >
+                         Sub Department Name is required!
+                        </mat-error>
+                      </mat-form-field>
+                    </div>
+
+                    <div class="col-md-3 col-4">
+                      <mat-form-field class="full-width">
+                        <mat-label>Role </mat-label>
+                        <mat-select formControlName="role">
+                          <!-- <mat-option value="1">MD</mat-option> -->
+                          <!-- <mat-option value="2">PM </mat-option> -->
+                          <mat-option value="4">HR</mat-option>
+                          <mat-option value="5">BD</mat-option>
+                          <mat-option value="6">Finance</mat-option>
+                          <!-- <mat-option value="6">Employee</mat-option> -->
+                        </mat-select>
+                        <mat-error *ngIf="EmpForm.controls['role'].invalid"
+                          >Role is required!</mat-error
+                        >
+                      </mat-form-field>
+                    </div>
+                    <!-- <div class="col-md-3 col-4">
+                      <mat-form-field class="full-width">
+                        <mat-label>Remarks</mat-label>
+                        <input matInput type="text" formControlName="remark" />
+                        <mat-error *ngIf="EmpForm.controls['remark'].invalid">
+                          Remarks is required!
+                        </mat-error>
+                      </mat-form-field>
+                    </div> -->
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <section class="bttn_sec">
+          <div class="container-fluid">
+            <div class="row">
+              <div class="col-md-6 text-start col-6">
+                <button (click)="insertDesignationMaster()" type="submit">
+                  Submit
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </form>
+    </div>
+
+    <!-- View Section -->
+    <div class="view_section">
+      <div class="container-fluid">
+        <div class="row">
+          <div class="col-md-12 row">
+            <!-- <h3>Expense Master</h3> -->
+          </div>
+
+          <div class="col-md-12 table-responsive">
+            <table
+              mat-table
+              [dataSource]="dataSource"
+              class="mat-elevation-z8 table table-striped pb-5"
+            >
+              <ng-container matColumnDef="sno">
+                <th mat-header-cell class="tablehead" *matHeaderCellDef>Sl</th>
+                <td mat-cell *matCellDef="let element; index as i">
+                  {{ i + 1 }}
+                </td>
+              </ng-container>
+                   <ng-container matColumnDef="department">
+                <th mat-header-cell class="tablehead" *matHeaderCellDef>
+                  Department
+                </th>
+                <td mat-cell *matCellDef="let element">
+                  <div *ngIf="!isEditing(element.id); else editField">
+                    {{ element.department_name }}
+                  </div>
+                  <ng-template #editField>
+                    <mat-form-field>
+                      <!-- <input matInput [(ngModel)]="editExpense.department_name" /> -->
+                       <mat-select [(ngModel)]="editExpense.department_id">
+                         <mat-option
+                            *ngFor="let option of departments"
+                            [value]="option.id"
+                            >{{ option.name }}</mat-option
+                          >
+                       </mat-select>
+                    </mat-form-field>
+                  </ng-template>
+                </td>
+              </ng-container>
+              <ng-container matColumnDef="designation">
+                <th mat-header-cell class="tablehead" *matHeaderCellDef>
+                 Sub Department
+                </th>
+                <td mat-cell *matCellDef="let element">
+                  <div *ngIf="!isEditing(element.id); else editField">
+                    {{ element.name }}
+                  </div>
+                  <ng-template #editField>
+                    <mat-form-field>
+                      <input matInput [(ngModel)]="editExpense.name" />
+                    </mat-form-field>
+                  </ng-template>
+                </td>
+              </ng-container>
+              <ng-container matColumnDef="role">
+                <th mat-header-cell class="tablehead" *matHeaderCellDef>
+                  Role
+                </th>
+                <td mat-cell *matCellDef="let element">
+                  <div *ngIf="!isEditing(element.id); else editField">
+                    {{ element.role == 4?"HR":element.role == 5?"BD":element.role == 6?"Finance":"Employee"}}
+                  </div>
+                  <ng-template #editField>
+                    <mat-form-field>
+                      <mat-select [(ngModel)]="editExpense.role">
+                         <mat-option value="4">HR</mat-option>
+                          <mat-option value="5">BD</mat-option>
+                          <mat-option value="6">Finance</mat-option>
+                      </mat-select>
+                    </mat-form-field>
+                  </ng-template>
+                </td>
+              </ng-container>
+             
+
+              <!-- Action Column -->
+              <ng-container matColumnDef="action">
+                <th mat-header-cell class="tablehead" *matHeaderCellDef>
+                  Actions
+                </th>
+                <td mat-cell *matCellDef="let element">
+                  <button
+                    *ngIf="!isEditing(element.id)"
+                    class="btn btn-primary-f"
+                    (click)="startEdit(element)"
+                  >
+                           <i class="fa-regular fa-pen-to-square"></i>
+                  </button>
+                  <button
+                    *ngIf="isEditing(element.id)"
+                    class="btn btn-primary-s"
+                    (click)="saveEdit(element.id)"
+                  >
+                    Save
+                  </button>
+                  <button
+                    class="btn btn-danger-d m-2"
+                    (click)="deleteSubdeptmaster(element.id)"
+                  >
+                    <i class="fa-regular fa-trash-can"></i>
+                  </button>
+                </td>
+              </ng-container>
+
+              <tr
+                mat-header-row
+                *matHeaderRowDef="displayedColumns; sticky: true"
+              ></tr>
+              <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+
+              <tr class="mat-row" *matNoDataRow>
+                <td
+                  class="mat-cell"
+                  [colSpan]="displayedColumns.length"
+                  style="text-align: center"
+                >
+                  No records found in this table!
+                </td>
+              </tr>
+            </table>
+
+            <!-- Paginator -->
+            <mat-paginator
+              [length]="100"
+              [pageSize]="10"
+              [pageSizeOptions]="[10, 20, 30, 40, 50, 100]"
+              aria-label="Select page"
+            >
+            </mat-paginator>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

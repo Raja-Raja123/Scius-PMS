@@ -1,0 +1,145 @@
+<div class="dashboard-container">
+    <div class="header">
+        <div>
+            <h1>Client Dashboard</h1>
+            <h2>Welcome, {{ clientData?.name || clientData?.company_name || 'Client' }}</h2>
+        </div>
+        <button (click)="logout()" class="logout-btn">Logout</button>
+    </div>
+
+    <div class="content">
+        <!-- Add Ticket Button -->
+        <div class="action-bar">
+            <button class="add-ticket-btn" (click)="toggleAddTicket()">
+                <i class="fas fa-plus"></i> {{ showAddTicket ? 'Cancel' : 'Add New Ticket' }}
+            </button>
+        </div>
+
+        <!-- Add Ticket Form -->
+        <div class="ticket-form-container" *ngIf="showAddTicket">
+            <div class="form-card">
+                <h3>Raise New Ticket</h3>
+                <form [formGroup]="ticketForm">
+                    <div class="form-group">
+                        <label>Project *</label>
+                        <select formControlName="project_id" class="form-control">
+                            <option value="">Select Project</option>
+                            <option *ngFor="let project of projects" [value]="project.id">
+                                {{ project.project_name }} ({{ project.project_code }})
+                            </option>
+                        </select>
+                        <div class="error"
+                            *ngIf="ticketForm.get('project_id')?.touched && ticketForm.get('project_id')?.invalid">
+                            Project is required
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Issue Title *</label>
+                        <input type="text" formControlName="issue_title" class="form-control"
+                            placeholder="Enter issue title">
+                        <div class="error"
+                            *ngIf="ticketForm.get('issue_title')?.touched && ticketForm.get('issue_title')?.invalid">
+                            Issue title is required
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Description *</label>
+                        <textarea formControlName="description" rows="4" class="form-control"
+                            placeholder="Describe the issue in detail"></textarea>
+                        <div class="error"
+                            *ngIf="ticketForm.get('description')?.touched && ticketForm.get('description')?.invalid">
+                            Description is required
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Priority *</label>
+                        <select formControlName="status" class="form-control">
+                            <option value="">Select Priority</option>
+                            <option value="1">Urgent</option>
+                            <option value="2">Moderate</option>
+                            <option value="3">Normal</option>
+                        </select>
+                        <div class="error"
+                            *ngIf="ticketForm.get('status')?.touched && ticketForm.get('status')?.invalid">
+                            Priority is required
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Attachment (Optional)</label>
+                        <input type="file" id="fileInput" (change)="onFileSelected($event)" class="form-control-file">
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="submit-btn" (click)="addTicket()" [disabled]="loading">
+                            {{ loading ? 'Submitting...' : 'Submit Ticket' }}
+                        </button>
+                        <button type="button" class="cancel-btn" (click)="toggleAddTicket()">Cancel</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Tickets List -->
+        <div class="tickets-section">
+            <div class="section-header">
+                <h3>My Raised Tickets</h3>
+                <span class="ticket-count">{{ issues.length }} Tickets</span>
+            </div>
+
+            <div class="tickets-list" *ngIf="issues.length > 0; else noTickets">
+                <div class="ticket-card" *ngFor="let issue of issues">
+                    <div class="ticket-header">
+                        <div class="ticket-title">
+                            <h4>{{ issue.issue_title }}</h4>
+                            <span class="status-badge" [class]="getStatusClass(issue.status)">
+                                {{ getStatusText(issue.status) }}
+                            </span>
+                        </div>
+                        <div class="ticket-date">
+                            <i class="fas fa-calendar-alt"></i> {{ issue.created_at | date:'dd MMM yyyy' }}
+                        </div>
+                    </div>
+                    <div class="p-bar">
+                        <div class="ticket-project">
+                            <i class="fas fa-folder"></i> {{ issue.project_name }} ({{ issue.project_code }})
+                        </div>
+                        <div class="ticket-progress d-flex">
+                            <label>Progress:</label>
+                            <div class="progress-bar">
+                                <div class="progress-fill" [style.width]="issue.issue_progress + '%'"
+                                    [style.backgroundColor]="getProgressColor(issue.issue_progress)">
+                                    {{ issue.issue_progress }}%
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="ticket-description">
+                        <p>{{ issue.description }}</p>
+                    </div>
+
+                    <div class="ticket-attachment" *ngIf="issue.attachment">
+                        <i class="fas fa-paperclip"></i>
+                        <a [href]="'https://scius.tech/link/sciuspms/API/public/index.php/' + issue.attachment"
+                            target="_blank" class="attachment-link">
+                            View Attachment
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <ng-template #noTickets>
+                <div class="no-tickets">
+                    <i class="fas fa-ticket-alt"></i>
+                    <p>No tickets raised yet</p>
+                    <button class="add-ticket-small-btn" (click)="toggleAddTicket()">
+                        Raise Your First Ticket
+                    </button>
+                </div>
+            </ng-template>
+        </div>
+    </div>
+</div>

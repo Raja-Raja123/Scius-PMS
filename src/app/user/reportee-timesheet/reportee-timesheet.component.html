@@ -1,0 +1,216 @@
+<section style="min-height: 90vh">
+  <div class="main_view">
+    <div class="col-md-12 row">
+      <form [formGroup]="filterForm" (ngSubmit)="onFilter()">
+        <div class="row">
+        <div class="col-md-3">
+          <mat-form-field appearance="outline" class="w-100">
+              <mat-label>Select Reportee</mat-label>
+            <input
+              type="text"
+              matInput
+              [formControl]="employeeControl"
+              [matAutocomplete]="auto"
+              placeholder="Select reportee..."
+            />
+
+            <mat-autocomplete
+              #auto="matAutocomplete"
+              [displayWith]="displayReportee"
+            >
+              <mat-option *ngFor="let row of filteredReportees" [value]="row">
+                {{ row.name }} ({{ row.emp_id }})
+              </mat-option>
+            </mat-autocomplete>
+          </mat-form-field>
+        </div>
+
+        <div class="col-md-3">
+          <mat-form-field class="full-width">
+            <mat-label>From Date</mat-label>
+            <input
+              readonly
+              matInput
+              formControlName="start_date"
+              [matDatepicker]="picker"
+              [max]="today"
+            />
+            <mat-datepicker-toggle
+              matIconSuffix
+              [for]="picker"
+            ></mat-datepicker-toggle>
+            <mat-datepicker #picker></mat-datepicker>
+            <mat-error *ngIf="filterForm.controls['start_date'].invalid"
+              >From Date is required!</mat-error
+            >
+          </mat-form-field>
+          <!-- <label>From Date</label>
+          <input
+            type="date"
+            class="form-control"
+            formControlName="start_date"
+            [max]="today"
+          /> -->
+        </div>
+        <div class="col-md-3">
+          <mat-form-field class="full-width">
+            <mat-label>To Date</mat-label>
+            <input
+              readonly
+              matInput
+              formControlName="end_date"
+              [matDatepicker]="picker1"
+              [max]="today"
+            />
+            <mat-datepicker-toggle
+              matIconSuffix
+              [for]="picker1"
+            ></mat-datepicker-toggle>
+            <mat-datepicker #picker1></mat-datepicker>
+            <mat-error *ngIf="filterForm.controls['end_date'].invalid"
+              >To Date is required!</mat-error
+            >
+          </mat-form-field>
+        </div>
+        <!-- <div class="filter-section col-md-2">
+          <label>To Date</label>
+          <input
+            type="date"
+            class="form-control"
+            formControlName="end_date"
+            [max]="today"
+          />
+        </div> -->
+
+        <div class="filter-section col-md-2 d-flex align-items-end" style="flex-direction: column;margin-top: 8px;">
+          <button class="btn btn-primary-f w-100" type="submit">Filter</button>
+        </div>
+</div>
+      </form>
+    </div>
+
+    <div class="view_section" *ngIf="reportees?.length > 0">
+      <div class="container-fluid">
+        <div class="row">
+          <div class="col-md-9">
+            <h3>Reportees Timesheets</h3>
+          </div>
+          <div class="col-md-12">
+            <div class="card campaign-table-card">
+              <table class="table project-table table-hover">
+                <thead>
+                  <tr>
+                    <th>
+                      <input
+                        type="checkbox"
+                        (change)="toggleSelectAll($event)"
+                      />
+                      <!-- <input
+                        type="checkbox"
+                        (change)="toggleSelectAll($event)"
+                        [disabled]="allRowsLocked"
+                      /> -->
+                    </th>
+                    <th>Date</th>
+                    <th>Employee Name</th>
+                    <th>Project</th>
+                    <th>Work Done</th>
+                    <th>Hours</th>
+                    <th>PM Verified</th>
+                    <th>RM Verified</th>
+                  </tr>
+                </thead>
+
+                <tbody>
+                  <tr *ngFor="let row of paginatedData">
+                    <td>
+                      <input
+                        type="checkbox"
+                        [(ngModel)]="row.selected"
+                        (change)="onRowSelect()"
+                        [disabled]="row.rm_status != null"
+                      />
+                    </td>
+
+                    <td>{{ row.date | date : "yyyy-MM-dd" }}</td>
+                     <td>{{ row.employee_name }}</td>
+                    <td>{{ row.project_name }}</td>
+                    <td>{{ row.task_description }}</td>
+                    <td>{{ row.total_hours }}</td>
+
+                    <td>
+                      <span
+                        class="badge"
+                        [ngClass]="{
+                          'bg-warning': row.pm_status == null,
+                          'bg-success': row.pm_status
+                        }"
+                      >
+                        {{ row.pm_status == null ? "Not Verified" : "Verified" }}
+                      </span>
+                    </td>
+                    <td>
+                      <span
+                        class="badge"
+                        [ngClass]="{
+                          'bg-warning': row.rm_status == null,
+                          'bg-success': row.rm_status
+                        }"
+                      >
+                        {{ row.rm_status == null ? "Not Verified" : "Verified" }}
+                      </span>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+              <div class="row mb-3" *ngIf="paginatedData?.length > 0">
+                <div class="col-md-4">
+                  <label class="form-label"> Status</label>
+                  <select [(ngModel)]="overallStatus" class="form-select">
+                    <option [value]="3">Good</option>
+                    <option [value]="2">Satisfied</option>
+                    <option [value]="1">Not Satisfied</option>
+                  </select>
+                </div>
+
+                <div class="col-md-8">
+                  <label class="form-label">Note</label>
+                  <input
+                    type="text"
+                    [(ngModel)]="overallNote"
+                    class="form-control"
+                    placeholder="Enter note"
+                  />
+                </div>
+              </div>
+              <div *ngIf="paginatedData?.length === 0" class="no-data">
+                <i class="fas fa-users"></i>
+                <div>No records found in this table!</div>
+              </div>
+              <div *ngIf="paginatedData?.length > 0" class="text-end mt-3">
+                <button class="btn btn-approve" (click)="approveSelected()">
+                  Approve
+                </button>
+              </div>
+            </div>
+
+            <div class="pagination-container">
+              <mat-paginator
+                [length]="length"
+                [pageSize]="pageSize"
+                [pageIndex]="pageIndex"
+                [pageSizeOptions]="[10, 20, 50, 100]"
+                showFirstLastButtons
+                (page)="onPageChange($event)"
+              >
+              </mat-paginator>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div *ngIf="reportees?.length === 0" class="no-data-box text-center">
+      <div>No Reportees found!</div>
+    </div>
+  </div>
+</section>

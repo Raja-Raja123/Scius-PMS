@@ -1,0 +1,109 @@
+<section style="min-height: 90vh">
+  <div class="main_view">
+    <div class="col-md-12"></div>
+    <div>
+      <h2 class="pt-3 pb-2 head_pro">Employee Reporting Hierarchy</h2>
+
+      <!-- <mat-tree
+        [dataSource]="dataSource"
+        [treeControl]="treeControl"
+        class="horizontal-tree"
+      >
+        <mat-nested-tree-node *matTreeNodeDef="let node; when: hasChild">
+          <li>
+            <div class="mat-tree-node node-box">
+              <span>{{ node.name }} ({{ node.designation }})</span>
+            </div>
+
+            <ul
+              class="children"
+              [class.tree-invisible]="!treeControl.isExpanded(node)"
+            >
+              <ng-container matTreeNodeOutlet></ng-container>
+            </ul>
+          </li>
+        </mat-nested-tree-node>
+
+       
+        <mat-tree-node *matTreeNodeDef="let node">
+          <li>
+            <div class="mat-tree-node node-box">
+              <mat-icon>person</mat-icon>
+              <span>{{ node.name }} ({{ node.designation }})</span>
+            </div>
+          </li>
+        </mat-tree-node>
+      </mat-tree> -->
+      <mat-tree
+        [dataSource]="dataSource"
+        [treeControl]="treeControl"
+        class="example-tree"
+      >
+        <mat-nested-tree-node *matTreeNodeDef="let node; when: hasChild">
+          <li>
+            <div
+              class="mat-tree-node"
+              [ngStyle]="{
+                'background-color': getNodeColor(node),
+                'border-radius': '8px',
+                padding: '6px 10px',
+                'margin-bottom':'15px',
+              }"
+            >
+              <button mat-icon-button matTreeNodeToggle class="ceo-arro-btn">
+                <mat-icon>
+                  {{
+                    treeControl.isExpanded(node)
+                      ? "expand_more"
+                      : "chevron_right"
+                  }}
+                </mat-icon>
+              </button>
+              <span>{{ node.name }} ({{ node.designation }})</span>
+            </div>
+
+            <ul [class.tree-invisible]="!treeControl.isExpanded(node)">
+              <ng-container matTreeNodeOutlet></ng-container>
+            </ul>
+          </li>
+        </mat-nested-tree-node>
+
+        <mat-tree-node *matTreeNodeDef="let node">
+          <li>
+            <div
+              class="mat-tree-node"
+              [ngStyle]="{
+                'background-color': getNodeColor(node),
+                'border-radius': '8px',
+                padding: '6px 10px'
+              }"
+            >
+              <mat-icon class="mr-2">person</mat-icon>
+              <span>{{ node.name }} ({{ node.designation }})</span>
+            </div>
+          </li>
+        </mat-tree-node>
+      </mat-tree>
+    </div>
+    <div class="org-wrapper">
+      <div
+        *ngFor="let emp of employees"
+        class="employee-card"
+        [ngStyle]="{ 'background-color': getColor(emp) }"
+        [id]="'dropList-' + emp.id"
+        cdkDropList
+        [cdkDropListData]="emp"
+        [cdkDropListConnectedTo]="getConnectedLists(emp.id)"
+        (cdkDropListDropped)="onDrop($event, emp)"
+      >
+        <div cdkDrag [cdkDragData]="emp" class="draggable">
+          <strong>{{ emp.name }}</strong
+          ><br />
+          <small *ngIf="emp.reporting_id">
+            Reports to: {{ emp.reporting_manager_name }}
+          </small>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

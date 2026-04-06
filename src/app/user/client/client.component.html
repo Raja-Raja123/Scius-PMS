@@ -1,0 +1,290 @@
+<section style="min-height: 90vh">
+  <div class="main_view">
+    <div class="col-md-12">
+      <div class="btnshowwwdiv btn_top">
+        <button (click)="onBtnclick()" class="btn_submit">
+          {{ visible ? "Add +" : "View" }}
+        </button>
+      </div>
+    </div>
+
+    <div class="" *ngIf="!visible">
+      <form [formGroup]="EmpForm">
+        <div class="head_sec">
+          <div class="head_nav">
+            <div class="container-fluid">
+              <h2 class="pt-3 pb-2 head_pro">Client Master</h2>
+
+              <div class="wht_top">
+                <div class="container-fluid">
+                  <div class="row">
+                    <div class="col-md-4 col-6">
+                      <mat-form-field class="full-width">
+                        <mat-label>Name of Client/Organization</mat-label>
+                        <input matInput type="text" formControlName="name" />
+                        <mat-error *ngIf="EmpForm.controls['name'].invalid">Name of Client is required!</mat-error>
+                      </mat-form-field>
+                    </div>
+
+                    <div class="col-md-4 col-6">
+                      <mat-form-field class="full-width">
+                        <mat-label>
+                          Name of Department/Government/Company</mat-label>
+                        <input matInput type="text" formControlName="company_name" />
+                        <mat-error *ngIf="EmpForm.controls['company_name'].invalid">Name of
+                          Department/Government/Company is
+                          required!</mat-error>
+                      </mat-form-field>
+                    </div>
+                    <div class="col-md-4 col-6">
+                      <mat-form-field class="full-width">
+                        <mat-label>Mobile</mat-label>
+                        <input matInput type="text" formControlName="mobile" />
+                        <mat-error *ngIf="
+                            EmpForm.controls['mobile'].invalid &&
+                            (EmpForm.controls['mobile'].touched ||
+                              EmpForm.controls['mobile'].dirty)
+                          ">
+                          <ng-container *ngIf="EmpForm.controls['mobile'].errors?.['required']">
+                            Mobile is required!
+                          </ng-container>
+                          <ng-container *ngIf="EmpForm.controls['mobile'].errors?.['pattern']">
+                            Invalid mobile number. Must be 10 digits.
+                          </ng-container>
+                        </mat-error>
+                      </mat-form-field>
+                    </div>
+
+                    <div class="col-md-4 col-6">
+                      <mat-form-field class="full-width">
+                        <mat-label>GST Number</mat-label>
+                        <input matInput type="text" formControlName="gstnumber" />
+                        <mat-error *ngIf="EmpForm.controls['gstnumber'].invalid">GST Number is required!</mat-error>
+                      </mat-form-field>
+                    </div>
+                    <div class="col-md-4 col-6">
+                      <mat-form-field class="full-width">
+                        <mat-label>PAN</mat-label>
+                        <input matInput type="text" formControlName="pancard" />
+                        <mat-error *ngIf="EmpForm.controls['pancard'].invalid">PAN is required!</mat-error>
+                      </mat-form-field>
+                    </div>
+
+                    <div class="col-md-4 col-6">
+                      <mat-form-field class="full-width">
+                        <mat-label>Address</mat-label>
+                        <input matInput type="text" formControlName="address" />
+                        <mat-error *ngIf="EmpForm.controls['address'].invalid">Address is required!</mat-error>
+                      </mat-form-field>
+                    </div>
+                    <div class="col-md-4 col-6">
+                      <mat-form-field class="full-width">
+                        <mat-label>Email ID</mat-label>
+                        <input matInput type="email" formControlName="email" />
+                        <mat-error
+                          *ngIf="EmpForm.controls['email'].invalid && (EmpForm.controls['email'].touched || EmpForm.controls['email'].dirty)">
+                          <ng-container *ngIf="EmpForm.controls['email'].errors?.['required']">
+                            Email ID is required!
+                          </ng-container>
+                          <ng-container *ngIf="EmpForm.controls['email'].errors?.['email']">
+                            Please enter a valid email address!
+                          </ng-container>
+                        </mat-error>
+                      </mat-form-field>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <section class="bttn_sec">
+              <div class="container-fluid">
+                <div class="row">
+                  <div class="col-md-6 text-start col-6">
+                    <button (click)="insertCustomer()" type="submit">
+                      Submit
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </form>
+    </div>
+    <div class="view_section" *ngIf="visible">
+      <div class="container-fluid">
+        <div class="row">
+          <div class="col-md-12 row">
+            <h3 class="head_pro">Manage Client</h3>
+          </div>
+
+          <div class="col-md-12 table-responsive">
+            <table mat-table [dataSource]="dataSource" class="mat-elevation-z8 table table-striped pb-5">
+
+              <ng-container matColumnDef="sno">
+                <th mat-header-cell class="tablehead" *matHeaderCellDef>Sl</th>
+                <td mat-cell *matCellDef="let element; index as i">
+                  {{ i + 1 }}
+                </td>
+              </ng-container>
+
+
+              <ng-container matColumnDef="name">
+                <th mat-header-cell class="tablehead" *matHeaderCellDef>
+                  Name of Client/Organization
+                </th>
+                <td mat-cell *matCellDef="let element">
+                  <div *ngIf="!isEditing(element.id); else editName">
+                    {{ element.name }}
+                  </div>
+
+                  <ng-template #editName>
+                    <mat-form-field>
+                      <input matInput [(ngModel)]="editClient.name" />
+                    </mat-form-field>
+                  </ng-template>
+                </td>
+              </ng-container>
+
+
+              <ng-container matColumnDef="company">
+                <th mat-header-cell class="tablehead" *matHeaderCellDef>
+                  Name of Department/Government/Company
+                </th>
+                <td mat-cell *matCellDef="let element">
+                  <div *ngIf="!isEditing(element.id); else editCompany">
+                    {{ element.company_name }}
+                  </div>
+
+                  <ng-template #editCompany>
+                    <mat-form-field>
+                      <input matInput [(ngModel)]="editClient.company_name" />
+                    </mat-form-field>
+                  </ng-template>
+                </td>
+              </ng-container>
+
+
+              <ng-container matColumnDef="mobile">
+                <th mat-header-cell class="tablehead" *matHeaderCellDef>
+                  Mobile
+                </th>
+                <td mat-cell *matCellDef="let element">
+                  <div *ngIf="!isEditing(element.id); else editMobile">
+                    {{ element.mobile }}
+                  </div>
+
+                  <ng-template #editMobile>
+                    <mat-form-field>
+                      <input matInput type="number" [(ngModel)]="editClient.mobile" />
+                    </mat-form-field>
+                  </ng-template>
+                </td>
+              </ng-container>
+
+
+              <ng-container matColumnDef="address">
+                <th mat-header-cell class="tablehead" *matHeaderCellDef>
+                  Address
+                </th>
+                <td mat-cell *matCellDef="let element">
+                  <div *ngIf="!isEditing(element.id); else editAddress">
+                    {{ element.address }}
+                  </div>
+
+                  <ng-template #editAddress>
+                    <mat-form-field>
+                      <input matInput [(ngModel)]="editClient.address" />
+                    </mat-form-field>
+                  </ng-template>
+                </td>
+              </ng-container>
+
+
+              <ng-container matColumnDef="pan">
+                <th mat-header-cell class="tablehead" *matHeaderCellDef>PAN</th>
+                <td mat-cell *matCellDef="let element">
+                  <div *ngIf="!isEditing(element.id); else editPan">
+                    {{ element.pan_card }}
+                  </div>
+
+                  <ng-template #editPan>
+                    <mat-form-field>
+                      <input matInput [(ngModel)]="editClient.pan_card" />
+                    </mat-form-field>
+                  </ng-template>
+                </td>
+              </ng-container>
+
+
+              <ng-container matColumnDef="gst">
+                <th mat-header-cell class="tablehead" *matHeaderCellDef>GST</th>
+                <td mat-cell *matCellDef="let element">
+                  <div *ngIf="!isEditing(element.id); else editGst">
+                    {{ element.gst_number }}
+                  </div>
+
+                  <ng-template #editGst>
+                    <mat-form-field>
+                      <input matInput [(ngModel)]="editClient.gst_number" />
+                    </mat-form-field>
+                  </ng-template>
+                </td>
+              </ng-container>
+
+              <!-- Email Column -->
+              <ng-container matColumnDef="email">
+                <th mat-header-cell class="tablehead" *matHeaderCellDef>Email ID</th>
+                <td mat-cell *matCellDef="let element">
+                  <div *ngIf="!isEditing(element.id); else editEmail">
+                    {{ element.email }}
+                  </div>
+                  <ng-template #editEmail>
+                    <mat-form-field>
+                      <input matInput type="email" [(ngModel)]="editClient.email" />
+                    </mat-form-field>
+                  </ng-template>
+                </td>
+              </ng-container>
+
+
+              <ng-container matColumnDef="action">
+                <th mat-header-cell class="tablehead" *matHeaderCellDef>
+                  Actions
+                </th>
+                <td mat-cell *matCellDef="let element">
+                  <button *ngIf="!isEditing(element.id)" class="btn btn-primary-f" (click)="startEdit(element)">
+                    <i class="fa-regular fa-pen-to-square"></i>
+                  </button>
+                  <button *ngIf="isEditing(element.id)" class="btn btn-primary-s" (click)="saveEdit(element.id)">
+                    <i class="fa-solid fa-floppy-disk"></i>
+                  </button>
+                  <button class="btn btn-danger-d m-2" *ngIf="isEditing(element.id)" (click)="cancelEdit()">
+                    <i class="fa-solid fa-circle-xmark"></i>
+                  </button>
+                  <button *ngIf="!isEditing(element.id)" class="btn btn-danger-d m-2"
+                    (click)="deletetCustomer(element.id)">
+                    <i class="fa-regular fa-trash-can"></i>
+                  </button>
+                </td>
+              </ng-container>
+
+              <tr mat-header-row *matHeaderRowDef="displayedColumns; sticky: true"></tr>
+              <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+
+              <tr class="mat-row" *matNoDataRow>
+                <td class="mat-cell" [colSpan]="displayedColumns.length" style="text-align: center">
+                  No records found in this table!
+                </td>
+              </tr>
+            </table>
+
+            <mat-paginator [length]="100" [pageSize]="10" [pageSizeOptions]="[10, 20, 30, 40, 50, 100]"
+              aria-label="Select page">
+            </mat-paginator>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

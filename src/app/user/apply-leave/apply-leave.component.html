@@ -1,0 +1,259 @@
+<section style="min-height: 90vh">
+  <div class="main_view">
+    <div class="col-md-12">
+      <div class="btnshowwwdiv btn_top">
+        <button (click)="onBtnclick()" class="btn_submit">
+          {{ visible ? "Add Leave" : "Manage Leaves" }}
+        </button>
+      </div>
+    </div>
+    <div class="" *ngIf="!visible">
+      <form [formGroup]="EmpForm">
+        <div class="head_sec">
+          <div class="head_nav">
+            <div class="container-fluid">
+              <h2 class="pt-3 pb-2 head_pro">Apply Leave</h2>
+              <div class="wht_top">
+                <div class="container-fluid">
+                  <div class="row">
+                    <div class="col-md-4 col-6">
+                      <mat-form-field class="full-width">
+                        <mat-label> Leave Type </mat-label>
+                        <mat-select formControlName="leaveType">
+                          <!-- <mat-option value="0">Half Day</mat-option> -->
+                          <mat-option
+                            *ngFor="let option of types"
+                            [value]="option.id"
+                            >{{ option.category_name }}</mat-option
+                          >
+                        </mat-select>
+                        <mat-error *ngIf="EmpForm.controls['leaveType'].invalid"
+                          >Leave Type is required!</mat-error
+                        >
+                      </mat-form-field>
+                    </div>
+                    <!-- <div class="col-md-4 col-6">
+                      <mat-form-field class="full-width">
+                        <mat-label>Half Day</mat-label>
+                        <mat-select formControlName="halfday">
+                          <mat-option value="1">Half Day</mat-option>
+                        </mat-select>
+                        <mat-error *ngIf="EmpForm.controls['halfday'].invalid"
+                          >Half Day is required!</mat-error
+                        >
+                      </mat-form-field>
+                    </div>
+                    <div
+                      class="col-md-4 col-6"
+                      *ngIf="EmpForm.get('halfday')?.value == '1'"
+                    >
+                      <mat-form-field class="full-width">
+                        <mat-label>Half Day Type</mat-label>
+                        <mat-select formControlName="halfdaytype">
+                          <mat-option value="1">First Half</mat-option>
+                          <mat-option value="2">Second Half</mat-option>
+                        </mat-select>
+                        <mat-error
+                          *ngIf="EmpForm.controls['halfdaytype'].invalid"
+                          >Half Day Type is required!</mat-error
+                        >
+                      </mat-form-field>
+                    </div> -->
+                    <div class="col-md-4 col-6">
+                      <mat-form-field class="full-width">
+                        <mat-label>From Date</mat-label>
+                        <input
+                          readonly
+                          matInput
+                          formControlName="leaveFrom"
+                          [matDatepicker]="picker"
+                         [min]="today"
+                        />
+                        <mat-datepicker-toggle
+                          matIconSuffix
+                          [for]="picker"
+                        ></mat-datepicker-toggle>
+                        <mat-datepicker #picker></mat-datepicker>
+                        <mat-error *ngIf="EmpForm.controls['leaveFrom'].invalid"
+                          >Form Date is required!</mat-error
+                        >
+                      </mat-form-field>
+                    </div>
+                    <div class="col-md-4 col-6">
+                      <mat-form-field class="full-width">
+                        <mat-label>To Date</mat-label>
+                        <input
+                          readonly
+                          matInput
+                          formControlName="leaveTo"
+                          [matDatepicker]="picker1"
+                         [min]="today"
+                        />
+
+                        <mat-datepicker-toggle
+                          matIconSuffix
+                          [for]="picker1"
+                        ></mat-datepicker-toggle>
+                        <mat-datepicker #picker1></mat-datepicker>
+                        <mat-error *ngIf="EmpForm.controls['leaveTo'].invalid"
+                          >To Date is required!</mat-error
+                        >
+                      </mat-form-field>
+                    </div>
+                    <div class="col-md-4 col-6">
+                      <mat-form-field class="full-width">
+                        <mat-label>Reason</mat-label>
+                        <input
+                          matInput
+                          type="text"
+                          formControlName="leaveReason"
+                        />
+                        <mat-error
+                          *ngIf="EmpForm.controls['leaveReason'].invalid"
+                          >Reason is required!</mat-error
+                        >
+                      </mat-form-field>
+                    </div>
+
+                    <div class="col-md-4">
+                      <mat-label>Document </mat-label>
+                      <mat-form-field
+                        appearance="outline"
+                        class="example-full-width"
+                      >
+                        <input readonly matInput style="display: none" />
+                        <input
+                          type="file"
+                          formControlName="doc"
+                          id="fileInput"
+                          name="fileInput"
+                          accept=".jpeg, .jpg, .png,.pdf"
+                          (change)="LeaveDoc($event)"
+                        />
+                      </mat-form-field>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <section class="bttn_sec mt-3">
+          <div class="container-fluid">
+            <div class="row">
+              <div class="col-md-6 text-start col-6">
+                <button
+                  (click)="insertLeave()"
+                  class="btn_submit"
+                  type="submit"
+                >
+                  Submit
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </form>
+    </div>
+    <div class="view_section" *ngIf="visible">
+      <div class="container-fluid">
+        <div class="row">
+          <h3>Manage Leaves</h3>
+          <div class="col-md-12">
+            <div class="card shadow-sm p-2 leave-balance-card">
+              <h4 class="mb-3 text-secondary">
+                <i class="fas fa-calendar-check me-2 text-success"></i> Leave
+                Balance
+              </h4>
+
+              <div *ngFor="let element of leavebalance" class="balance-item">
+                <span class="category">{{ element.category_name }}</span>
+                <span class="value">
+                  {{ element.available }}/{{ element.total_allowed }}
+                </span>
+                <div class="progress mt-1">
+                  <div
+                    class="progress-bar"
+                    role="progressbar"
+                    [style.width.%]="
+                      (element.available / element.total_allowed) * 100
+                    "
+                  ></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-12">
+            <div class="card campaign-table">
+              <table class="table table-borderless">
+                <thead>
+                  <tr>
+                    <!-- <th></th> -->
+                    <th>Leave Type</th>
+                    <th>From Date</th>
+                    <th>To Date</th>
+                    <th>Days</th>
+                    <th>Reason</th>
+                    <th>Attachment</th>
+                    <th>Status</th>
+                    <!-- <th></th> -->
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr
+                    *ngFor="let element of paginatedEmployees; let i = index"
+                    class="employee-card"
+                  >
+                    <td>
+                      {{ element.leave_category_name }}
+                    </td>
+                    <td>{{ element.from_date }}</td>
+                    <td>{{ element.to_date }}</td>
+                    <td>{{ element.total_days }}</td>
+                    <td>{{ element.reason }}</td>
+                    <td>
+                      <a
+                        *ngIf="element?.attachment"
+                        href="{{ element?.attachment_url }}"
+                        download="{{ element?.attachment }}_document"
+                        target="_blank"
+                      >
+                        <i class="fas fa-file-pdf"></i> View
+                      </a>
+                    </td>
+                    <td>
+                      <span class="badge status-badge">{{
+                        element.final_status == 1
+                          ? "Approved"
+                          : element.final_status == 2
+                          ? "Rejected"
+                          : "Not Approved"
+                      }}</span>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+              <div *ngIf="Leaves?.length == 0" class="no-data">
+                <i class="fas fa-users"></i>
+                <div>No records found in this table!</div>
+              </div>
+            </div>
+            <div class="pagination">
+              <mat-paginator
+                [length]="length"
+                [pageSize]="pageSize"
+                [pageIndex]="pageIndex"
+                [pageSizeOptions]="[10, 20, 50, 100]"
+                showFirstLastButtons
+                (page)="onPageChange($event)"
+              >
+              </mat-paginator>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
